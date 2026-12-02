@@ -203,11 +203,14 @@ body::before {
   text-transform: uppercase;
   line-height: 0.86;
   letter-spacing: -0.045em;
-  font-size: clamp(3.2rem, 11.6vw, 12.5rem);
+  /* The minimum is sized so "KAKHNYCH" plus the full stop fits a 360px-wide phone. */
+  font-size: clamp(2.6rem, 11.6vw, 12.5rem);
 }
 .hero-name .ln {
   display: block;
   overflow: hidden;
+  /* Keep the red full stop on the same line as the surname. */
+  white-space: nowrap;
 }
 .hero-name .ln > span {
   display: inline-block;
