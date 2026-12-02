@@ -17,7 +17,6 @@ export function navData(content: Content): NavData {
       { href: href("/work"), label: t.nav.work },
       { href: href("/process"), label: t.nav.process },
       { href: href("/about"), label: t.nav.about },
-      { href: href("/blog"), label: t.nav.blog },
     ],
     labels: {
       services: t.nav.services,

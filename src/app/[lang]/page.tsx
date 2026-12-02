@@ -1,4 +1,3 @@
-import { BlogTeaser } from "@/components/blog/BlogTeaser";
 import { Cases } from "@/components/sections/Cases";
 import { Contact } from "@/components/sections/Contact";
 import { Engagement } from "@/components/sections/Engagement";
@@ -12,9 +11,7 @@ import { Stack } from "@/components/sections/Stack";
 import { Why } from "@/components/sections/Why";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { reviews, stack } from "@/content/sections";
-import { posts } from "@/content/blog";
 import { works } from "@/content/works";
-import { postCard } from "@/i18n/blog";
 import { contentFor } from "@/i18n/content";
 import { casesLabels, localizeWorks } from "@/i18n/sections";
 import { organization } from "@/i18n/schema";
@@ -38,11 +35,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Cases cases={pickCases(all)} archive={live} t={casesLabels(content)} />
       <Process steps={t.process.steps} t={{ ...t.process, cta: t.ui.startProject }} />
       <Engagement t={t.engagement} />
-      <BlogTeaser
-        posts={posts.slice(0, 3).map((p) => postCard(content, p))}
-        t={{ label: t.blog.fromBlog, title: t.blog.fromBlogTitle, all: t.blog.all }}
-        href={content.href("/blog")}
-      />
       <FaqSection items={t.faq.items} t={{ ...t.faq, cta: t.ui.askQuestion }} />
       <Contact content={content} />
     </main>

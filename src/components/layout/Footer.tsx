@@ -15,7 +15,6 @@ export function Footer({ content }: { content: Content }) {
     { href: href("/work"), label: t.nav.work },
     { href: href("/process"), label: t.nav.process },
     { href: href("/services"), label: t.ui.allServices },
-    { href: href("/blog"), label: t.nav.blog },
     { href: href("/faq"), label: t.nav.faq },
     { href: href("/contact"), label: t.nav.contact },
   ];

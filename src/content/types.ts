@@ -114,33 +114,3 @@ export interface IndustryCopy {
   /** 3–4 needs typical for the industry and how we meet them. */
   needs: TitledText[];
 }
-
-export type BlogCategory = "development" | "performance-seo" | "cms-ecommerce" | "business";
-
-/** One language version of a blog post. */
-export interface PostCopy {
-  /** H1 and <title>, ≤ 70 characters. */
-  title: string;
-  /** Meta description, ≤ 155 characters. */
-  description: string;
-  /** Card text on the blog index, ≤ 220 characters. */
-  excerpt: string;
-  /**
-   * Markdown. Use ## and ### headings (they build the table of contents), paragraphs, - lists,
-   * 1. lists, **bold**, `code`, fenced code blocks, > quotes and links. Internal links are
-   * locale-neutral paths such as /services/technical-seo; the renderer adds the language prefix.
-   */
-  body: string;
-}
-
-export interface Post {
-  slug: string;
-  category: BlogCategory;
-  /** ISO date, YYYY-MM-DD. */
-  date: string;
-  updated?: string;
-  /** Service pages this post supports; the post is linked from them and links back. */
-  services: import("./catalog").ServiceSlug[];
-  en: PostCopy;
-  uk: PostCopy;
-}

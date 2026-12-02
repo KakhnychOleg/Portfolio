@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Head, LinkCards, NumberedCards, StepStrip } from "@/components/page/Blocks";
 import { Browser } from "@/components/page/Browser";
-import { BlogTeaser } from "@/components/blog/BlogTeaser";
 import { CtaBand } from "@/components/page/CtaBand";
 import { PageHero } from "@/components/page/PageHero";
 import { WorkCards } from "@/components/page/WorkCards";
@@ -17,7 +16,6 @@ import { contentFor, serviceTree } from "@/i18n/content";
 import { pageMetadata } from "@/i18n/metadata";
 import { absolute, organizationId } from "@/i18n/schema";
 import { localizeWorks } from "@/i18n/sections";
-import { postCard, postsForService } from "@/i18n/blog";
 import { faqPage, serviceSchema } from "@/lib/json-ld";
 import { relatedWorks } from "@/lib/works";
 
@@ -136,14 +134,6 @@ export default async function ServicePage({ params }: Props) {
         t={{ label: t.faq.label, title: p.faqTitle, lead: t.faq.lead, cta: t.ui.askQuestion }}
       />
 
-      <BlogTeaser
-        id="svc-blog"
-        posts={postsForService(slug)
-          .slice(0, 3)
-          .map((x) => postCard(content, x))}
-        t={{ label: t.blog.fromBlog, title: t.blog.fromBlogTitle, all: t.blog.all }}
-        href={href("/blog")}
-      />
 
       <section className="sec wrap" style={{ paddingTop: 0 }} aria-labelledby="rel-title">
         <Head label={group.name} title={p.relatedTitle} id="rel-title" />

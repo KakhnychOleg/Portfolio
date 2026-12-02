@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { blogCategories, posts } from "@/content/blog";
 import { industrySlugs, serviceSlugs } from "@/content/catalog";
 import { site } from "@/content/site";
 import { localePath, locales } from "@/i18n/config";
@@ -15,15 +14,6 @@ const pages: { path: string; priority: number; lastModified?: string }[] = [
   { path: "/process", priority: 0.6 },
   { path: "/faq", priority: 0.5 },
   { path: "/contact", priority: 0.7 },
-  { path: "/blog", priority: 0.7 },
-  ...blogCategories
-    .filter((c) => posts.some((p) => p.category === c))
-    .map((c) => ({ path: `/blog/category/${c}`, priority: 0.4 })),
-  ...posts.map((p) => ({
-    path: `/blog/${p.slug}`,
-    priority: 0.6,
-    lastModified: p.updated ?? p.date,
-  })),
 ];
 
 const abs = (path: string) => `${site.url}${path === "/" ? "" : path}`;
