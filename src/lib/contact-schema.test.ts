@@ -5,9 +5,9 @@ const valid = {
   name: "Anna",
   email: "anna@example.com",
   phone: "",
-  service: "Bug fixing",
-  budget: "Not sure yet",
-  message: "Our checkout breaks on Safari.",
+  topic: "Full-time role",
+  company: "Acme",
+  message: "We are hiring a senior frontend engineer.",
   website: "",
 };
 
@@ -42,8 +42,16 @@ describe("contact form validation", () => {
     const href = mailtoHref("me@example.com", result.data);
     expect(href.startsWith("mailto:me@example.com?subject=")).toBe(true);
     const body = decodeURIComponent(href.split("&body=")[1]);
-    expect(body).toContain("Our checkout breaks on Safari.");
-    expect(body).toContain("Budget: Not sure yet");
+    expect(body).toContain("We are hiring a senior frontend engineer.");
+    expect(body).toContain("Topic: Full-time role");
+    expect(body).toContain("Company: Acme");
     expect(body.endsWith("anna@example.com")).toBe(true);
+  });
+
+  it("leaves the company line out when it is empty", () => {
+    const result = validateContact({ ...valid, company: "" });
+    if (!result.ok) throw new Error("expected valid");
+    const body = decodeURIComponent(mailtoHref("me@example.com", result.data).split("&body=")[1]);
+    expect(body).not.toContain("Company:");
   });
 });

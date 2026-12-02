@@ -3,31 +3,31 @@ import { en } from "@/content/en/dictionary";
 import { uk } from "@/content/uk/dictionary";
 import { isLocale, localeFromPrefix, localeOfPath, localePath, switchLocale } from "./config";
 import { getContent } from "./content";
-import { serviceSlugs } from "@/content/catalog";
+import { expertiseSlugs } from "@/content/expertise";
 
 describe("locale paths", () => {
   it("keeps English at the root and prefixes Ukrainian", () => {
     expect(localePath("en", "/")).toBe("/");
-    expect(localePath("en", "/services")).toBe("/services");
+    expect(localePath("en", "/work")).toBe("/work");
     expect(localePath("uk", "/")).toBe("/ua");
-    expect(localePath("uk", "/services/bug-fixing")).toBe("/ua/services/bug-fixing");
+    expect(localePath("uk", "/expertise/headless-cms")).toBe("/ua/expertise/headless-cms");
   });
 
   it("switches the same page between languages", () => {
-    expect(switchLocale("/services/bug-fixing", "uk")).toBe("/ua/services/bug-fixing");
-    expect(switchLocale("/ua/services/bug-fixing", "en")).toBe("/services/bug-fixing");
+    expect(switchLocale("/expertise/headless-cms", "uk")).toBe("/ua/expertise/headless-cms");
+    expect(switchLocale("/ua/expertise/headless-cms", "en")).toBe("/expertise/headless-cms");
     expect(switchLocale("/ua", "en")).toBe("/");
     expect(switchLocale("/", "uk")).toBe("/ua");
     // Internal route paths, as the router may report them during prerendering.
-    expect(switchLocale("/uk/services", "en")).toBe("/services");
-    expect(switchLocale("/en/services", "uk")).toBe("/ua/services");
+    expect(switchLocale("/uk/work", "en")).toBe("/work");
+    expect(switchLocale("/en/work", "uk")).toBe("/ua/work");
   });
 
   it("maps the /ua prefix to the uk language", () => {
     expect(localeFromPrefix("ua")).toBe("uk");
     expect(localeFromPrefix("uk")).toBeUndefined();
-    expect(localeOfPath("/ua/blog")).toBe("uk");
-    expect(localeOfPath("/blog")).toBe("en");
+    expect(localeOfPath("/ua/about")).toBe("uk");
+    expect(localeOfPath("/about")).toBe("en");
   });
 
   it("recognises locales", () => {
@@ -57,9 +57,28 @@ describe("dictionaries", () => {
     }
   });
 
-  it("translate every service page", () => {
-    for (const slug of serviceSlugs) {
-      expect(getContent("uk").services[slug].title).not.toBe(getContent("en").services[slug].title);
+  it("translate every expertise page with the same structure", () => {
+    const en = getContent("en").expertise;
+    const uk = getContent("uk").expertise;
+    for (const slug of expertiseSlugs) {
+      expect(uk[slug].title, slug).not.toBe(en[slug].title);
+      expect([...leaves(uk[slug]).keys()].sort(), slug).toEqual(
+        [...leaves(en[slug]).keys()].sort(),
+      );
+    }
+  });
+
+  it("keep meta descriptions within 155 characters", () => {
+    for (const locale of ["en", "uk"] as const) {
+      const { t, expertise } = getContent(locale);
+      const metas = [
+        t.meta.description,
+        ...Object.values(t.pages).flatMap((p) =>
+          "metaDescription" in p ? [p.metaDescription] : [],
+        ),
+        ...Object.values(expertise).map((x) => x.metaDescription),
+      ];
+      for (const m of metas) expect(m.length, m).toBeLessThanOrEqual(155);
     }
   });
 });

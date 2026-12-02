@@ -1,32 +1,75 @@
 import { describe, expect, it } from "vitest";
 import { en } from "@/content/en/dictionary";
-import { breadcrumbList, faqPage, professionalService, serializeJsonLd } from "./json-ld";
+import {
+  breadcrumbList,
+  creativeWork,
+  faqPage,
+  person,
+  personId,
+  serializeJsonLd,
+  webPage,
+  webSite,
+} from "./json-ld";
 
-const faq = en.faq.items;
-const services = en.services.items.map((s) => ({ name: s.name, description: s.text }));
+const origin = "https://example.com";
 
-const brand = {
-  name: "OK Studio",
-  url: "https://example.com",
-  description: "Agency",
+const input = {
+  url: origin,
+  name: "Oleh Kakhnych",
+  jobTitle: "Full-Stack Web Engineer",
+  description: "Engineer",
+  image: `${origin}/images/founder.webp`,
   email: "a@b.c",
-  phone: "+1",
-  areaServed: ["Europe"],
-  founder: { name: "Oleh Kakhnych", role: "Founder & CEO" },
-  sameAs: ["https://www.linkedin.com/in/oleg-kakhnych/"],
+  telephone: "+1",
+  sameAs: ["https://www.linkedin.com/in/oleg-kakhnych/", "https://github.com/KakhnychOleg"],
+  knowsAbout: ["React", "TypeScript"],
+  worksFor: "Business Innovation Group",
+  alumniOf: "Mykolaiv National Agrarian University",
 };
 
 describe("JSON-LD builders", () => {
-  it("builds a ProfessionalService with the founder and an offer per service", () => {
-    const ld = professionalService(brand, services);
-    expect(ld["@type"]).toBe("ProfessionalService");
-    expect(ld.founder).toMatchObject({ "@type": "Person", name: "Oleh Kakhnych" });
-    expect(ld.hasOfferCatalog["@type"]).toBe("OfferCatalog");
-    expect(ld.hasOfferCatalog.itemListElement).toHaveLength(services.length);
-    expect(ld.hasOfferCatalog.itemListElement[0].itemOffered.name).toBe(services[0].name);
+  it("builds a Person with a stable id, employer and university", () => {
+    const ld = person(input);
+    expect(ld["@type"]).toBe("Person");
+    expect(ld["@id"]).toBe(`${origin}/#person`);
+    expect(ld.email).toBe("mailto:a@b.c");
+    expect(ld.sameAs).toEqual(input.sameAs);
+    expect(ld.worksFor).toEqual({ "@type": "Organization", name: "Business Innovation Group" });
+    expect(ld.alumniOf).toMatchObject({ "@type": "CollegeOrUniversity" });
+  });
+
+  it("links the WebSite and inner pages back to the person", () => {
+    const site = webSite({ url: origin, name: "Site", description: "d", inLanguage: "en" });
+    expect(site.author).toEqual({ "@id": personId(origin) });
+    const page = webPage({
+      url: `${origin}/about`,
+      name: "About",
+      description: "d",
+      inLanguage: "uk",
+      origin,
+    });
+    expect(page.isPartOf).toEqual({ "@id": `${origin}/#website` });
+    expect(page.about).toEqual({ "@id": personId(origin) });
+  });
+
+  it("describes a project as a CreativeWork created by the person", () => {
+    const ld = creativeWork({
+      name: "SoloDesk",
+      description: "Site",
+      url: "https://solodesk.ch/en-ch",
+      page: `${origin}/work/solodesk`,
+      image: `${origin}/images/shots/solodesk-desktop.webp`,
+      keywords: ["React", "Astro"],
+      inLanguage: "en",
+      origin,
+    });
+    expect(ld["@type"]).toBe("CreativeWork");
+    expect(ld.keywords).toBe("React, Astro");
+    expect(ld.creator).toEqual({ "@id": personId(origin) });
   });
 
   it("builds FAQPage from the same FAQ data the page renders", () => {
+    const faq = en.faq.items;
     const ld = faqPage(faq);
     expect(ld.mainEntity).toHaveLength(faq.length);
     expect(ld.mainEntity[0]).toEqual({
@@ -38,10 +81,10 @@ describe("JSON-LD builders", () => {
 
   it("numbers breadcrumbs from 1", () => {
     const ld = breadcrumbList([
-      { name: "Home", url: "https://example.com/" },
-      { name: "Services", url: "https://example.com/services" },
+      { name: "Home", url: `${origin}/` },
+      { name: "Work", url: `${origin}/work` },
     ]);
-    expect(ld.itemListElement[1]).toMatchObject({ position: 2, name: "Services" });
+    expect(ld.itemListElement[1]).toMatchObject({ position: 2, name: "Work" });
   });
 
   it("escapes < so the content cannot close the script tag", () => {

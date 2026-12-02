@@ -1,12 +1,19 @@
 import { describe, expect, it } from "vitest";
+import { expertiseMeta } from "@/content/expertise";
 import { works } from "@/content/works";
 import {
+  caseWorks,
   categoriesOf,
   deliveredCount,
   filterByCategory,
+  findCase,
   host,
   liveWorks,
+  otherProjects,
   pickCases,
+  relatedCases,
+  slugify,
+  workSlug,
 } from "./works";
 
 describe("works helpers", () => {
@@ -47,14 +54,54 @@ describe("works helpers", () => {
   });
 });
 
-describe("relatedWorks", () => {
-  it("returns live projects of the given categories, screenshots first, capped", async () => {
-    const { relatedWorks } = await import("./works");
-    const { works } = await import("@/content/works");
-    const list = relatedWorks(works, ["care"], 4);
-    expect(list.length).toBeLessThanOrEqual(4);
-    expect(list.every((w) => w.category === "care" && !w.offline)).toBe(true);
-    const firstWithout = list.findIndex((w) => !w.shot);
-    if (firstWithout >= 0) expect(list.slice(firstWithout).every((w) => !w.shot)).toBe(true);
+describe("case pages", () => {
+  it("slugifies project names into URL-safe segments", () => {
+    expect(slugify("EZ Blockchain")).toBe("ez-blockchain");
+    expect(slugify("Overwatch-Clan")).toBe("overwatch-clan");
+    expect(slugify("HR System & Solutions")).toBe("hr-system-and-solutions");
+    expect(slugify("  Venus Med Clinic ")).toBe("venus-med-clinic");
+  });
+
+  it("gives every live project with a shot a unique page", () => {
+    const cases = caseWorks(works);
+    expect(cases).toHaveLength(21);
+    const slugs = cases.map(workSlug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(findCase(works, "solodesk")?.name).toBe("SoloDesk");
+    expect(findCase(works, "admintech")).toBeUndefined();
+  });
+
+  it("only claims a phone mockup where the phone screenshot exists", () => {
+    // Device mockups need both shots; the rest fall back to a browser frame.
+    for (const w of pickCases(works)) expect(w.mobileShot, w.name).toBe(true);
+  });
+
+  it("suggests related projects from the same category first, never the project itself", () => {
+    const solodesk = findCase(works, "solodesk")!;
+    const related = relatedCases(works, solodesk, 3);
+    expect(related).toHaveLength(3);
+    expect(related[0].category).toBe("saas");
+    expect(related.map((w) => w.name)).not.toContain("SoloDesk");
+  });
+
+  it("points every expertise area at live projects only", () => {
+    for (const [slug, meta] of Object.entries(expertiseMeta)) {
+      expect(() => pickCases(works, meta.works), slug).not.toThrow();
+    }
+  });
+});
+
+describe("otherProjects", () => {
+  it("folds Cupidworld affiliates into one network row", () => {
+    const rows = otherProjects(works);
+    const cupid = rows.find((r) => r.work.name === "Cupidworld")!;
+    expect(cupid).toMatchObject({ sites: 5, network: true });
+    expect(rows.some((r) => r.work.partOf)).toBe(false);
+  });
+
+  it("keeps grouped freelance sites as one row with their count", () => {
+    const rows = otherProjects(works);
+    expect(rows.find((r) => r.work.count === 14)).toMatchObject({ sites: 14, network: false });
+    expect(rows.every((r) => r.work.offline)).toBe(true);
   });
 });

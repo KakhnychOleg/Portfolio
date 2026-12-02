@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { works } from "@/content/works";
 import { getContent } from "@/i18n/content";
-import { casesLabels } from "@/i18n/sections";
+import { casePages, casesLabels } from "@/i18n/sections";
 import { liveWorks, pickCases } from "@/lib/works";
 import { Cases } from "./Cases";
 
@@ -13,6 +13,7 @@ describe("Cases", () => {
       <Cases
         cases={pickCases(works)}
         archive={liveWorks(works)}
+        pages={casePages(getContent("en"), works)}
         t={casesLabels(getContent("en"))}
       />,
     );
@@ -41,6 +42,19 @@ describe("Cases", () => {
     expect(within(list).getAllByRole("listitem")).toHaveLength(21);
     expect(screen.queryByRole("button", { name: /more/ })).toBeNull();
   });
+
+  it("links every case to its page and to the live site", () => {
+    setup();
+    const first = screen.getAllByRole("article")[0];
+    expect(within(first).getByRole("link", { name: /Project details SoloDesk/ })).toHaveAttribute(
+      "href",
+      "/work/solodesk",
+    );
+    expect(within(first).getByRole("link", { name: /Visit site SoloDesk/ })).toHaveAttribute(
+      "href",
+      "https://solodesk.ch/en-ch",
+    );
+  });
 });
 
 describe("Cases in Ukrainian", () => {
@@ -49,9 +63,14 @@ describe("Cases in Ukrainian", () => {
       <Cases
         cases={pickCases(works)}
         archive={liveWorks(works)}
+        pages={casePages(getContent("uk"), works)}
         t={casesLabels(getContent("uk"))}
       />,
     );
     expect(screen.getByRole("button", { name: getContent("uk").t.ui.all })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /Деталі проєкту/ })[0]).toHaveAttribute(
+      "href",
+      "/ua/work/solodesk",
+    );
   });
 });
