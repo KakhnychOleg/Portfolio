@@ -1,6 +1,6 @@
 import type { Work } from "./types";
 
-// Every project the founder delivered. Source: the founder's project list and resume. Do not add claims.
+// Every project Oleh built or supported. Source: his project list and resume. Do not add claims.
 // offline: the site is down, parked or the domain lapsed (checked 2026-11-27). Offline projects get no link.
 // shot: screenshot slug in /public/images/shots/<shot>-desktop.webp and -mobile.webp.
 export const works: Work[] = [
@@ -8,9 +8,11 @@ export const works: Work[] = [
     name: "SoloDesk",
     url: "https://solodesk.ch/en-ch",
     shot: "solodesk",
+    mobileShot: true,
     glow: "#249c54",
     category: "saas",
     featured: true,
+    via: "Business Innovation Group",
     summary:
       "Multilingual marketing website for a Swiss accounting SaaS, built at Business Innovation Group.",
     tags: ["React", "Astro", "TypeScript", "i18n", "SEO"],
@@ -28,6 +30,7 @@ export const works: Work[] = [
     name: "LedgerPeek",
     url: "https://ledgerpeek.ch",
     shot: "ledgerpeek",
+    mobileShot: true,
     glow: "#fc6c54",
     category: "saas",
     summary:
@@ -38,6 +41,7 @@ export const works: Work[] = [
     name: "NovaSnap",
     url: "https://novasnap.com.ua",
     shot: "novasnap",
+    mobileShot: true,
     glow: "#e4fc0c",
     category: "platform",
     summary:
@@ -48,8 +52,10 @@ export const works: Work[] = [
     name: "EZ Blockchain",
     url: "https://ezblockchain.net",
     shot: "ezblockchain",
+    mobileShot: true,
     glow: "#3c9cfc",
     category: "corporate",
+    via: "WEZOM",
     summary:
       "New website design implemented, external service integrations, and animation, brought up to modern standards.",
     tags: ["Redesign", "Integrations", "Animation"],
@@ -76,6 +82,7 @@ export const works: Work[] = [
     name: "Polding Group",
     url: "https://poldingroup.com",
     shot: "poldingroup",
+    mobileShot: true,
     glow: "#0cb40c",
     category: "ecommerce",
     summary: "WooCommerce store: redesign and a customer account area.",
@@ -83,6 +90,7 @@ export const works: Work[] = [
   },
   {
     name: "AfricaMatches",
+    partOf: "Cupidworld",
     url: "https://africamatches.com",
     category: "platform",
     offline: true,
@@ -91,6 +99,7 @@ export const works: Work[] = [
   },
   {
     name: "LoveTripHub",
+    partOf: "Cupidworld",
     url: "https://lovetriphub.com",
     category: "platform",
     offline: true,
@@ -99,6 +108,7 @@ export const works: Work[] = [
   },
   {
     name: "SafariHearts",
+    partOf: "Cupidworld",
     url: "https://safarihearts.com",
     category: "platform",
     offline: true,
@@ -107,6 +117,7 @@ export const works: Work[] = [
   },
   {
     name: "DateAsians",
+    partOf: "Cupidworld",
     url: "https://dateasians.com",
     category: "platform",
     offline: true,
@@ -150,6 +161,7 @@ export const works: Work[] = [
     name: "UCOil",
     url: "https://www.ucoil.com.ua",
     shot: "ucoil",
+    mobileShot: true,
     glow: "#840c24",
     category: "corporate",
     summary: "Website built from the layout: multilingual, animation, sliders, tabs.",
@@ -159,8 +171,10 @@ export const works: Work[] = [
     name: "NVA Transportation",
     url: "https://nvatransportation.com",
     shot: "nvatransportation",
+    mobileShot: true,
     glow: "#e4b40c",
     category: "care",
+    via: "WEZOM",
     summary: "SEO customization, optimization, and ongoing fixes for a U.S. freight carrier.",
     tags: ["SEO", "Support"],
   },
@@ -177,6 +191,7 @@ export const works: Work[] = [
     name: "Clever Transco",
     url: "https://clevertransco.com",
     shot: "clevertransco",
+    mobileShot: true,
     glow: "#6c5424",
     category: "corporate",
     summary:
@@ -187,6 +202,7 @@ export const works: Work[] = [
     name: "Allis Trade",
     url: "https://www.allis-trade.com.ua",
     shot: "allistrade",
+    mobileShot: true,
     glow: "#845424",
     category: "corporate",
     summary: "Full website build to design, optimization, and basic SEO.",
@@ -205,6 +221,7 @@ export const works: Work[] = [
     name: "Sauna Zeder",
     url: "https://sauna-zeder.de",
     shot: "saunazeder",
+    mobileShot: true,
     glow: "#843c0c",
     category: "corporate",
     summary: "Full website build to design, optimization, and basic SEO.",
@@ -240,6 +257,7 @@ export const works: Work[] = [
     name: "Brillant Dental",
     url: "https://brillant.dental",
     shot: "brillant",
+    mobileShot: true,
     glow: "#84e4e4",
     category: "care",
     summary: "Migration from Wix to WordPress, new pages and sections, global reusable elements.",
@@ -249,6 +267,7 @@ export const works: Work[] = [
     name: "Venus Med Clinic",
     url: "https://venusmed.clinic",
     shot: "venusmed",
+    mobileShot: true,
     glow: "#b46c54",
     category: "care",
     summary: "Exact Wix-to-WordPress migration with SEO content preserved and a design update.",

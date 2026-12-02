@@ -47,3 +47,14 @@ export const stack: Record<string, [name: string, kind: string][]> = {
  * Never invent entries.
  */
 export const reviews: Review[] = [];
+
+/** Tools Oleh is learning now (from the resume). Shown only as "learning", never as production experience. */
+export const learning = [
+  "Vitest",
+  "Jest",
+  "React Testing Library",
+  "Playwright",
+  "Zustand",
+  "TanStack Query",
+  "Redux Toolkit",
+];

@@ -1,21 +1,41 @@
-// Brand and contact facts. "OK Studio" is a working name until the final name and domain are chosen.
+// Identity and contact facts. Source of truth: Oleh's resume.
 export const site = {
-  name: "OK Studio",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://studio-brown-two-97.vercel.app",
+  name: "Oleh Kakhnych — Full-Stack Web Engineer",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kakhnych.vercel.app",
   email: "kakhnych.oleg@gmail.com",
   phone: "+380936988957",
   phoneDisplay: "+380 93 698 8957",
   telegram: "okay1301",
   linkedin: "https://www.linkedin.com/in/oleg-kakhnych/",
   github: "https://github.com/KakhnychOleg",
-  founder: {
+  repo: "https://github.com/KakhnychOleg/Portfolio",
+  cv: "/Oleh_Kakhnych_CV_Full-Stack.pdf",
+  person: {
     name: "Oleh Kakhnych",
-    role: "Founder & CEO",
+    jobTitle: "Full-Stack Web Engineer",
     photo: "/images/founder.webp",
+    worksFor: "Business Innovation Group",
+    alumniOf: "Mykolaiv National Agrarian University",
+    knowsAbout: [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "Astro",
+      "Node.js",
+      "Payload CMS",
+      "WordPress",
+      "OpenAI API",
+      "Core Web Vitals",
+      "Technical SEO",
+    ],
+  },
+  /** OK Studio, Oleh's web development studio: the writing teaser links to its blog. */
+  studio: {
+    name: "OK Studio",
+    url: "https://studio-brown-two-97.vercel.app",
   },
   /** Google Calendar appointment schedule; `gv=true` makes it embeddable. */
   booking:
     "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3IMTBZ1o-T8ct6UZAWIWTHB4X8OMSDiUHh-Xqlki391VKlgwDIbAfUpZaxUKu8EDm5BtuXcFiJ?gv=true",
-  areaServed: ["Europe", "United States"],
   year: 2026,
 } as const;
