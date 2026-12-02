@@ -4,11 +4,11 @@ import { type Locale, localeNames, localePath, locales } from "./config";
 
 interface PageMeta {
   locale: Locale;
-  /** Path without the locale prefix, e.g. "/services/bug-fixing". */
+  /** Path without the locale prefix, e.g. "/expertise/headless-cms". */
   path: string;
   title?: string;
   description: string;
-  /** Use the title as is, without the "| OK Studio" template. */
+  /** Use the title as is, without the "| Oleh Kakhnych" template. */
   absoluteTitle?: boolean;
 }
 

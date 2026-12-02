@@ -1,72 +1,108 @@
 import type { Faq } from "@/content/types";
 
-export interface Offer {
-  name: string;
-  description: string;
-  url?: string;
-}
+const CONTEXT = "https://schema.org";
 
-interface Brand {
-  name: string;
+export interface PersonInput {
+  /** Site origin, e.g. "https://example.com"; the person's @id hangs off it. */
   url: string;
+  name: string;
+  jobTitle: string;
   description: string;
+  /** Absolute URL of the photo. */
+  image: string;
   email: string;
-  phone: string;
-  areaServed: readonly string[];
-  founder: { name: string; role: string };
+  telephone: string;
   sameAs: readonly string[];
-  /** Language of the page the schema is on, e.g. "en". */
-  inLanguage?: string;
+  knowsAbout: readonly string[];
+  worksFor: string;
+  alumniOf: string;
 }
 
-export function professionalService(brand: Brand, offers: Offer[]) {
+/** Stable @id of the person, so every page can point at the same entity. */
+export const personId = (origin: string) => `${origin}/#person`;
+
+export function person(p: PersonInput) {
   return {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": `${brand.url}/#organization`,
-    name: brand.name,
-    url: brand.url,
-    description: brand.description,
-    email: brand.email,
-    telephone: brand.phone,
-    areaServed: [...brand.areaServed],
-    founder: {
-      "@type": "Person",
-      name: brand.founder.name,
-      jobTitle: brand.founder.role,
-      sameAs: [...brand.sameAs],
-    },
-    knowsAbout: [
-      "Web development",
-      "Web application development",
-      "Next.js",
-      "React",
-      "WordPress",
-      "E-commerce",
-      "Technical SEO",
-      "Core Web Vitals",
-      "Website maintenance",
-    ],
-    ...(brand.inLanguage ? { inLanguage: brand.inLanguage } : {}),
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Web development services",
-      itemListElement: offers.map((o) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: o.name,
-          description: o.description,
-          ...(o.url ? { url: o.url } : {}),
-        },
-      })),
-    },
+    "@context": CONTEXT,
+    "@type": "Person",
+    "@id": personId(p.url),
+    name: p.name,
+    url: p.url,
+    jobTitle: p.jobTitle,
+    description: p.description,
+    image: p.image,
+    email: `mailto:${p.email}`,
+    telephone: p.telephone,
+    sameAs: [...p.sameAs],
+    knowsAbout: [...p.knowsAbout],
+    worksFor: { "@type": "Organization", name: p.worksFor },
+    alumniOf: { "@type": "CollegeOrUniversity", name: p.alumniOf },
+  };
+}
+
+export function webSite(s: { url: string; name: string; description: string; inLanguage: string }) {
+  return {
+    "@context": CONTEXT,
+    "@type": "WebSite",
+    "@id": `${s.url}/#website`,
+    url: s.url,
+    name: s.name,
+    description: s.description,
+    inLanguage: s.inLanguage,
+    author: { "@id": personId(s.url) },
+  };
+}
+
+/** An inner page about the person's work, e.g. an expertise page. */
+export function webPage(p: {
+  url: string;
+  name: string;
+  description: string;
+  inLanguage: string;
+  origin: string;
+}) {
+  return {
+    "@context": CONTEXT,
+    "@type": "WebPage",
+    url: p.url,
+    name: p.name,
+    description: p.description,
+    inLanguage: p.inLanguage,
+    isPartOf: { "@id": `${p.origin}/#website` },
+    about: { "@id": personId(p.origin) },
+  };
+}
+
+/** A project page: the live site as a CreativeWork made by the person. */
+export function creativeWork(w: {
+  name: string;
+  description: string;
+  /** The live project. */
+  url: string;
+  /** The case page on this site. */
+  page: string;
+  image: string;
+  keywords: readonly string[];
+  inLanguage: string;
+  origin: string;
+}) {
+  return {
+    "@context": CONTEXT,
+    "@type": "CreativeWork",
+    name: w.name,
+    description: w.description,
+    url: w.url,
+    mainEntityOfPage: w.page,
+    image: w.image,
+    keywords: w.keywords.join(", "),
+    inLanguage: w.inLanguage,
+    creator: { "@id": personId(w.origin) },
   };
 }
 
 export function faqPage(items: Faq[]) {
   return {
-    "@context": "https://schema.org",
+    "@context": CONTEXT,
     "@type": "FAQPage",
     mainEntity: items.map(({ q, a }) => ({
       "@type": "Question",
@@ -76,54 +112,9 @@ export function faqPage(items: Faq[]) {
   };
 }
 
-/** A single service page: the offer and who provides it. */
-export function serviceSchema(
-  offer: Offer & { url: string },
-  providerId: string,
-  inLanguage: string,
-) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: offer.name,
-    description: offer.description,
-    url: offer.url,
-    inLanguage,
-    provider: { "@id": providerId },
-  };
-}
-
-/** A blog article, published by the studio, written by the founder. */
-export function blogPosting(a: {
-  headline: string;
-  description: string;
-  url: string;
-  datePublished: string;
-  dateModified: string;
-  inLanguage: string;
-  author: { name: string; url: string };
-  publisherId: string;
-  section: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: a.headline,
-    description: a.description,
-    url: a.url,
-    mainEntityOfPage: a.url,
-    datePublished: a.datePublished,
-    dateModified: a.dateModified,
-    inLanguage: a.inLanguage,
-    articleSection: a.section,
-    author: { "@type": "Person", name: a.author.name, url: a.author.url },
-    publisher: { "@id": a.publisherId },
-  };
-}
-
 export function breadcrumbList(items: { name: string; url: string }[]) {
   return {
-    "@context": "https://schema.org",
+    "@context": CONTEXT,
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, i) => ({
       "@type": "ListItem",

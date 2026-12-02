@@ -1,30 +1,31 @@
-import { serviceSlugs } from "@/content/catalog";
 import { site } from "@/content/site";
-import { professionalService } from "@/lib/json-ld";
+import { person, webSite } from "@/lib/json-ld";
 import type { Content } from "./content";
 
-export const organizationId = `${site.url}/#organization`;
+export const absolute = (path: string) => `${site.url}${path === "/" ? "" : path}` || site.url;
 
-/** The studio as a ProfessionalService, with every service page as an offer, in the page's language. */
-export function organization(content: Content) {
-  return professionalService(
-    {
-      name: site.name,
-      url: site.url,
-      description: content.t.meta.description,
-      email: site.email,
-      phone: site.phone,
-      areaServed: site.areaServed,
-      founder: site.founder,
-      sameAs: [site.linkedin, site.github],
-      inLanguage: content.locale,
-    },
-    serviceSlugs.map((slug) => ({
-      name: content.services[slug].name,
-      description: content.services[slug].lead,
-      url: `${site.url}${content.href(`/services/${slug}`)}`,
-    })),
-  );
+/** Oleh as a Person, in the page's language. */
+export function personSchema(content: Content) {
+  return person({
+    url: site.url,
+    name: site.person.name,
+    jobTitle: site.person.jobTitle,
+    description: content.t.meta.description,
+    image: absolute(site.person.photo),
+    email: site.email,
+    telephone: site.phone,
+    sameAs: [site.linkedin, site.github, `https://t.me/${site.telegram}`],
+    knowsAbout: site.person.knowsAbout,
+    worksFor: site.person.worksFor,
+    alumniOf: site.person.alumniOf,
+  });
 }
 
-export const absolute = (path: string) => `${site.url}${path === "/" ? "" : path}` || site.url;
+export function webSiteSchema(content: Content) {
+  return webSite({
+    url: site.url,
+    name: site.name,
+    description: content.t.meta.description,
+    inLanguage: content.locale,
+  });
+}

@@ -1,30 +1,30 @@
 import type { MetadataRoute } from "next";
-import { industrySlugs, serviceSlugs } from "@/content/catalog";
+import { expertiseSlugs } from "@/content/expertise";
 import { site } from "@/content/site";
+import { works } from "@/content/works";
 import { localePath, locales } from "@/i18n/config";
+import { caseWorks, workSlug } from "@/lib/works";
 
-const pages: { path: string; priority: number; lastModified?: string }[] = [
+const pages: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
-  { path: "/services", priority: 0.9 },
-  ...serviceSlugs.map((s) => ({ path: `/services/${s}`, priority: 0.8 })),
-  { path: "/industries", priority: 0.7 },
-  ...industrySlugs.map((s) => ({ path: `/industries/${s}`, priority: 0.6 })),
-  { path: "/work", priority: 0.8 },
-  { path: "/about", priority: 0.6 },
-  { path: "/process", priority: 0.6 },
+  { path: "/about", priority: 0.9 },
+  { path: "/work", priority: 0.9 },
+  ...caseWorks(works).map((w) => ({ path: `/work/${workSlug(w)}`, priority: 0.6 })),
+  { path: "/expertise", priority: 0.8 },
+  ...expertiseSlugs.map((s) => ({ path: `/expertise/${s}`, priority: 0.7 })),
+  { path: "/process", priority: 0.5 },
   { path: "/faq", priority: 0.5 },
-  { path: "/contact", priority: 0.7 },
+  { path: "/contact", priority: 0.8 },
 ];
 
 const abs = (path: string) => `${site.url}${path === "/" ? "" : path}`;
 
 /** Every page in every locale, each with hreflang alternates. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return pages.flatMap(({ path, priority, lastModified }) =>
+  return pages.flatMap(({ path, priority }) =>
     locales.map((locale) => ({
       url: abs(localePath(locale, path)) || site.url,
       changeFrequency: "monthly" as const,
-      ...(lastModified ? { lastModified } : {}),
       priority,
       alternates: {
         languages: Object.fromEntries(locales.map((l) => [l, abs(localePath(l, path))])),
