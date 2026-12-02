@@ -242,7 +242,7 @@ test.describe("portfolio", () => {
     await expect(dialog).toBeVisible();
     const input = dialog.getByRole("combobox");
     await expect(input).toBeFocused();
-    await input.fill("solo");
+    await input.fill("soldesk"); // a typo: fuzzy search still finds SoloDesk
     const first = dialog.getByRole("option").first();
     await expect(first).toHaveAttribute("aria-selected", "true");
     await expect(first).toContainText("SoloDesk");

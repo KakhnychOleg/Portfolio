@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { type Command, normalize, scoreCommand, searchCommands } from "./command-search";
+import {
+  type Command,
+  allowedTypos,
+  editDistance,
+  fuzzyMatch,
+  normalize,
+  scoreCommand,
+  searchCommands,
+} from "./command-search";
 
 const commands: Command[] = [
   { id: "home", group: "Pages", label: "Home", href: "/" },
@@ -69,5 +77,45 @@ describe("searchCommands", () => {
 
   it("scores a non-match as zero", () => {
     expect(scoreCommand(commands[0], "zzz")).toBe(0);
+  });
+});
+
+describe("editDistance", () => {
+  it.each([
+    ["react", "react", 0],
+    ["soldesk", "solodesk", 1], // missing letter
+    ["solodeskk", "solodesk", 1], // extra letter
+    ["reakt", "react", 1], // wrong letter
+    ["raect", "react", 1], // two neighbours swapped
+    ["", "abc", 3],
+  ])("%s → %s is %i", (a, b, expected) => {
+    expect(editDistance(a, b)).toBe(expected);
+  });
+});
+
+describe("fuzzy search", () => {
+  it("tolerates typos in project and skill names", () => {
+    expect(ids(searchCommands(commands, "soldesk"))).toEqual(["solodesk"]);
+    expect(ids(searchCommands(commands, "raect"))).toEqual(["react"]);
+    expect(ids(searchCommands(commands, "downlod"))).toEqual(["cv"]);
+  });
+
+  it("matches a misspelled keyword", () => {
+    expect(ids(searchCommands(commands, "resme"))).toEqual(["cv"]);
+  });
+
+  it("allows no typos in short words and more in long ones", () => {
+    expect(allowedTypos(3)).toBe(0);
+    expect(allowedTypos(5)).toBe(1);
+    expect(allowedTypos(8)).toBe(2);
+    expect(fuzzyMatch("wrk", "work")).toBe(false);
+  });
+
+  it("ranks exact matches above fuzzy ones", () => {
+    const list: Command[] = [
+      { id: "fuzzy", group: "A", label: "Reacts" },
+      { id: "exact", group: "A", label: "Read me" },
+    ];
+    expect(ids(searchCommands(list, "read"))[0]).toBe("exact");
   });
 });
