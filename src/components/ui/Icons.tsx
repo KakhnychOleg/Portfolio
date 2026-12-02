@@ -106,6 +106,16 @@ export function IconSprite() {
           strokeLinejoin="round"
         />
       </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path
+          d="M15.5 15.5L20 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+      </symbol>
       <symbol id="i-close" viewBox="0 0 24 24">
         <path
           d="M6 6l12 12M18 6L6 18"

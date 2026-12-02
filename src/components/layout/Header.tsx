@@ -1,6 +1,8 @@
 import { channels } from "@/content/channels";
 import { site } from "@/content/site";
+import { CommandPalette } from "@/components/ui/CommandPalette";
 import { type Content, expertiseList } from "@/i18n/content";
+import { paletteCommands } from "@/i18n/palette";
 import { ContactMenu } from "./ContactMenu";
 import { LangSwitch } from "./LangSwitch";
 import { Logo } from "./Logo";
@@ -54,6 +56,12 @@ export function Header({ content }: { content: Content }) {
         <Logo label={t.ui.logoHome} href={data.homeHref} />
         <NavMenus data={data} />
         <div className="top-cta">
+          <CommandPalette
+            commands={paletteCommands(content)}
+            labels={t.palette}
+            locale={locale}
+            email={site.email}
+          />
           <LangSwitch locale={locale} label={t.ui.language} />
           <ContactMenu
             channels={localized}

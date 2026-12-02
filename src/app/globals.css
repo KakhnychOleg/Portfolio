@@ -3747,3 +3747,147 @@ form {
     width: 100%;
   }
 }
+
+/* ---------- Command palette (⌘K) ---------- */
+.palette-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.6rem;
+  padding: 0 0.7rem 0 0.8rem;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+.palette-toggle:hover {
+  border-color: var(--ink);
+  background: var(--paper);
+}
+.palette-toggle svg,
+.palette-field svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+}
+.palette-toggle kbd,
+.palette-field kbd {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--paper);
+  white-space: nowrap;
+}
+.palette {
+  width: min(40rem, calc(100vw - 2rem));
+  max-height: min(34rem, calc(100svh - 4rem));
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 40px 80px -20px rgb(0 0 0 / 0.45);
+  overflow: hidden;
+}
+.palette[open] {
+  animation: palette-in 0.22s var(--ease);
+}
+.palette::backdrop {
+  background: rgb(14 14 15 / 0.45);
+  backdrop-filter: blur(4px);
+}
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+.palette-box {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+.palette-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.palette-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+.palette-field input::placeholder {
+  color: var(--muted);
+}
+.palette-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.palette-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+}
+.palette-item[aria-selected="true"] {
+  background: var(--paper);
+  border-left-color: var(--accent);
+}
+.palette-label {
+  font-weight: 600;
+}
+.palette-group {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.palette-empty {
+  padding: 1.5rem 1.2rem;
+  color: var(--muted);
+}
+.palette-foot {
+  margin: 0;
+  padding: 0.7rem 1.1rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+/* Phones rarely have a keyboard: keep the shortcut working, drop the header button. */
+@media (max-width: 1100px) {
+  .palette-toggle {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .palette[open] {
+    animation: none;
+  }
+}
