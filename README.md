@@ -8,12 +8,6 @@ work, FAQ and contact.
 
 ![CI](https://github.com/KakhnychOleg/Portfolio/actions/workflows/ci.yml/badge.svg)
 
-| Desktop                                  | Mobile                                 |
-| ---------------------------------------- | -------------------------------------- |
-| ![Desktop](docs/screenshots/desktop.png) | ![Mobile](docs/screenshots/mobile.png) |
-
-![Project page](docs/screenshots/case.png)
-
 ## Stack
 
 - Next.js 16 (App Router, Cache Components, Turbopack), React 19, TypeScript (strict)
