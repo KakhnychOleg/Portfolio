@@ -235,6 +235,47 @@ test.describe("portfolio", () => {
     await expect(rows).toHaveCount(18);
   });
 
+  test("command palette opens with the keyboard, searches and navigates", async ({ page }) => {
+    await page.goto("/");
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog", { name: "Search pages, projects and actions" });
+    await expect(dialog).toBeVisible();
+    const input = dialog.getByRole("combobox");
+    await expect(input).toBeFocused();
+    await input.fill("solo");
+    const first = dialog.getByRole("option").first();
+    await expect(first).toHaveAttribute("aria-selected", "true");
+    await expect(first).toContainText("SoloDesk");
+    await input.press("Enter");
+    await expect(page).toHaveURL(/\/work\/solodesk$/);
+    await expect(dialog).toBeHidden();
+
+    await page.keyboard.press("/");
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("combobox").fill("zzzz");
+    await expect(dialog.getByText("Nothing found")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  });
+
+  test("command palette passes axe checks", async ({ page }) => {
+    await page.goto("/");
+    await page.keyboard.press("Control+k");
+    await expect(
+      page.getByRole("dialog", { name: "Search pages, projects and actions" }),
+    ).toBeVisible();
+    const result = await new AxeBuilder({ page }).include(".palette").analyze();
+    expect(result.violations).toEqual([]);
+  });
+
+  test("greets developers in the console once", async ({ page }) => {
+    const logs: string[] = [];
+    page.on("console", (m) => m.type() === "log" && logs.push(m.text()));
+    await page.goto("/");
+    await expect.poll(() => logs.filter((l) => l.includes("Hi, fellow developer")).length).toBe(1);
+    expect(logs.join("\n")).toContain("kakhnych.oleg@gmail.com");
+  });
+
   test("contact form validates on the client and on the server", async ({ page, request }) => {
     await page.goto("/");
     await page.getByRole("button", { name: /Send message/ }).click();

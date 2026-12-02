@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Manrope } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { BookingDialog } from "@/components/ui/BookingDialog";
+import { ConsoleHello } from "@/components/ui/ConsoleHello";
 import { IconSprite } from "@/components/ui/Icons";
 import { site } from "@/content/site";
 import { locales } from "@/i18n/config";
@@ -52,6 +53,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <IconSprite />
         <Header content={content} />
         {children}
+        <ConsoleHello />
         <BookingDialog url={site.booking} t={content.t.booking} />
       </body>
     </html>
