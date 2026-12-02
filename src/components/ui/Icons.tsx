@@ -130,6 +130,12 @@ export function IconSprite() {
           fill="currentColor"
         />
       </symbol>
+      <symbol id="i-gh" viewBox="0 0 24 24">
+        <path
+          d="M12 3.3a8.7 8.7 0 0 0-2.75 16.96c.44.08.6-.19.6-.42v-1.5c-2.43.53-2.94-1.04-2.94-1.04-.4-1-.97-1.27-.97-1.27-.8-.54.06-.53.06-.53.87.06 1.33.9 1.33.9.78 1.33 2.04.95 2.54.72.08-.56.3-.95.55-1.17-1.94-.22-3.98-.97-3.98-4.32 0-.95.34-1.73.9-2.34-.1-.22-.39-1.1.08-2.3 0 0 .73-.23 2.4.9a8.3 8.3 0 0 1 4.36 0c1.66-1.13 2.4-.9 2.4-.9.47 1.2.17 2.08.08 2.3.56.61.9 1.39.9 2.34 0 3.36-2.05 4.1-4 4.31.31.27.6.8.6 1.62v2.4c0 .23.15.5.6.42A8.7 8.7 0 0 0 12 3.3z"
+          fill="currentColor"
+        />
+      </symbol>
     </svg>
   );
 }
@@ -164,6 +170,14 @@ export function LinkedInIcon() {
   return (
     <span className="ch in" aria-hidden="true">
       <Icon id="i-in" />
+    </span>
+  );
+}
+
+export function GitHubIcon() {
+  return (
+    <span className="ch in" aria-hidden="true">
+      <Icon id="i-gh" />
     </span>
   );
 }

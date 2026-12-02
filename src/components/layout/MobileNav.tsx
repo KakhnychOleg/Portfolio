@@ -8,8 +8,8 @@ import type { Locale } from "@/i18n/config";
 import { LangSwitch } from "./LangSwitch";
 import { type NavData, isCurrent } from "./NavMenus";
 
-/** Screens of the menu, by id: "root", "services", "industries" and one per service group. */
-type Screen = string;
+/** Screens of the menu, by id: "root" and "expertise". */
+type Screen = "root" | "expertise";
 
 interface Panel {
   id: Screen;
@@ -21,8 +21,8 @@ interface Panel {
 /**
  * Full-screen navigation for widths where the main nav is hidden (≤ 1100px).
  * A modal <dialog> (the browser traps focus and closes it on Escape) holding a drill-down menu:
- * Menu → Services → a service group, and Menu → Industries. Each nested screen slides in with a
- * Back button, its title and the path to it, so long lists never pile up on one screen.
+ * Menu → Expertise. The nested screen slides in with a Back button, its title and the path to it,
+ * so the long list never piles up on the first screen.
  */
 export function MobileNav({
   data,
@@ -34,7 +34,7 @@ export function MobileNav({
   locale: Locale;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const panels = useRef<Record<Screen, HTMLElement | null>>({});
+  const panels = useRef<Partial<Record<Screen, HTMLElement | null>>>({});
   const pathname = usePathname() ?? "/";
   const [path, setPath] = useState<Screen[]>(["root"]);
   const screen = path[path.length - 1];
@@ -61,9 +61,7 @@ export function MobileNav({
 
   const all: Panel[] = [
     { id: "root", title: labels.menu },
-    { id: "services", title: labels.services },
-    ...data.services.map((g) => ({ id: `g:${g.group}`, title: g.name, text: g.text })),
-    { id: "industries", title: labels.industries },
+    { id: "expertise", title: labels.expertise },
   ];
   const titleOf = (id: Screen) => all.find((p) => p.id === id)?.title ?? "";
   const stateOf = (id: Screen) =>
@@ -98,31 +96,16 @@ export function MobileNav({
     if (id === "root")
       return (
         <ul className="mnav-list">
-          {row("services", labels.services)}
-          {row("industries", labels.industries)}
+          {row("expertise", labels.expertise, data.expertise.length)}
           {data.links.map((l) => link(l.href, l.label))}
-          {link(data.faqHref, labels.faq)}
           {link(data.contactHref, labels.contact)}
         </ul>
       );
-    if (id === "services")
-      return (
-        <ul className="mnav-list sub">
-          {data.services.map((g) => row(`g:${g.group}`, g.name, g.items.length))}
-          {link(data.servicesHref, labels.allServices)}
-        </ul>
-      );
-    if (id === "industries")
-      return (
-        <ul className="mnav-list sub">
-          {data.industries.map((i) => link(i.href, i.name, i.short))}
-          {link(data.industriesHref, labels.allIndustries)}
-        </ul>
-      );
-    const group = data.services.find((g) => `g:${g.group}` === id);
-    if (!group) return null;
     return (
-      <ul className="mnav-list sub">{group.items.map((s) => link(s.href, s.name, s.short))}</ul>
+      <ul className="mnav-list sub">
+        {data.expertise.map((x) => link(x.href, x.name, x.short))}
+        {link(data.expertiseHref, labels.allExpertise)}
+      </ul>
     );
   };
 
@@ -150,7 +133,7 @@ export function MobileNav({
         <div className="mnav-top">
           <a className="logo" href={data.homeHref} aria-label={labels.home} onClick={close}>
             OK<b>.</b>
-            <span>Studio</span>
+            <span>Oleh Kakhnych</span>
           </a>
           <LangSwitch locale={locale} label={labels.language} className="lang" />
           <button type="button" className="menu-toggle mnav-close" onClick={close}>
@@ -212,14 +195,8 @@ export function MobileNav({
             ))}
           </div>
           <div className="mnav-cta">
-            <a
-              className="btn btn-ghost"
-              href={data.bookingUrl}
-              target="_blank"
-              rel="noopener"
-              data-book=""
-            >
-              {labels.bookCall} <Arrow />
+            <a className="btn btn-ghost" href={data.cvHref} download>
+              {labels.cv} <Arrow />
             </a>
             <a className="btn btn-accent" href="#contact" onClick={close}>
               {labels.cta} <Arrow />

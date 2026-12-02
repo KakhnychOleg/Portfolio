@@ -1,6 +1,6 @@
 import { channels } from "@/content/channels";
 import { site } from "@/content/site";
-import { type Content, industryList, serviceTree } from "@/i18n/content";
+import { type Content, expertiseList } from "@/i18n/content";
 import { ContactMenu } from "./ContactMenu";
 import { LangSwitch } from "./LangSwitch";
 import { Logo } from "./Logo";
@@ -11,22 +11,18 @@ import { type NavData, NavMenus } from "./NavMenus";
 export function navData(content: Content): NavData {
   const { t, href } = content;
   return {
-    services: serviceTree(content),
-    industries: industryList(content),
+    expertise: expertiseList(content),
     links: [
       { href: href("/work"), label: t.nav.work },
-      { href: href("/process"), label: t.nav.process },
       { href: href("/about"), label: t.nav.about },
+      { href: href("/process"), label: t.nav.process },
+      { href: href("/faq"), label: t.nav.faq },
     ],
     labels: {
-      services: t.nav.services,
-      industries: t.nav.industries,
+      expertise: t.nav.expertise,
       contact: t.nav.contact,
-      faq: t.nav.faq,
-      allServices: t.ui.allServices,
-      servicesLabel: t.mega.servicesLabel,
-      industriesLabel: t.mega.industriesLabel,
-      industriesText: t.mega.industriesText,
+      allExpertise: t.ui.allExpertise,
+      expertiseLabel: t.mega.expertiseLabel,
       featuredLabel: t.mega.featuredLabel,
       featuredTitle: t.mega.featuredTitle,
       featuredText: t.mega.featuredText,
@@ -35,19 +31,16 @@ export function navData(content: Content): NavData {
       closeMenu: t.ui.closeMenu,
       mainNav: t.ui.mainNav,
       mobileNav: t.ui.mobileNav,
-      cta: t.ui.freeEstimate,
+      cta: t.ui.hireMe,
+      cv: t.ui.downloadCv,
       home: t.ui.logoHome,
       language: t.ui.language,
-      bookCall: t.ui.bookCall,
       back: t.ui.back,
-      allIndustries: t.ui.allIndustries,
     },
-    servicesHref: href("/services"),
-    industriesHref: href("/industries"),
+    expertiseHref: href("/expertise"),
     contactHref: href("/contact"),
-    faqHref: href("/faq"),
     homeHref: href("/"),
-    bookingUrl: site.booking,
+    cvHref: site.cv,
   };
 }
 
@@ -69,7 +62,7 @@ export function Header({ content }: { content: Content }) {
           />
           <MobileNav data={data} channels={localized} locale={locale} />
           <a className="btn btn-accent top-quote" href="#contact">
-            {t.ui.getQuote}
+            {t.ui.hireMe}
           </a>
         </div>
       </div>

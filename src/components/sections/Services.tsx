@@ -2,11 +2,19 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { Arrow } from "@/components/ui/Icons";
 import type { Dictionary } from "@/content/en/dictionary";
+import { CodeCard } from "@/components/ui/CodeCard";
+import type { ExpertiseItem } from "@/content/types";
 
-/** Accordion of services; one item is open at a time and the visual on the left follows it. */
-export function Services({ t }: { t: Dictionary["services"] }) {
-  const services = t.items;
+/** Accordion of expertise areas; one item is open at a time and the visual on the left follows it. */
+export function Services({
+  items: services,
+  t,
+}: {
+  items: ExpertiseItem[];
+  t: Dictionary["services"];
+}) {
   const [active, setActive] = useState(0);
   return (
     <section className="sec wrap" id="services" aria-labelledby="services-title">
@@ -36,7 +44,7 @@ export function Services({ t }: { t: Dictionary["services"] }) {
                   />
                 </div>
               ) : (
-                <CodeCard comment={t.codeComment} query={t.codeQuery} />
+                <CodeCard kind={s.code ?? "ai"} t={t} />
               )}
               <figcaption>{s.cap}</figcaption>
             </figure>
@@ -81,6 +89,10 @@ export function Services({ t }: { t: Dictionary["services"] }) {
                         </span>
                       ))}
                     </div>
+                    <a className="exp-more" href={s.href} tabIndex={on ? undefined : -1}>
+                      {t.more} <span className="sr-only">{s.name}</span>
+                      <Arrow />
+                    </a>
                   </div>
                 </div>
               </li>
@@ -89,23 +101,5 @@ export function Services({ t }: { t: Dictionary["services"] }) {
         </ol>
       </div>
     </section>
-  );
-}
-
-function CodeCard({ comment, query }: { comment: string; query: string }) {
-  return (
-    <div className="code-card">
-      <span className="c">{comment}</span>
-      <br />
-      <span className="k">const</span> results = <span className="k">await</span> search({"{"}
-      <br />
-      &nbsp;&nbsp;query: <span className="s">&quot;{query}&quot;</span>,
-      <br />
-      &nbsp;&nbsp;embeddings: openai,
-      <br />
-      &nbsp;&nbsp;limit: <span className="s">10</span>,
-      <br />
-      {"});"}
-    </div>
   );
 }

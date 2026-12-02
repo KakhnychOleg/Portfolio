@@ -3,10 +3,10 @@ import { defaultLocale, localeFromPrefix, localeNames, locales } from "@/i18n/co
 
 /**
  * Public URLs → internal [lang] routes:
- *   /services        → /en/services   (rewrite; English has no prefix)
- *   /ua/services     → /uk/services   (rewrite; the prefix differs from the language code)
+ *   /work        → /en/work   (rewrite; English has no prefix)
+ *   /ua/work     → /uk/work   (rewrite; the prefix differs from the language code)
  * Internal or old addresses redirect to the one canonical public URL:
- *   /en/services → /services,  /uk/services → /ua/services
+ *   /en/work → /work,  /uk/work → /ua/work
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
