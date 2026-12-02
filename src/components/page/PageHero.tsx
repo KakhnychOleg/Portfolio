@@ -26,23 +26,8 @@ interface Props {
 export function PageHero({ crumbs, label, title, lead, cta, pills, aside, label2 }: Props) {
   return (
     <section className={`wrap page-hero${aside ? " has-aside" : ""}`} aria-labelledby="page-title">
-      <JsonLd
-        data={[breadcrumbList(crumbs.map((c) => ({ name: c.name, url: absolute(c.href) })))]}
-      />
       <div>
-        <nav className="crumbs" aria-label={label2 ?? "Breadcrumbs"}>
-          <ol>
-            {crumbs.map((c, i) => (
-              <li key={c.href}>
-                {i < crumbs.length - 1 ? (
-                  <a href={c.href}>{c.name}</a>
-                ) : (
-                  <span aria-current="page">{c.name}</span>
-                )}
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <Crumbs crumbs={crumbs} label={label2} />
         <p className="label">{label}</p>
         <h1 className="page-title" id="page-title">
           {title}
@@ -72,5 +57,27 @@ export function PageHero({ crumbs, label, title, lead, cta, pills, aside, label2
       </div>
       {aside && <div className="page-hero-aside">{aside}</div>}
     </section>
+  );
+}
+
+/** Breadcrumb trail with its BreadcrumbList schema. The last crumb is the current page. */
+export function Crumbs({ crumbs, label }: { crumbs: Crumb[]; label?: string }) {
+  return (
+    <nav className="crumbs" aria-label={label ?? "Breadcrumbs"}>
+      <JsonLd
+        data={[breadcrumbList(crumbs.map((c) => ({ name: c.name, url: absolute(c.href) })))]}
+      />
+      <ol>
+        {crumbs.map((c, i) => (
+          <li key={c.href}>
+            {i < crumbs.length - 1 ? (
+              <a href={c.href}>{c.name}</a>
+            ) : (
+              <span aria-current="page">{c.name}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }

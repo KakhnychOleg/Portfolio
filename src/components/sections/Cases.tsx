@@ -14,6 +14,7 @@ export interface CasesLabels {
   filterLabel: string;
   all: string;
   visitSite: string;
+  projectDetails: string;
   allProjects: string;
   more: string;
   categories: Record<Category, string>;
@@ -23,6 +24,8 @@ interface Props {
   cases: Work[];
   /** Every live project, for the "All projects" list. */
   archive: Work[];
+  /** Case page path by project name. */
+  pages: Record<string, string>;
   t: CasesLabels;
   /** Open the "All projects" list from the start (the Work page). */
   archiveOpenInitially?: boolean;
@@ -31,7 +34,7 @@ interface Props {
 }
 
 /** Sticky stacking case cards with category filters, then a paginated list of all live projects. */
-export function Cases({ cases, archive, t, archiveOpenInitially = false, asPage }: Props) {
+export function Cases({ cases, archive, pages, t, archiveOpenInitially = false, asPage }: Props) {
   const categoryLabel = t.categories;
   const H = asPage ? "h1" : "h2";
   const [filter, setFilter] = useState<Category | "all">("all");
@@ -87,10 +90,16 @@ export function Cases({ cases, archive, t, archiveOpenInitially = false, asPage 
                     </span>
                   ))}
                 </div>
-                <a className="btn btn-ghost" href={w.url} rel="noopener">
-                  {t.visitSite} <span className="sr-only">{w.name}</span>
-                  <Arrow />
-                </a>
+                <div className="case-actions">
+                  <a className="btn btn-accent" href={pages[w.name]}>
+                    {t.projectDetails} <span className="sr-only">{w.name}</span>
+                    <Arrow />
+                  </a>
+                  <a className="btn btn-ghost" href={w.url} rel="noopener">
+                    {t.visitSite} <span className="sr-only">{w.name}</span>
+                    <Arrow />
+                  </a>
+                </div>
               </div>
               <div className="case-media" aria-hidden="true">
                 {w.shot && <Device shot={w.shot} />}
@@ -113,7 +122,7 @@ export function Cases({ cases, archive, t, archiveOpenInitially = false, asPage 
         <ul className="archive" id="archive" hidden={!archiveOpen}>
           {page.items.map((w) => (
             <li key={w.name}>
-              <a href={w.url} rel="noopener">
+              <a href={pages[w.name] ?? w.url}>
                 <b>{w.name}</b>
                 <span>{categoryLabel[w.category]}</span>
                 <span>{w.summary}</span>

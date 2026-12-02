@@ -14,8 +14,28 @@ export function host(url: string): string {
   return new URL(url).hostname.replace(/^www\./, "");
 }
 
+/** URL-safe slug: "EZ Blockchain" → "ez-blockchain", "HR System & Solutions" → "hr-system-and-solutions". */
+export function slugify(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export const workSlug = (work: Work) => slugify(work.name);
+
 export function liveWorks(works: Work[]): Work[] {
   return works.filter((w) => !w.offline);
+}
+
+/** Live single projects with a screenshot: each one gets a page under /work/<slug>. */
+export function caseWorks(works: Work[]): Work[] {
+  return liveWorks(works).filter((w) => w.shot && !w.count);
+}
+
+export function findCase(works: Work[], slug: string): Work | undefined {
+  return caseWorks(works).find((w) => workSlug(w) === slug);
 }
 
 /** Every site delivered, counting grouped rows (e.g. "14 freelance sites") by their count. */
@@ -43,10 +63,32 @@ export function filterByCategory(works: Work[], category: Category | "all"): Wor
   return category === "all" ? works : works.filter((w) => w.category === category);
 }
 
-/** Live projects from the given categories, those with screenshots first, at most `limit`. */
-export function relatedWorks(works: Work[], categories: Category[], limit: number): Work[] {
-  return liveWorks(works)
-    .filter((w) => categories.includes(w.category) && !w.count)
-    .sort((a, b) => Number(Boolean(b.shot)) - Number(Boolean(a.shot)))
-    .slice(0, limit);
+/** Other live projects for a case page: same category first, then the rest, at most `limit`. */
+export function relatedCases(works: Work[], work: Work, limit: number): Work[] {
+  const others = caseWorks(works).filter((w) => w.name !== work.name);
+  const same = others.filter((w) => w.category === work.category);
+  const rest = others.filter((w) => w.category !== work.category);
+  return [...same, ...rest].slice(0, limit);
+}
+
+export interface OtherProject {
+  work: Work;
+  /** Sites this row stands for: the project itself plus its affiliates, or a group's count. */
+  sites: number;
+  /** The row folds a network of affiliated sites. */
+  network: boolean;
+}
+
+/**
+ * Offline projects for the "Other projects" list. Affiliates (`partOf`) fold into their main
+ * project's row, so a network of five sites reads as one line.
+ */
+export function otherProjects(works: Work[]): OtherProject[] {
+  const offline = works.filter((w) => w.offline);
+  return offline
+    .filter((w) => !w.partOf)
+    .map((work) => {
+      const affiliates = offline.filter((w) => w.partOf === work.name).length;
+      return { work, sites: (work.count ?? 1) + affiliates, network: affiliates > 0 };
+    });
 }

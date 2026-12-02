@@ -4,7 +4,7 @@ import { BASE, deckPoints, keyPolygons, trackpadPoints } from "@/lib/laptop-base
 const KEYS = keyPolygons();
 
 /** Laptop + phone showing the first screen of a site. Decorative: the case text carries the content. */
-export function Device({ shot }: { shot: string }) {
+export function Device({ shot, priority }: { shot: string; priority?: boolean }) {
   return (
     <div className="device">
       <div className="laptop">
@@ -16,6 +16,8 @@ export function Device({ shot }: { shot: string }) {
               width={1440}
               height={900}
               sizes="(max-width: 1000px) 80vw, 38rem"
+              fetchPriority={priority ? "high" : undefined}
+              loading={priority ? "eager" : undefined}
             />
           </div>
         </div>
