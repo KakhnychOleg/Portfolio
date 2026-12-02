@@ -1,37 +1,42 @@
 import { describe, expect, it } from "vitest";
-import { BASE, keyPolygons, quad, xAt } from "./laptop-base";
-
-const parse = (points: string) => points.split(" ").map((p) => p.split(",").map(Number));
+import { BASE, ROWS, keyPolygons, quad, xAt } from "./laptop-base";
 
 describe("laptop base geometry", () => {
-  it("narrows the deck at the hinge and spans full width at the front", () => {
+  it("insets the back edge and spans the full width at the front", () => {
     expect(xAt(0, 0)).toBe(BASE.back);
     expect(xAt(1, 0)).toBe(BASE.width - BASE.back);
     expect(xAt(0, BASE.depth)).toBe(0);
     expect(xAt(1, BASE.depth)).toBe(BASE.width);
   });
 
-  it("draws a quad wider at the front than at the back", () => {
-    const [tl, tr, br, bl] = parse(quad(0.2, 0.8, 10, 60));
-    expect(br[0] - bl[0]).toBeGreaterThan(tr[0] - tl[0]);
-    expect(tl[1]).toBe(10);
-    expect(bl[1]).toBe(60);
+  it("is symmetric around the centre", () => {
+    for (const y of [0, 30, 74, BASE.depth]) {
+      expect(xAt(0.2, y) + xAt(0.8, y)).toBeCloseTo(BASE.width);
+    }
   });
 
-  it("lays out 70 keys inside the deck, row by row without overlap", () => {
-    const keys = keyPolygons().map(parse);
-    expect(keys).toHaveLength(14 + 14 + 14 + 13 + 12 + 10);
-    for (const k of keys) {
-      for (const [x, y] of k) {
-        expect(x).toBeGreaterThan(0);
-        expect(x).toBeLessThan(BASE.width);
-        expect(y).toBeGreaterThan(0);
-        expect(y).toBeLessThan(BASE.depth);
+  it("draws one polygon per key", () => {
+    const total = ROWS.reduce((n, r) => n + r.keys.length, 0);
+    expect(keyPolygons()).toHaveLength(total);
+  });
+
+  it("makes a quad wider at the front than at the back", () => {
+    const pts = quad(0.4, 0.6, 10, 60)
+      .split(" ")
+      .map((p) => p.split(",").map(Number));
+    const backWidth = pts[1][0] - pts[0][0];
+    const frontWidth = pts[2][0] - pts[3][0];
+    expect(frontWidth).toBeGreaterThan(backWidth);
+  });
+
+  it("keeps every key inside the deck", () => {
+    for (const poly of keyPolygons()) {
+      for (const [x, y] of poly.split(" ").map((p) => p.split(",").map(Number))) {
+        expect(y).toBeGreaterThanOrEqual(0);
+        expect(y).toBeLessThanOrEqual(BASE.depth);
+        expect(x).toBeGreaterThanOrEqual(xAt(0, y) - 0.01);
+        expect(x).toBeLessThanOrEqual(xAt(1, y) + 0.01);
       }
     }
-    // The first key of each row starts below the previous row's last key.
-    const firstRow = keys.slice(0, 14);
-    const secondRowTop = keys[14][0][1];
-    expect(secondRowTop).toBeGreaterThan(Math.max(...firstRow.map((k) => k[2][1])));
   });
 });

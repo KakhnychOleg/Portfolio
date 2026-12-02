@@ -2,14 +2,15 @@
 
 import { useEffect, useState } from "react";
 
-/** This page's real Largest Contentful Paint, measured in the visitor's browser. */
-export function LiveLcp() {
-  const [value, setValue] = useState("measuring");
-
+/** This page's Largest Contentful Paint, measured in the visitor's browser. */
+export function LiveLcp({ className }: { className?: string }) {
+  const [value, setValue] = useState("…");
   useEffect(() => {
-    if (!PerformanceObserver.supportedEntryTypes?.includes("largest-contentful-paint")) {
-      // Older Safari and Firefox do not report LCP.
-      const id = requestAnimationFrame(() => setValue("n/a in this browser"));
+    const supported =
+      typeof PerformanceObserver !== "undefined" &&
+      PerformanceObserver.supportedEntryTypes?.includes("largest-contentful-paint");
+    if (!supported) {
+      const id = requestAnimationFrame(() => setValue("n/a"));
       return () => cancelAnimationFrame(id);
     }
     const observer = new PerformanceObserver((list) => {
@@ -19,6 +20,5 @@ export function LiveLcp() {
     observer.observe({ type: "largest-contentful-paint", buffered: true });
     return () => observer.disconnect();
   }, []);
-
-  return <>{value}</>;
+  return <dd className={className}>{value}</dd>;
 }

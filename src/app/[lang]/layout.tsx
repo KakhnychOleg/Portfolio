@@ -1,0 +1,59 @@
+import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Manrope } from "next/font/google";
+import { Header } from "@/components/layout/Header";
+import { BookingDialog } from "@/components/ui/BookingDialog";
+import { IconSprite } from "@/components/ui/Icons";
+import { site } from "@/content/site";
+import { locales } from "@/i18n/config";
+import { contentFor } from "@/i18n/content";
+import { pageMetadata } from "@/i18n/metadata";
+import "../globals.css";
+
+const manrope = Manrope({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin", "cyrillic"],
+  weight: ["500"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { locale, t } = await contentFor(params);
+  return {
+    metadataBase: new URL(site.url),
+    title: { default: t.meta.title, template: t.meta.titleTemplate },
+    robots: { index: true, follow: true },
+    ...pageMetadata({ locale, path: "/", description: t.meta.description }),
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
+
+export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
+  const content = await contentFor(params);
+  return (
+    <html lang={content.locale} className={`${manrope.variable} ${mono.variable}`}>
+      <body>
+        <a className="skip" href="#top">
+          {content.t.ui.skip}
+        </a>
+        <IconSprite />
+        <Header content={content} />
+        {children}
+        <BookingDialog url={site.booking} t={content.t.booking} />
+      </body>
+    </html>
+  );
+}

@@ -1,55 +1,58 @@
-import { LiveLcp } from "@/components/ui/LiveLcp";
-import { LocalTime } from "@/components/ui/LocalTime";
-import { profile } from "@/content/profile";
+import { BookLink } from "@/components/ui/BookingDialog";
+import { Arrow } from "@/components/ui/Icons";
+import { site } from "@/content/site";
+import { DotMorph } from "@/components/ui/DotMorph";
+import type { Dictionary } from "@/content/en/dictionary";
 
-export function Hero() {
-  const [first, last] = profile.name.split(" ");
+export function Hero({ t, marquee }: { t: Dictionary; marquee: string[] }) {
+  const { hero } = t;
   return (
-    <section className="hero wrap" aria-labelledby="hero-name">
-      <h1 className="hero-name" id="hero-name">
-        <span className="sr-only">{profile.name}</span>
-        <span className="ln" aria-hidden="true">
-          <span>{first}</span>
-        </span>
-        <span className="ln" aria-hidden="true">
-          <span>
-            {last}
-            <i className="stop" />
-          </span>
-        </span>
-      </h1>
-      <div>
-        <div className="redline" aria-hidden="true" />
-        <div className="hero-foot">
-          <p className="lead">{profile.lead}</p>
-          <dl className="meta mono">
-            <div>
-              <dt>Based in</dt>
-              <dd>{profile.location}</dd>
-            </div>
-            <div>
-              <dt>Local time</dt>
-              <dd>
-                <LocalTime timeZone={profile.timeZone} label="Kyiv" />
-              </dd>
-            </div>
-            <div>
-              <dt>This page, LCP</dt>
-              <dd className="good">
-                <LiveLcp />
-              </dd>
-            </div>
-          </dl>
-          <div className="cta-row">
-            <a className="btn btn-solid" href="#work">
-              See the work
+    <>
+      <section className="wrap hero" aria-labelledby="hero-title">
+        <div>
+          <p className="label">{hero.label}</p>
+          <h1 id="hero-title">
+            <span className="sr-only">{hero.srTitle}</span>
+            {hero.lines.map((line) => (
+              <span key={line} className="ln" aria-hidden="true">
+                <span>{line}</span>
+              </span>
+            ))}
+          </h1>
+          <p className="lead">{hero.lead}</p>
+          <div className="hero-cta">
+            <a className="btn btn-accent" href="#contact">
+              {t.ui.freeEstimate} <Arrow />
             </a>
-            <a className="btn btn-ghost" href={`mailto:${profile.email}`}>
-              Email me
-            </a>
+            <BookLink url={site.booking}>
+              {t.ui.bookCall} <Arrow />
+            </BookLink>
           </div>
         </div>
+        <div className="hero-visual" aria-hidden="true">
+          <DotMorph labels={{ stages: hero.stages }} />
+        </div>
+      </section>
+
+      <section className="trust" aria-label={hero.trustLabel}>
+        <div className="trust-grid">
+          {t.trust.map((x) => (
+            <div key={x.title}>
+              <b>{x.title}</b>
+              <span>{x.text}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <div className="marquee" role="region" aria-label={hero.marqueeLabel}>
+        <div className="marquee-track">
+          {[...marquee, ...marquee].map((name, i) => (
+            <span key={i} aria-hidden={i >= marquee.length || undefined}>
+              {name}
+            </span>
+          ))}
+        </div>
       </div>
-    </section>
+    </>
   );
 }

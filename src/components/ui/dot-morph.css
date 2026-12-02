@@ -1,0 +1,141 @@
+/* Hero dot morph. Supersedes the `.hero-visual canvas` rules in globals.css. */
+.dm {
+  position: absolute;
+  inset: 0;
+}
+
+/* The canvas bleeds past the box (mostly left, up and down) so the shapes read larger without
+   widening the column the three-line heading depends on. It never takes pointer events: the
+   component listens on window, so the heading and buttons underneath stay clickable. */
+.hero-visual .dm-canvas {
+  position: absolute;
+  inset: auto;
+  left: -10%;
+  top: -8%;
+  width: 115%;
+  height: 112%;
+  pointer-events: none;
+  opacity: 0;
+  animation: dm-in 0.9s ease 0.15s forwards;
+}
+@keyframes dm-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.dm-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 0.5rem);
+  transition:
+    opacity 0.6s ease 0.4s,
+    transform 0.6s var(--ease) 0.4s;
+}
+.dm-caption[data-ready] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.dm-ticks {
+  display: flex;
+  gap: 0.25rem;
+}
+.dm-ticks i {
+  position: relative;
+  width: 1.25rem;
+  height: 0.1875rem;
+  border-radius: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+.dm-ticks i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+.dm-caption[data-stage="0"] .dm-ticks i:nth-child(1)::after,
+.dm-caption[data-stage="1"] .dm-ticks i:nth-child(2)::after,
+.dm-caption[data-stage="2"] .dm-ticks i:nth-child(3)::after {
+  transform: none;
+}
+
+.dm-labels {
+  display: grid;
+}
+.dm-label {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.6em);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s var(--ease);
+}
+.dm-label b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.dm-caption[data-stage="0"] .dm-label:nth-child(1),
+.dm-caption[data-stage="1"] .dm-label:nth-child(2),
+.dm-caption[data-stage="2"] .dm-label:nth-child(3) {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1000px) {
+  /* Stacked layout: the animation follows the text and buttons, across the full column. */
+  .hero .hero-visual {
+    order: 1;
+    justify-self: stretch;
+    width: 100%;
+    max-width: 34rem;
+    max-height: none;
+    margin: 0 auto;
+  }
+  .hero-visual .dm-canvas {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .dm-caption {
+    bottom: 0;
+    font-size: 0.6875rem;
+  }
+}
+
+/* Phones: edge to edge, the full width of the screen. */
+@media (max-width: 480px) {
+  .hero .hero-visual {
+    width: calc(100% + 2 * var(--g));
+    max-width: none;
+    margin-inline: calc(-1 * var(--g));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual .dm-canvas {
+    animation: none;
+    opacity: 1;
+  }
+  .dm-caption,
+  .dm-label,
+  .dm-ticks i::after {
+    transition: none;
+  }
+}

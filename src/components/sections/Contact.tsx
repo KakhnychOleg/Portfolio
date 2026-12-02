@@ -1,30 +1,48 @@
-import { profile } from "@/content/profile";
+import Image from "next/image";
+import { Footer } from "@/components/layout/Footer";
+import { BookLink } from "@/components/ui/BookingDialog";
+import { Arrow } from "@/components/ui/Icons";
+import { site } from "@/content/site";
+import type { Content } from "@/i18n/content";
+import { ContactForm } from "./ContactForm";
 
-export function Contact() {
+/**
+ * Dark panel with the brief form; the agency footer sits inside the same panel. Ends every page.
+ * Messenger links live in the header menu and the footer right below, so they are not repeated here.
+ */
+export function Contact({ content }: { content: Content }) {
+  const { t } = content;
   return (
-    <section className="contact wrap" id="contact" aria-labelledby="contact-title">
-      <p className="mono">Open to remote Full-Stack and Senior Frontend roles</p>
-      <h2 id="contact-title">
-        Got a product that has to be fast
-        <i />
-      </h2>
-      <a className="mail" href={`mailto:${profile.email}`}>
-        {profile.email}
-      </a>
-      <div className="contact-links">
-        {profile.links.map((l) => (
-          <a key={l.label} href={l.href}>
-            {l.label}
-          </a>
-        ))}
-        <a href={profile.resume} download>
-          Resume (PDF)
-        </a>
+    <section className="dark panel contact" id="contact" aria-labelledby="contact-title">
+      <div className="wrap">
+        <div className="contact-grid">
+          <div>
+            <p className="label">{t.contact.label}</p>
+            <h2 id="contact-title">
+              {t.contact.title} <span>{t.contact.titleAccent}</span>
+            </h2>
+            <div className="ceo">
+              <Image src={site.founder.photo} alt="" width={64} height={64} sizes="4rem" />
+              <div>
+                <b>{site.founder.name}</b>
+                <span>
+                  {site.founder.role}. {t.contact.ceoNote}
+                </span>
+              </div>
+            </div>
+            <BookLink url={site.booking} className="btn btn-accent contact-book">
+              {t.ui.bookCall} <Arrow />
+            </BookLink>
+          </div>
+          <ContactForm
+            services={Object.values(content.services).map((s) => s.name)}
+            budgets={t.contact.budgets}
+            email={site.email}
+            t={t.contact.form}
+          />
+        </div>
+        <Footer content={content} />
       </div>
-      <footer className="site-foot mono">
-        <span>© 2026 {profile.name}</span>
-        <span>Built with Next.js, measured live</span>
-      </footer>
     </section>
   );
 }

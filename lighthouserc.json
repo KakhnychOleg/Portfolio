@@ -1,9 +1,9 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "npx next start -p 3200",
+      "startServerCommand": "npx next start -p 3300",
       "startServerReadyPattern": "Ready",
-      "url": ["http://localhost:3200/"],
+      "url": ["http://localhost:3300/"],
       "numberOfRuns": 3
     },
     "assert": {
@@ -17,6 +17,9 @@
         "categories:seo": ["error", { "minScore": 0.95 }]
       }
     },
-    "upload": { "target": "temporary-public-storage" }
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci/reports"
+    }
   }
 }

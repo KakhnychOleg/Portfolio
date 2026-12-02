@@ -1,23 +1,21 @@
 import type { NextConfig } from "next";
 
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  partialPrefetching: true,
-  experimental: {
-    // One page with ~6 KB of CSS: inlining removes the render-blocking stylesheet request.
-    inlineCss: true,
-  },
+  poweredByHeader: false,
   images: {
+    // AVIF first, WebP as the fallback; sources in /public/images are already WebP.
     formats: ["image/avif", "image/webp"],
-    qualities: [70, 75],
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
 };
 

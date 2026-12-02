@@ -1,47 +1,67 @@
-// WCAG 2.x contrast check for every text colour the page uses on its black background.
-// Translucent colours are composited over the background first. Exits 1 on any failure.
-const BG = [12, 11, 11]; // --black #0c0b0b
-const BONE = [237, 235, 230];
+// WCAG 2.x contrast check for every text/background pair the design uses.
+// Exits with code 1 if a pair falls below AA (4.5:1 for normal text, 3:1 for large text).
+// Usage: npm run contrast
 
-const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-const over = (rgb, a, bg = BG) => rgb.map((c, i) => Math.round(c * a + bg[i] * (1 - a)));
-const lum = (rgb) => {
-  const [r, g, b] = rgb.map((c) => {
-    const s = c / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-const ratio = (a, b) => {
-  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-};
+const WHITE = "#ffffff";
+const PAPER = "#f3f3f1";
+const INK = "#0e0e0f";
+const INK_2 = "#1a1a1c";
 
-// [name, foreground, background, minimum] — 4.5 for body text, 3 for large display text.
-const pairs = [
-  ["bone text", BONE, BG, 4.5],
-  ["--dim text (60% bone)", over(BONE, 0.6), BG, 4.5],
-  ["other projects name (75% bone)", over(BONE, 0.75), BG, 4.5],
-  ["job bullets (82% bone)", over(BONE, 0.82), BG, 4.5],
-  ["--accent-ink text #ff4a3d", hex("#ff4a3d"), BG, 4.5],
-  ["black on bone button", BG, BONE, 4.5],
-  ["row name on red hover (large text)", BONE, hex("#e2231a"), 3],
-  ["row details on red hover (white)", [255, 255, 255], hex("#e2231a"), 4.5],
-  [
-    "header text over translucent header",
-    over(BONE, 0.6, over(BG, 0.72, BONE)),
-    over(BG, 0.72),
-    4.5,
-  ],
+/** [label, foreground, background, large text?] — rgba foregrounds are blended over the background. */
+const PAIRS = [
+  ["Body text on white", INK, WHITE],
+  ["Muted text on white", "#5f5f66", WHITE],
+  ["Muted text on paper (chips, FAQ)", "#5f5f66", PAPER],
+  ["Accent headline on white (large)", "#e2231a", WHITE, true],
+  ["Accent-ink link hover / live LCP on white", "#c41d15", WHITE],
+  ["White on accent button", WHITE, "#e2231a"],
+  ["White on accent hover", WHITE, "#c41d15"],
+  ["White on ink", WHITE, INK],
+  ["Muted on ink (62% white)", "rgba(255,255,255,0.62)", INK],
+  ["Muted on ink-2 (form labels, cards)", "rgba(255,255,255,0.62)", INK_2],
+  ["Marquee names on ink (55% white, large)", "rgba(255,255,255,0.55)", INK, true],
+  ["Accent text on ink", "#ff4a3d", INK],
+  ["Accent text on ink-2", "#ff4a3d", INK_2],
+  ["Icon ring: accent on white (non-text, 3:1)", "#e2231a", WHITE, true],
+  ["Icon ring: accent-on-dark on ink (non-text, 3:1)", "#ff4a3d", INK, true],
+  ["Icon glyph: white on accent (hover)", WHITE, "#e2231a", true],
+  ["Founder caption muted on frosted white", "#5f5f66", "rgba(255,255,255,0.82)"],
 ];
 
-let failed = 0;
-for (const [name, fg, bg, min] of pairs) {
-  const r = ratio(fg, bg);
-  const ok = r >= min;
-  if (!ok) failed++;
-  console.log(
-    `${ok ? "pass" : "FAIL"}  ${r.toFixed(2).padStart(5)}:1  (min ${min})  ${name}`,
-  );
+function parse(color, under = [255, 255, 255]) {
+  if (color.startsWith("#")) {
+    const n = parseInt(color.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  const [r, g, b, a = 1] = color.match(/[\d.]+/g).map(Number);
+  return [r, g, b].map((c, i) => c * a + under[i] * (1 - a));
 }
-process.exit(failed ? 1 : 0);
+
+function luminance([r, g, b]) {
+  const lin = (c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+export function contrast(fg, bg) {
+  // A translucent background is assumed to sit on the darkest photo tone we use (#d9dbe0 placeholder).
+  const bgRgb = parse(bg, [217, 219, 224]);
+  const fgRgb = parse(fg, bgRgb);
+  const [a, b] = [luminance(fgRgb), luminance(bgRgb)].sort((x, y) => y - x);
+  return (a + 0.05) / (b + 0.05);
+}
+
+let failed = 0;
+for (const [label, fg, bg, large] of PAIRS) {
+  const ratio = contrast(fg, bg);
+  const min = large ? 3 : 4.5;
+  const ok = ratio >= min;
+  if (!ok) failed++;
+  console.log(`${ok ? "pass" : "FAIL"}  ${ratio.toFixed(2).padStart(5)}:1  (min ${min})  ${label}`);
+}
+if (failed) {
+  console.error(`\n${failed} pair(s) below WCAG AA`);
+  process.exit(1);
+}

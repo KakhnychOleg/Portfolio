@@ -1,0 +1,115 @@
+/* 5 cards, 3s per card, 15s loop. Slot k sits 26px higher and 60px deeper than slot k-1. */
+.sstack {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding-top: 6.5rem;
+  --loop: 15s;
+}
+.sstack-scene {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+.sstack-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.35);
+  transform: translate3d(0, calc(var(--k) * -26px), calc(var(--k) * -60px));
+  animation: sstack var(--loop) var(--ease) infinite;
+  animation-delay: calc(((var(--n) - var(--k)) * -3s));
+}
+.sstack-card:first-child {
+  animation-delay: 0s;
+}
+.sstack-card img {
+  width: 100%;
+  height: auto;
+}
+@keyframes sstack {
+  0%,
+  16% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  20% {
+    transform: translate3d(-45%, 8%, 60px) rotate(-8deg);
+    opacity: 0;
+  }
+  20.5% {
+    transform: translate3d(0, -104px, -240px);
+    opacity: 0;
+  }
+  24%,
+  36% {
+    transform: translate3d(0, -104px, -240px);
+    opacity: 1;
+  }
+  40%,
+  56% {
+    transform: translate3d(0, -78px, -180px);
+  }
+  60%,
+  76% {
+    transform: translate3d(0, -52px, -120px);
+  }
+  80%,
+  96% {
+    transform: translate3d(0, -26px, -60px);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+.sstack-badge {
+  position: absolute;
+  left: -1rem;
+  bottom: -1.5rem;
+  z-index: 2;
+  display: grid;
+  gap: 0.1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 30px 50px -25px rgb(0 0 0 / 0.5);
+  transform: translateZ(200px);
+  animation: sstack-float 6s ease-in-out infinite;
+}
+.sstack-badge b {
+  font-size: 2.2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent-on-dark);
+}
+.sstack-badge span {
+  font-weight: 600;
+}
+.sstack-badge small {
+  color: var(--muted-dark);
+  font-size: 0.8rem;
+}
+@keyframes sstack-float {
+  50% {
+    transform: translate3d(0, -8px, 200px);
+  }
+}
+@media (max-width: 640px) {
+  .sstack {
+    padding-top: 3.5rem;
+  }
+  .sstack-badge {
+    left: 0;
+    padding: 0.8rem 1rem;
+  }
+  .sstack-badge b {
+    font-size: 1.7rem;
+  }
+}

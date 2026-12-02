@@ -1,73 +1,63 @@
-import { render } from "@testing-library/react";
+import { act, render } from "@testing-library/react";
 import { useRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { sceneProgress, useScrollProgress } from "./useScrollProgress";
+import { progressOf, useScrollProgress } from "./useScrollProgress";
 
-describe("sceneProgress", () => {
-  const vh = 1000;
-  const h = 2400;
-
-  it("is all zeros while the scene is below the viewport", () => {
-    expect(sceneProgress(vh, h, vh)).toEqual({ text: 0, open: 0, on: 0, scroll: 0 });
+describe("progressOf", () => {
+  it("maps the scroll through a tall element to 0..1", () => {
+    expect(progressOf({ top: 0, height: 3000 }, 1000)).toBe(0);
+    expect(progressOf({ top: -1000, height: 3000 }, 1000)).toBe(0.5);
+    expect(progressOf({ top: -2000, height: 3000 }, 1000)).toBe(1);
   });
 
-  it("opens the lid fully once the scene reaches the top", () => {
-    const v = sceneProgress(0, h, vh);
-    expect(v.open).toBe(1);
-    expect(v.text).toBe(1);
-    expect(v.scroll).toBe(0);
+  it("clamps before and after the element", () => {
+    expect(progressOf({ top: 500, height: 3000 }, 1000)).toBe(0);
+    expect(progressOf({ top: -9000, height: 3000 }, 1000)).toBe(1);
   });
 
-  it("scrolls the screen to the end when the pin is released", () => {
-    expect(sceneProgress(-(h - vh), h, vh)).toEqual({
-      text: 1,
-      open: 1,
-      on: 1,
-      scroll: 1,
-    });
-  });
-
-  it("stays within 0..1 far past the scene", () => {
-    const v = sceneProgress(-99999, h, vh);
-    expect(Object.values(v).every((n) => n >= 0 && n <= 1)).toBe(true);
+  it("handles elements shorter than the viewport", () => {
+    expect(progressOf({ top: 10, height: 500 }, 1000)).toBe(0);
+    expect(progressOf({ top: -1, height: 500 }, 1000)).toBe(1);
   });
 });
 
-function Scene() {
-  const ref = useRef<HTMLDivElement>(null);
-  useScrollProgress(ref);
-  return <div ref={ref} data-testid="scene" />;
-}
-
-const mockMotion = (reduce: boolean) =>
-  vi.stubGlobal("matchMedia", (q: string) => ({
-    matches: reduce && q.includes("reduce"),
-  }));
-
 describe("useScrollProgress", () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => vi.restoreAllMocks());
 
-  it("writes the CSS variables on mount", () => {
-    mockMotion(false);
-    const { getByTestId } = render(<Scene />);
-    const style = getByTestId("scene").style;
-    for (const v of ["--text", "--open", "--on", "--scroll"]) {
-      expect(style.getPropertyValue(v)).not.toBe("");
-    }
-  });
+  function Probe({
+    onProgress,
+    enabled = true,
+  }: {
+    onProgress: (p: number) => void;
+    enabled?: boolean;
+  }) {
+    const ref = useRef<HTMLDivElement>(null);
+    useScrollProgress(ref, onProgress, enabled);
+    return <div ref={ref} />;
+  }
 
-  it("batches scroll events into one animation frame", () => {
-    mockMotion(false);
-    const raf = vi.fn(() => 1);
-    vi.stubGlobal("requestAnimationFrame", raf);
-    render(<Scene />);
+  it("reports once on mount and batches scroll events into one frame", () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => frames.push(cb));
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
+      top: -384,
+      height: 1536,
+    } as DOMRect);
+    const onProgress = vi.fn();
+    render(<Probe onProgress={onProgress} />);
+    expect(onProgress).toHaveBeenCalledTimes(1);
+
     for (let i = 0; i < 20; i++) window.dispatchEvent(new Event("scroll"));
-    expect(raf).toHaveBeenCalledTimes(1);
+    expect(frames).toHaveLength(1);
+    act(() => frames[0](0));
+    expect(onProgress).toHaveBeenCalledTimes(2);
+    expect(onProgress).toHaveBeenLastCalledWith(0.5); // jsdom innerHeight is 768
   });
 
-  it("does nothing with reduced motion", () => {
-    mockMotion(true);
-    const { getByTestId } = render(<Scene />);
-    expect(getByTestId("scene").style.getPropertyValue("--open")).toBe("");
+  it("does nothing when disabled", () => {
+    const onProgress = vi.fn();
+    render(<Probe onProgress={onProgress} enabled={false} />);
+    window.dispatchEvent(new Event("scroll"));
+    expect(onProgress).not.toHaveBeenCalled();
   });
 });
