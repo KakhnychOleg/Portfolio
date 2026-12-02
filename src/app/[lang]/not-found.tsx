@@ -5,18 +5,18 @@ import { Arrow } from "@/components/ui/Icons";
 import { type Locale, localeOfPath, localePath } from "@/i18n/config";
 
 // not-found gets no params, so the locale comes from the URL. Kept tiny to stay out of the bundle.
-const copy: Record<Locale, { title: string; text: string; home: string; services: string }> = {
+const copy: Record<Locale, { title: string; text: string; home: string; work: string }> = {
   en: {
     title: "This page doesn't exist",
-    text: "The link may be old or mistyped. Start from the home page or see what we do.",
+    text: "The link may be old or mistyped. Start from the home page or see my work.",
     home: "Home page",
-    services: "Services",
+    work: "Work",
   },
   uk: {
     title: "Такої сторінки немає",
-    text: "Посилання могло застаріти або містити помилку. Почніть з головної або перегляньте послуги.",
+    text: "Посилання могло застаріти або містити помилку. Почніть з головної або перегляньте мої роботи.",
     home: "Головна",
-    services: "Послуги",
+    work: "Роботи",
   },
 };
 
@@ -32,8 +32,8 @@ export default function NotFound() {
         <a className="btn btn-accent" href={localePath(locale, "/")}>
           {t.home} <Arrow />
         </a>
-        <a className="btn btn-ghost" href={localePath(locale, "/services")}>
-          {t.services} <Arrow />
+        <a className="btn btn-ghost" href={localePath(locale, "/work")}>
+          {t.work} <Arrow />
         </a>
       </div>
     </main>

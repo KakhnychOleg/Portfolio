@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
-import { Head, LinkCards } from "@/components/page/Blocks";
+import { Head } from "@/components/page/Blocks";
 import { CtaBand } from "@/components/page/CtaBand";
 import { PageHero } from "@/components/page/PageHero";
 import { ShotStack } from "@/components/page/ShotStack";
 import { WorkCards } from "@/components/page/WorkCards";
 import { Contact } from "@/components/sections/Contact";
+import { Experience } from "@/components/sections/Experience";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { Founder } from "@/components/sections/Founder";
 import { Stack } from "@/components/sections/Stack";
 import { Why } from "@/components/sections/Why";
-import { stack } from "@/content/sections";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { learning, stack } from "@/content/sections";
 import { site } from "@/content/site";
 import { works } from "@/content/works";
-import { contentFor, industryList } from "@/i18n/content";
+import { contentFor } from "@/i18n/content";
 import { pageMetadata } from "@/i18n/metadata";
+import { personSchema } from "@/i18n/schema";
 import { localizeWorks } from "@/i18n/sections";
-import { deliveredCount, pickCases } from "@/lib/works";
+import { faqPage } from "@/lib/json-ld";
+import { deliveredCount, pickCases, workSlug } from "@/lib/works";
 
 type Props = PageProps<"/[lang]/about">;
 
@@ -34,21 +38,22 @@ export default async function AboutPage({ params }: Props) {
   const { t, href } = content;
   const a = t.pages.about;
   const cases = localizeWorks(content, pickCases(works));
-  // The FAQ answers that are about the studio rather than about a project.
-  const faq = [t.faq.items[10], t.faq.items[9], t.faq.items[8], t.faq.items[7]];
+  // Availability, time zone, languages and code samples: what people ask about the person.
+  const faq = [t.faq.items[0], t.faq.items[4], t.faq.items[5], t.faq.items[9]];
 
   return (
     <main id="top">
+      <JsonLd data={[personSchema(content), faqPage(faq)]} />
       <PageHero
         crumbs={[
           { name: t.ui.home, href: href("/") },
           { name: t.nav.about, href: href("/about") },
         ]}
         label2={t.ui.breadcrumbs}
-        label={t.why.label}
-        title={t.why.title}
-        lead={t.why.paragraphs[0]}
-        cta={{ primary: t.ui.freeEstimate }}
+        label={a.label}
+        title={a.title}
+        lead={a.lead}
+        cta={{ primary: t.ui.hireMe, secondary: { label: t.ui.downloadCv, href: site.cv } }}
         aside={
           <ShotStack
             shots={cases.slice(0, 5).map((w) => ({ shot: w.shot!, name: w.name }))}
@@ -61,41 +66,40 @@ export default async function AboutPage({ params }: Props) {
         }
       />
 
-      <Founder t={t.founder} onLinkedIn={t.ui.onLinkedIn} />
+      <Founder t={t.founder} onLinkedIn={t.ui.onLinkedIn} cv={t.ui.downloadCv} />
 
-      <section className="sec wrap" style={{ paddingTop: 0 }} aria-labelledby="path-title">
-        <Head label={a.pathLabel} title={a.pathTitle} id="path-title" />
-        <ol className="path">
-          {a.path.map((p) => (
-            <li key={p.title}>
-              <span>{p.year}</span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Experience t={t.experience} flush />
 
-      <section className="dark panel sec" aria-labelledby="cmp-title">
-        <div className="wrap">
-          <Head label={a.compareLabel} title={a.compareTitle} id="cmp-title" />
-          <div className="compare" role="table" aria-labelledby="cmp-title">
-            <div className="compare-row compare-head" role="row">
-              <span role="columnheader">{a.compareTopic}</span>
-              <span role="columnheader">{a.compareThem}</span>
-              <span role="columnheader">{a.compareUs}</span>
+      <section className="sec wrap" style={{ paddingTop: 0 }} aria-labelledby="edu-title">
+        <Head label={a.educationLabel} title={a.educationTitle} id="edu-title" />
+        <div className="edu">
+          <div className="edu-card">
+            <span className="label">{a.educationLabel}</span>
+            <h3>{a.degree}</h3>
+            <p>{a.school}</p>
+            <small>{a.years}</small>
+          </div>
+          <div className="edu-card">
+            <span className="label">{a.languagesLabel}</span>
+            <dl className="langs">
+              {a.languages.map(([name, level]) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>{level}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="edu-card">
+            <span className="label">{a.learningLabel}</span>
+            <p>{a.learningText}</p>
+            <div className="tags">
+              {learning.map((x) => (
+                <span key={x} className="pill">
+                  {x}
+                </span>
+              ))}
             </div>
-            {a.compare.map(([topic, them, us]) => (
-              <div key={topic} className="compare-row" role="row">
-                <b role="rowheader">{topic}</b>
-                <span role="cell" data-label={a.compareThem}>
-                  {them}
-                </span>
-                <span role="cell" data-label={a.compareUs}>
-                  {us}
-                </span>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -103,22 +107,21 @@ export default async function AboutPage({ params }: Props) {
       <Why
         t={{ ...t.why, paragraphs: t.why.paragraphs.slice(1) }}
         delivered={deliveredCount(works)}
-        flush={false}
       />
 
       <section className="sec wrap" style={{ paddingTop: 0 }} aria-labelledby="works-title">
         <Head label={a.worksLabel} title={a.worksTitle} id="works-title" />
-        <WorkCards works={cases.slice(0, 3)} categories={t.categories} visit={t.ui.visitSite} />
-      </section>
-
-      <section className="sec wrap" style={{ paddingTop: 0 }} aria-labelledby="ind-title">
-        <Head label={a.industriesLabel} title={a.industriesTitle} id="ind-title" />
-        <LinkCards items={industryList(content)} />
+        <WorkCards
+          works={cases.slice(0, 4)}
+          categories={t.categories}
+          visit={t.ui.visitSite}
+          pageHref={(w) => href(`/work/${workSlug(w)}`)}
+        />
       </section>
 
       <CtaBand
         title={a.ctaTitle}
-        button={t.ui.freeEstimate}
+        button={t.ui.hireMe}
         book={{ url: site.booking, label: t.ui.bookCall }}
       />
 

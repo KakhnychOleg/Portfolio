@@ -4,14 +4,23 @@ import { Arrow, LinkedInIcon } from "@/components/ui/Icons";
 import type { Dictionary } from "@/content/en/dictionary";
 import { site } from "@/content/site";
 
-/** The founder's approach: a short thesis and four principles a client can hold us to. */
-export function Founder({ t, onLinkedIn }: { t: Dictionary["founder"]; onLinkedIn: string }) {
+/** About block: photo, a short thesis and four principles a team can hold Oleh to. */
+export function Founder({
+  t,
+  onLinkedIn,
+  cv,
+}: {
+  t: Dictionary["founder"];
+  onLinkedIn: string;
+  /** Label of the CV download button. */
+  cv: string;
+}) {
   return (
     <section className="sec wrap" id="about" aria-labelledby="about-title">
       <div className="founder">
         <figure className="founder-photo">
           <Image
-            src={site.founder.photo}
+            src={site.person.photo}
             alt={t.photoAlt}
             width={800}
             height={800}
@@ -19,14 +28,10 @@ export function Founder({ t, onLinkedIn }: { t: Dictionary["founder"]; onLinkedI
           />
           <figcaption>
             <div>
-              <b>{site.founder.name}</b>
-              <span>{site.founder.role}</span>
+              <b>{site.person.name}</b>
+              <span>{t.role}</span>
             </div>
-            <a
-              href={site.linkedin}
-              aria-label={`${site.founder.name} ${onLinkedIn}`}
-              rel="noopener"
-            >
+            <a href={site.linkedin} aria-label={`${site.person.name} ${onLinkedIn}`} rel="noopener">
               <LinkedInIcon />
             </a>
           </figcaption>
@@ -48,9 +53,14 @@ export function Founder({ t, onLinkedIn }: { t: Dictionary["founder"]; onLinkedI
               </li>
             ))}
           </ol>
-          <BookLink url={site.booking} className="btn btn-accent founder-cta">
-            {t.cta} <Arrow />
-          </BookLink>
+          <div className="hero-cta founder-cta">
+            <BookLink url={site.booking} className="btn btn-accent">
+              {t.cta} <Arrow />
+            </BookLink>
+            <a className="btn btn-ghost" href={site.cv} download>
+              {cv} <Arrow />
+            </a>
+          </div>
         </div>
       </div>
     </section>

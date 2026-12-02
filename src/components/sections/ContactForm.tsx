@@ -7,8 +7,7 @@ import { type FieldErrors, mailtoHref, validateContact } from "@/lib/contact-sch
 import { fmt } from "@/lib/format";
 
 interface Props {
-  services: string[];
-  budgets: string[];
+  topics: string[];
   email: string;
   t: Dictionary["contact"]["form"];
 }
@@ -19,7 +18,7 @@ type Status = { kind: "idle" | "sending" | "sent" | "error"; text: string };
  * Validates in the browser for instant feedback, then on the server (/api/contact).
  * Until an email provider is connected the server answers with a mailto: link that opens the mail app.
  */
-export function ContactForm({ services, budgets, email, t }: Props) {
+export function ContactForm({ topics, email, t }: Props) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle", text: t.idle });
   const sent = fmt(t.sent, { email });
@@ -96,20 +95,17 @@ export function ContactForm({ services, budgets, email, t }: Props) {
         {error("phone")}
       </div>
       <div className="field">
-        <label htmlFor="f-service">{t.service}</label>
-        <select id="f-service" name="service">
-          {[t.notSure, ...services].map((s) => (
+        <label htmlFor="f-topic">{t.topic}</label>
+        <select id="f-topic" name="topic">
+          {topics.map((s) => (
             <option key={s}>{s}</option>
           ))}
         </select>
       </div>
       <div className="field full">
-        <label htmlFor="f-budget">{t.budget}</label>
-        <select id="f-budget" name="budget">
-          {budgets.map((b) => (
-            <option key={b}>{b}</option>
-          ))}
-        </select>
+        <label htmlFor="f-company">{t.company}</label>
+        <input id="f-company" {...field("company")} autoComplete="organization" />
+        {error("company")}
       </div>
       <div className="field full">
         <label htmlFor="f-msg">{t.message}</label>

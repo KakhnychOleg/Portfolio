@@ -1,10 +1,17 @@
-import { BookLink } from "@/components/ui/BookingDialog";
 import { Arrow } from "@/components/ui/Icons";
 import { site } from "@/content/site";
 import { DotMorph } from "@/components/ui/DotMorph";
 import type { Dictionary } from "@/content/en/dictionary";
 
-export function Hero({ t, marquee }: { t: Dictionary; marquee: string[] }) {
+export function Hero({
+  t,
+  marquee,
+  contactHref,
+}: {
+  t: Dictionary;
+  marquee: string[];
+  contactHref: string;
+}) {
   const { hero } = t;
   return (
     <>
@@ -21,12 +28,12 @@ export function Hero({ t, marquee }: { t: Dictionary; marquee: string[] }) {
           </h1>
           <p className="lead">{hero.lead}</p>
           <div className="hero-cta">
-            <a className="btn btn-accent" href="#contact">
-              {t.ui.freeEstimate} <Arrow />
+            <a className="btn btn-accent" href={contactHref}>
+              {t.ui.hireMe} <Arrow />
             </a>
-            <BookLink url={site.booking}>
-              {t.ui.bookCall} <Arrow />
-            </BookLink>
+            <a className="btn btn-ghost" href={site.cv} download>
+              {t.ui.downloadCv} <Arrow />
+            </a>
           </div>
         </div>
         <div className="hero-visual" aria-hidden="true">

@@ -28,7 +28,8 @@ export default async function ProcessPage({ params }: Props) {
   const { t, href } = content;
   const p = t.pages.process;
   const steps = t.process.steps;
-  const longest = Math.max(...p.timelines.map((x) => x.weeks));
+  // Testing, AI tools, takeover and availability: the process questions people ask.
+  const faq = [t.faq.items[6], t.faq.items[8], t.faq.items[7], t.faq.items[0]];
   return (
     <main id="top">
       <PageHero
@@ -40,7 +41,7 @@ export default async function ProcessPage({ params }: Props) {
         label={t.process.label}
         title={t.process.title}
         lead={p.lead}
-        cta={{ primary: t.ui.startProject }}
+        cta={{ primary: t.ui.hireMe }}
         aside={<ProcessDial steps={steps.map((s) => s.name)} label={p.stepLabel} />}
       />
 
@@ -57,7 +58,7 @@ export default async function ProcessPage({ params }: Props) {
         </ol>
       </section>
 
-      <Process steps={steps} t={{ ...t.process, cta: t.ui.startProject }} />
+      <Process steps={steps} t={{ ...t.process, cta: t.ui.hireMe }} />
 
       <section className="sec wrap" aria-labelledby="day-title">
         <Head label={p.dayLabel} title={p.dayTitle} id="day-title" />
@@ -81,34 +82,30 @@ export default async function ProcessPage({ params }: Props) {
               ))}
             </ul>
           </div>
-          <div aria-labelledby="time-title" role="group">
-            <Head label={p.timelineLabel} title={p.timelineTitle} id="time-title" />
-            <ul className="timeline">
-              {p.timelines.map((x) => (
-                <li key={x.name}>
-                  <div>
-                    <b>{x.name}</b>
-                    <span>{x.range}</span>
-                  </div>
-                  <i aria-hidden="true">
-                    <i style={{ "--w": x.weeks / longest } as React.CSSProperties} />
-                  </i>
-                </li>
+          <div aria-labelledby="tools-title" role="group">
+            <Head label={p.toolsLabel} title={p.toolsTitle} id="tools-title" />
+            <ul className="qa-list">
+              {p.tools.map((q) => (
+                <li key={q}>{q}</li>
               ))}
             </ul>
-            <p className="timeline-note">{p.timelineNote}</p>
+            <p className="timeline-note">
+              <a href={site.repo} rel="noopener">
+                github.com/KakhnychOleg/Portfolio
+              </a>
+            </p>
           </div>
         </div>
       </section>
 
       <CtaBand
         title={p.ctaTitle}
-        button={t.ui.freeEstimate}
+        button={t.ui.hireMe}
         book={{ url: site.booking, label: t.ui.bookCall }}
       />
 
       <Engagement t={t.engagement} />
-      <FaqSection items={t.faq.items.slice(0, 4)} t={{ ...t.faq, cta: t.ui.askQuestion }} />
+      <FaqSection items={faq} t={{ ...t.faq, cta: t.ui.askQuestion }} />
       <Contact content={content} />
     </main>
   );

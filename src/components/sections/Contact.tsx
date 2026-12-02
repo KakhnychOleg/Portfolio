@@ -7,7 +7,7 @@ import type { Content } from "@/i18n/content";
 import { ContactForm } from "./ContactForm";
 
 /**
- * Dark panel with the brief form; the agency footer sits inside the same panel. Ends every page.
+ * Dark panel with the contact form; the site footer sits inside the same panel. Ends every page.
  * Messenger links live in the header menu and the footer right below, so they are not repeated here.
  */
 export function Contact({ content }: { content: Content }) {
@@ -22,24 +22,24 @@ export function Contact({ content }: { content: Content }) {
               {t.contact.title} <span>{t.contact.titleAccent}</span>
             </h2>
             <div className="ceo">
-              <Image src={site.founder.photo} alt="" width={64} height={64} sizes="4rem" />
+              <Image src={site.person.photo} alt="" width={64} height={64} sizes="4rem" />
               <div>
-                <b>{site.founder.name}</b>
+                <b>{site.person.name}</b>
                 <span>
-                  {site.founder.role}. {t.contact.ceoNote}
+                  {t.founder.role}. {t.contact.note}
                 </span>
               </div>
             </div>
-            <BookLink url={site.booking} className="btn btn-accent contact-book">
-              {t.ui.bookCall} <Arrow />
-            </BookLink>
+            <div className="contact-actions">
+              <BookLink url={site.booking} className="btn btn-accent contact-book">
+                {t.ui.bookCall} <Arrow />
+              </BookLink>
+              <a className="btn btn-ghost contact-book" href={site.cv} download>
+                {t.ui.downloadCv} <Arrow />
+              </a>
+            </div>
           </div>
-          <ContactForm
-            services={Object.values(content.services).map((s) => s.name)}
-            budgets={t.contact.budgets}
-            email={site.email}
-            t={t.contact.form}
-          />
+          <ContactForm topics={t.contact.topics} email={site.email} t={t.contact.form} />
         </div>
         <Footer content={content} />
       </div>
