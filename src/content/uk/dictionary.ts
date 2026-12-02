@@ -66,7 +66,7 @@ const experience: ExperienceItem[] = [
 const faq: Faq[] = [
   {
     q: "Ви відкриті до повної зайнятості?",
-    a: "Так. Я шукаю віддалену роль Full-Stack або Senior Frontend у продуктовій команді. Також відкритий до контрактів і окремих проєктів.",
+    a: "Так. Я шукаю віддалену роль Full-Stack або Frontend у продуктовій команді. Також відкритий до контрактів і окремих проєктів.",
   },
   {
     q: "Який ваш основний стек?",
@@ -187,7 +187,7 @@ const models: EngagementModel[] = [
     badge: "Пріоритет",
     popular: true,
     name: "Повна зайнятість віддалено",
-    text: "Позиція Full-Stack або Senior Frontend у продуктовій команді, з вашими інструментами, репозиторієм і процесами.",
+    text: "Позиція Full-Stack або Frontend у продуктовій команді, з вашими інструментами, репозиторієм і процесами.",
     list: [
       "React, TypeScript, Next.js або Astro",
       "Перетин із європейським робочим днем",
@@ -248,10 +248,10 @@ export const uk: Dictionary = {
   meta: {
     title: "Олег Кахнич — Full-Stack веброзробник (React, TypeScript)",
     description:
-      "Full-stack розробник із досвідом 5+ років у React, TypeScript, Next.js і Astro. Відкритий до віддаленої роботи Full-Stack або Senior Frontend. Роботи, CV.",
+      "Full-stack розробник із досвідом 5+ років у React, TypeScript, Next.js і Astro. Відкритий до віддаленої роботи Full-Stack або Frontend. Роботи, CV.",
     ogTitle: "Олег Кахнич — Full-Stack веброзробник",
     ogDescription:
-      "Створюю швидкі веб-продукти, які легко знайти, на React і TypeScript. Відкритий до віддалених ролей Full-Stack і Senior Frontend.",
+      "Створюю швидкі веб-продукти, які легко знайти, на React і TypeScript. Відкритий до віддалених ролей Full-Stack і Frontend.",
     titleTemplate: "%s | Олег Кахнич",
   },
   ui: {
@@ -304,8 +304,7 @@ export const uk: Dictionary = {
     expertiseLabel: "Що я роблю",
     featuredLabel: "Відкритий до роботи",
     featuredTitle: "Шукаєте React і TypeScript інженера?",
-    featuredText:
-      "Я шукаю віддалену роль Full-Stack або Senior Frontend і відкритий до окремих проєктів.",
+    featuredText: "Я шукаю віддалену роль Full-Stack або Frontend і відкритий до окремих проєктів.",
     featuredCta: "Найняти мене",
   },
   channels: {
@@ -330,7 +329,7 @@ export const uk: Dictionary = {
     { title: "Фронтенд", text: "React, TypeScript, Next.js, Astro" },
     { title: "Full-stack", text: "Node.js, REST API, Payload CMS, WordPress" },
     { title: "Швидкість і SEO", text: "Lighthouse 90+, технічне SEO, AI-пошук" },
-    { title: "Відкритий до роботи", text: "Віддалена роль Full-Stack або Senior Frontend" },
+    { title: "Відкритий до роботи", text: "Віддалена роль Full-Stack або Frontend" },
   ],
   services: {
     label: "Експертиза",
@@ -584,7 +583,7 @@ export const uk: Dictionary = {
     contact: {
       metaTitle: "Контакти: найняти віддаленого React і TypeScript інженера",
       metaDescription:
-        "Шукаєте віддаленого Full-Stack або Senior Frontend інженера чи маєте проєкт? Напишіть Олегу Кахничу на email, у Telegram, WhatsApp або через форму.",
+        "Шукаєте віддаленого Full-Stack або Frontend інженера чи маєте проєкт? Напишіть Олегу Кахничу на email, у Telegram, WhatsApp або через форму.",
     },
   },
 };

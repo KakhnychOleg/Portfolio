@@ -74,7 +74,7 @@ const experience: ExperienceItem[] = [
 const faq: Faq[] = [
   {
     q: "Are you open to a full-time role?",
-    a: "Yes. I'm looking for a remote Full-Stack or Senior Frontend role in a product team. I'm also open to contracts and selected projects.",
+    a: "Yes. I'm looking for a remote Full-Stack or Frontend role in a product team. I'm also open to contracts and selected projects.",
   },
   {
     q: "What is your main stack?",
@@ -195,7 +195,7 @@ const models: EngagementModel[] = [
     badge: "Priority",
     popular: true,
     name: "Full-time remote role",
-    text: "A Full-Stack or Senior Frontend position in a product team, working in your tools, repository and rituals.",
+    text: "A Full-Stack or Frontend position in a product team, working in your tools, repository and rituals.",
     list: [
       "React, TypeScript, Next.js or Astro",
       "Overlap with European working hours",
@@ -256,10 +256,10 @@ export const en = {
   meta: {
     title: "Oleh Kakhnych — Full-Stack Web Engineer (React, TypeScript)",
     description:
-      "Full-stack developer with 5+ years in React, TypeScript, Next.js and Astro. Open to remote Full-Stack or Senior Frontend roles. Live work, CV, contact.",
+      "Full-stack developer with 5+ years in React, TypeScript, Next.js and Astro. Open to remote Full-Stack or Frontend roles. Live work, CV, contact.",
     ogTitle: "Oleh Kakhnych — Full-Stack Web Engineer",
     ogDescription:
-      "I build fast, findable web products with React and TypeScript. Open to remote Full-Stack and Senior Frontend roles.",
+      "I build fast, findable web products with React and TypeScript. Open to remote Full-Stack and Frontend roles.",
     titleTemplate: "%s | Oleh Kakhnych",
   },
   ui: {
@@ -313,7 +313,7 @@ export const en = {
     featuredLabel: "Open to work",
     featuredTitle: "Hiring a React & TypeScript engineer?",
     featuredText:
-      "I'm looking for a remote Full-Stack or Senior Frontend role, and I'm open to selected projects.",
+      "I'm looking for a remote Full-Stack or Frontend role, and I'm open to selected projects.",
     featuredCta: "Hire me",
   },
   channels: {
@@ -338,7 +338,7 @@ export const en = {
     { title: "Frontend", text: "React, TypeScript, Next.js, Astro" },
     { title: "Full-stack", text: "Node.js, REST APIs, Payload CMS, WordPress" },
     { title: "Speed & SEO", text: "Lighthouse 90+, technical SEO, AI search" },
-    { title: "Open to work", text: "Remote Full-Stack or Senior Frontend role" },
+    { title: "Open to work", text: "Remote Full-Stack or Frontend role" },
   ],
   services: {
     label: "Expertise",
@@ -592,7 +592,7 @@ export const en = {
     contact: {
       metaTitle: "Contact: hire a remote React & TypeScript engineer",
       metaDescription:
-        "Hiring a remote Full-Stack or Senior Frontend engineer, or have a project? Write to Oleh Kakhnych by email, Telegram, WhatsApp or the form.",
+        "Hiring a remote Full-Stack or Frontend engineer, or have a project? Write to Oleh Kakhnych by email, Telegram, WhatsApp or the form.",
     },
   },
 };
