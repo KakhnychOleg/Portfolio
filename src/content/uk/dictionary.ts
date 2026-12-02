@@ -395,35 +395,6 @@ export const uk: Dictionary = {
     lead: "Мій пріоритет — повна зайнятість віддалено. Також я відкритий до контрактної роботи та окремих проєктів.",
     models,
   },
-  writing: {
-    label: "Статті",
-    title: "Статті з моєї студії",
-    lead: "Я також пишу практичні гайди для блогу OK Studio, моєї студії веброзробки. Три, з яких варто почати:",
-    source: "Блог OK Studio",
-    items: [
-      {
-        slug: "core-web-vitals-guide",
-        tag: "Швидкість",
-        cover: "performance-seo",
-        title: "Core Web Vitals на практиці: що реально впливає на LCP, INP і CLS",
-        text: "Практичний гайд про три метрики Core Web Vitals і виправлення, що їх покращують.",
-      },
-      {
-        slug: "technical-seo-launch-checklist",
-        tag: "SEO",
-        cover: "performance-seo",
-        title: "Технічне SEO: чекліст перед запуском або перезапуском сайту",
-        text: "Технічна SEO-робота, яку варто завершити до запуску чи перезапуску сайту.",
-      },
-      {
-        slug: "multilingual-website-hreflang",
-        tag: "Багатомовність",
-        cover: "development",
-        title: "Багатомовний сайт: структура URL, hreflang і x-default",
-        text: "Як побудувати URL, hreflang і x-default для сайту кількома мовами.",
-      },
-    ],
-  },
   faq: {
     label: "FAQ",
     title: "Запитання рекрутерів і клієнтів",

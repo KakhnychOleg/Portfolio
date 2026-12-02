@@ -403,35 +403,6 @@ export const en = {
     lead: "My priority is a full-time remote role. I'm also open to contract work and selected projects.",
     models,
   },
-  writing: {
-    label: "Writing",
-    title: "Articles from my studio",
-    lead: "I also write practical guides for the blog of OK Studio, my web development studio. Three to start with:",
-    source: "OK Studio blog",
-    items: [
-      {
-        slug: "core-web-vitals-guide",
-        tag: "Speed",
-        cover: "performance-seo",
-        title: "Core Web Vitals in practice: what actually moves LCP, INP and CLS",
-        text: "A practical guide to the three Core Web Vitals and the fixes that improve them.",
-      },
-      {
-        slug: "technical-seo-launch-checklist",
-        tag: "SEO",
-        cover: "performance-seo",
-        title: "Technical SEO checklist before you launch or relaunch a website",
-        text: "The technical SEO work to finish before a site goes live or is relaunched.",
-      },
-      {
-        slug: "multilingual-website-hreflang",
-        tag: "Multilingual",
-        cover: "development",
-        title: "Multilingual websites: URL structure, hreflang and x-default",
-        text: "How to structure URLs, hreflang and x-default for a site in several languages.",
-      },
-    ],
-  },
   faq: {
     label: "FAQ",
     title: "Questions recruiters and clients ask",

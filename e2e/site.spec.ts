@@ -26,10 +26,11 @@ test.describe("portfolio", () => {
   test("ships content and structured data in the HTML", async ({ request }) => {
     const html = await (await request.get("/")).text();
     expect(html).toContain("What I bring to a team");
-    expect(html).toContain("Are you open to a full-time role?");
     expect(html).toContain('"@type":"Person"');
     expect(html).toContain('"@type":"WebSite"');
-    expect(html).toContain('"@type":"FAQPage"');
+    // FAQ and the writing teaser live on their own pages now, not on the home page.
+    expect(html).not.toContain('"@type":"FAQPage"');
+    expect(html).not.toContain("Articles from my studio");
     expect(html).toContain('rel="canonical"');
   });
 
