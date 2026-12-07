@@ -4,7 +4,7 @@ Personal site of a Full-Stack Web Engineer (React, TypeScript, Next.js, Astro). 
 English and Ukrainian: home, expertise areas, live projects with a page each, experience, how I
 work, FAQ and contact.
 
-**Live:** https://kakhnych.vercel.app (intended URL)
+**Live:** https://portfolio-eight-chi-k8fglph1s7.vercel.app
 
 ![CI](https://github.com/KakhnychOleg/Portfolio/actions/workflows/ci.yml/badge.svg)
 
@@ -72,8 +72,8 @@ npm run dev        # http://localhost:3000
 npm run build && npm start
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` to change the canonical origin (defaults to
-`https://kakhnych.vercel.app`).
+The canonical origin (canonical links, sitemap, social cards) comes from `NEXT_PUBLIC_SITE_URL`
+if set, otherwise from Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, otherwise `http://localhost:3000`.
 
 ## Test
 

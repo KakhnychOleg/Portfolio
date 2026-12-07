@@ -284,6 +284,16 @@ export const uk: Dictionary = {
     newTab: "відкривається в новій вкладці",
     more: "Показати ще {n} (залишилось {rest})",
   },
+  og: {
+    alt: "Олег Кахнич, Full-Stack веброзробник: швидкі веб-продукти на React і TypeScript, які легко знайти",
+    name: "Олег Кахнич",
+    role: "Full-Stack веброзробник",
+    lines: ["Створюю швидкі", "веб-продукти, які знаходять."],
+    years: "5+ років",
+    sites: "{n} сайтів",
+    speed: "Lighthouse 90+",
+    open: "Відкритий до віддалених ролей Full-Stack і Frontend",
+  },
   palette: {
     open: "Пошук по сайту",
     dialog: "Пошук сторінок, проєктів і дій",

@@ -1,47 +1,182 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
+import { works } from "@/content/works";
+import type { Content } from "@/i18n/content";
+import { deliveredCount } from "@/lib/works";
 
 export const ogSize = { width: 1200, height: 630 };
-export const ogAlt = "Oleh Kakhnych, Full-Stack Web Engineer: fast, findable web products";
 
-/** Social card shared by opengraph-image and twitter-image. */
-export function renderOgImage() {
+const ink = "#0e0e0f";
+const red = "#e2231a";
+const muted = "#a6a6ad";
+/** Photo column width: narrower keeps the PNG small enough for WhatsApp previews (~300 KB). */
+const PHOTO_W = 520;
+
+/** Files are read at build time; the image route is static, so this runs once per language. */
+const asset = (...parts: string[]) => readFile(join(process.cwd(), "src", "app", ...parts));
+
+async function fonts() {
+  const [l6, l8, c6, c8] = await Promise.all([
+    asset("fonts", "manrope-latin-600.ttf"),
+    asset("fonts", "manrope-latin-800.ttf"),
+    asset("fonts", "manrope-cyrillic-600.ttf"),
+    asset("fonts", "manrope-cyrillic-800.ttf"),
+  ]);
+  // The Cyrillic subset is a separate family: Satori ignores a second file under the same name,
+  // but it does fall back along the fontFamily list for letters the first family lacks.
+  return [
+    { name: "Manrope", data: l6, weight: 600 as const },
+    { name: "Manrope", data: l8, weight: 800 as const },
+    { name: "Manrope Cyrillic", data: c6, weight: 600 as const },
+    { name: "Manrope Cyrillic", data: c8, weight: 800 as const },
+  ];
+}
+
+/**
+ * Social card for opengraph-image and twitter-image, in the page's language: dark panel with the
+ * headline and three facts on the left, the photo on the right fading into the panel.
+ */
+export async function renderOgImage({ t }: Content) {
+  const og = t.og;
+  const photo = `data:image/jpeg;base64,${(await asset("assets", "og-photo.jpg")).toString("base64")}`;
+  const facts = [og.years, og.sites.replace("{n}", String(deliveredCount(works))), og.speed];
+
   return new ImageResponse(
     <div
       style={{
         width: "100%",
         height: "100%",
         display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        padding: 72,
-        background: "#ffffff",
-        color: "#0e0e0f",
-        fontFamily: "sans-serif",
+        background: ink,
+        color: "#ffffff",
+        fontFamily: "Manrope, Manrope Cyrillic",
+        position: "relative",
       }}
     >
-      <div
-        style={{ display: "flex", alignItems: "baseline", gap: 12, fontSize: 44, fontWeight: 800 }}
-      >
-        OK<span style={{ color: "#e2231a" }}>.</span>
-        <span style={{ fontSize: 30, fontWeight: 600, color: "#5f5f66" }}>Oleh Kakhnych</span>
-      </div>
+      {/* Photo on the right, fading into the dark panel. */}
+      <img
+        src={photo}
+        alt=""
+        width={PHOTO_W}
+        height={630}
+        style={{
+          position: "absolute",
+          right: 0,
+          top: 0,
+          width: PHOTO_W,
+          height: 630,
+          objectFit: "cover",
+        }}
+      />
       <div
         style={{
+          position: "absolute",
+          right: 0,
+          top: 0,
+          width: PHOTO_W,
+          height: 630,
+          display: "flex",
+          background: `linear-gradient(90deg, ${ink} 0%, rgba(14,14,15,0.85) 22%, rgba(14,14,15,0) 60%)`,
+        }}
+      />
+      {/* Red accent line along the bottom edge. */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          bottom: 0,
+          width: 1200,
+          height: 10,
+          display: "flex",
+          background: red,
+        }}
+      />
+
+      <div
+        style={{
+          position: "relative",
           display: "flex",
           flexDirection: "column",
-          fontSize: 84,
-          fontWeight: 700,
-          lineHeight: 1,
-          letterSpacing: -3,
+          justifyContent: "space-between",
+          width: 760,
+          height: 630,
+          padding: "64px 0 74px 72px",
         }}
       >
-        <span>I build fast, findable</span>
-        <span style={{ color: "#e2231a" }}>web products</span>
-      </div>
-      <div style={{ display: "flex", fontSize: 28, color: "#5f5f66" }}>
-        Full-Stack Web Engineer · React · TypeScript · Next.js · Astro
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <div style={{ display: "flex", alignItems: "baseline", fontSize: 40, fontWeight: 800 }}>
+            OK<span style={{ color: red }}>.</span>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", lineHeight: 1.2 }}>
+            <span style={{ fontSize: 26, fontWeight: 800 }}>{og.name}</span>
+            <span style={{ fontSize: 20, fontWeight: 600, color: muted }}>{og.role}</span>
+          </div>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            fontSize: 66,
+            fontWeight: 800,
+            lineHeight: 1.04,
+            letterSpacing: -2,
+          }}
+        >
+          <span>{og.lines[0]}</span>
+          <span style={{ color: red }}>{og.lines[1]}</span>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+          <div style={{ display: "flex", gap: 12 }}>
+            {facts.map((fact) => (
+              <div
+                key={fact}
+                style={{
+                  display: "flex",
+                  padding: "10px 18px",
+                  borderRadius: 99,
+                  border: "2px solid rgba(255,255,255,0.18)",
+                  fontSize: 22,
+                  fontWeight: 600,
+                }}
+              >
+                {fact}
+              </div>
+            ))}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 12,
+              fontSize: 22,
+              fontWeight: 600,
+              color: muted,
+            }}
+          >
+            <div
+              style={{ width: 12, height: 12, borderRadius: 99, background: red, display: "flex" }}
+            />
+            {og.open}
+          </div>
+        </div>
       </div>
     </div>,
-    ogSize,
+    { ...ogSize, fonts: await fonts() },
   );
+}
+
+/**
+ * The same card as a JPEG. Satori only outputs PNG, and a photo makes that PNG ~360 KB, above the
+ * ~300 KB WhatsApp still previews; as a JPEG it is a fraction of that with no visible loss.
+ */
+export async function renderOgJpeg(content: Content) {
+  const png = Buffer.from(await (await renderOgImage(content)).arrayBuffer());
+  const jpeg = await sharp(png).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
+  return new Response(new Uint8Array(jpeg), {
+    headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=86400" },
+  });
 }

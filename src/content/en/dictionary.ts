@@ -292,6 +292,16 @@ export const en = {
     newTab: "opens in a new tab",
     more: "Show {n} more ({rest} left)",
   },
+  og: {
+    alt: "Oleh Kakhnych, Full-Stack Web Engineer: fast, findable web products with React and TypeScript",
+    name: "Oleh Kakhnych",
+    role: "Full-Stack Web Engineer",
+    lines: ["I build fast,", "findable web products."],
+    years: "5+ years",
+    sites: "{n} websites",
+    speed: "Lighthouse 90+",
+    open: "Open to remote Full-Stack & Frontend roles",
+  },
   palette: {
     open: "Search the site",
     dialog: "Search pages, projects and actions",
