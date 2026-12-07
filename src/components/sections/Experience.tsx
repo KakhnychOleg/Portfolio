@@ -18,6 +18,7 @@ export function Experience({ t, limit, moreHref, flush }: Props) {
     <section
       className="sec wrap"
       id="experience"
+      data-okbot-spot
       style={flush ? { paddingTop: 0 } : undefined}
       aria-labelledby="xp-title"
     >

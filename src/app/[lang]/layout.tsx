@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Manrope } from "next/font/google";
 import { Header } from "@/components/layout/Header";
+import { OkBotLoader } from "@/components/okbot/OkBotLoader";
 import { BookingDialog } from "@/components/ui/BookingDialog";
 import { ConsoleHello } from "@/components/ui/ConsoleHello";
 import { IconSprite } from "@/components/ui/Icons";
@@ -55,6 +56,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <Header content={content} />
         {children}
         <ConsoleHello />
+        <OkBotLoader zeroBugs={content.t.okbot.zeroBugs} />
         {/* Cookieless page-view analytics. Only on Vercel: elsewhere its script would 404. */}
         {process.env.VERCEL ? <Analytics /> : null}
         <BookingDialog url={site.booking} t={content.t.booking} />

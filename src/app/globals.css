@@ -254,7 +254,7 @@ a:focus-visible > .ch {
 .logo b {
   color: var(--accent);
 }
-.logo span {
+.logo-name {
   font-weight: 600;
   font-size: 0.95rem;
   letter-spacing: -0.01em;
@@ -1528,7 +1528,7 @@ form {
 .foot-brand .logo {
   color: #fff;
 }
-.foot-brand .logo span {
+.foot-brand .logo-name {
   color: var(--muted-dark);
 }
 .foot-icons {
@@ -3396,7 +3396,7 @@ form {
 
 /* The full name is longer than "Studio": hide it where the header gets tight. */
 @media (max-width: 380px) {
-  .top .logo span {
+  .top .logo-name {
     display: none;
   }
 }
@@ -3890,4 +3890,173 @@ form {
   .palette[open] {
     animation: none;
   }
+}
+
+/* ---------- OK-bot: the headband ninja who lives in the logo (easter egg) ---------- */
+.logo-ok {
+  display: inline-flex;
+}
+.logo-ok > span {
+  display: inline-block;
+  transform-origin: 50% 80%;
+  transition: opacity 0.35s;
+}
+/* He stands up out of the letters: they wobble, the K turns 90° clockwise (its stem becomes the
+   arm bar, its diagonals the legs) and the O climbs on top of it as the head. */
+html.okbot-emerging .top .logo-o {
+  animation: okbot-o 0.7s var(--ease) both;
+}
+html.okbot-emerging .top .logo-k {
+  transform-origin: 50% 50%;
+  animation: okbot-k 0.7s var(--ease) both;
+}
+@keyframes okbot-o {
+  0% {
+    transform: none;
+  }
+  12% {
+    transform: rotate(-9deg);
+  }
+  24% {
+    transform: rotate(7deg);
+  }
+  36% {
+    transform: rotate(-3deg);
+  }
+  48% {
+    transform: none;
+  }
+  80% {
+    opacity: 1;
+    transform: translate(0.42em, -0.5em) scale(1.15, 0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0.42em, -0.5em) scale(1.15, 0.75);
+  }
+}
+@keyframes okbot-k {
+  0% {
+    transform: none;
+  }
+  12% {
+    transform: rotate(8deg);
+  }
+  24% {
+    transform: rotate(-6deg);
+  }
+  36% {
+    transform: rotate(3deg);
+  }
+  48% {
+    transform: none;
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0.08em) rotate(90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0.08em) rotate(90deg);
+  }
+}
+/* While he is out, the logo keeps a ghost of "OK" and its full stop. */
+html.okbot-out .top .logo-ok > span {
+  opacity: 0.16;
+}
+/* Back home: the letters snap into place with a little overshoot, the full stop hops. */
+html.okbot-snap .top .logo-ok > span {
+  animation: okbot-snap 0.6s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+}
+html.okbot-snap .top .logo-k {
+  animation-delay: 0.05s;
+}
+html.okbot-snap .top .logo b {
+  display: inline-block;
+  animation: okbot-dot 0.6s 0.12s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+}
+@keyframes okbot-snap {
+  0% {
+    opacity: 0.3;
+    transform: translateY(0.25em) scale(1.45, 0.6);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-0.08em) scale(0.92, 1.12);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes okbot-dot {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-0.4em);
+  }
+}
+
+/* A zero-height layer at the top of the document: positions are document coordinates, so he
+   scrolls with the page. Below the sticky header (z-index 50) and its menus; lifted above it
+   only while he flies or is dragged. Dialogs sit in the top layer, always above him. */
+.okbot-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  z-index: 40;
+  pointer-events: none;
+  color: var(--ink);
+}
+.okbot-layer.is-up {
+  z-index: 60;
+}
+.okbot-layer.is-dark {
+  color: var(--paper);
+}
+.okbot,
+.okbot-bug,
+.okbot-note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  will-change: transform;
+}
+.okbot {
+  transform-origin: 50% 95%;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+.okbot[data-state="dragged"] {
+  cursor: grabbing;
+}
+.okbot svg,
+.okbot-bug svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.okbot svg {
+  transform-origin: 50% 60%;
+}
+.okbot-bug {
+  width: 20px;
+  height: 14px;
+}
+.okbot-note {
+  font: 600 0.75rem/1 var(--mono);
+  color: #0b7a52;
+  white-space: nowrap;
+}
+.okbot-layer.is-dark .okbot-note {
+  color: #4ade80;
 }

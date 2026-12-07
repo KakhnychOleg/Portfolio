@@ -324,7 +324,11 @@ export const en = {
       github: "Open GitHub",
       source: "Source code of this site",
       language: "Українська версія",
+      wakeNinja: "Wake the ninja",
     },
+  },
+  okbot: {
+    zeroBugs: "0 bugs",
   },
   booking: {
     title: "Book a call with Oleh",

@@ -24,7 +24,7 @@ export default function NotFound() {
   const locale: Locale = localeOfPath(usePathname() ?? "/");
   const t = copy[locale];
   return (
-    <main id="top" className="sec wrap not-found">
+    <main id="top" className="sec wrap not-found" data-okbot-spot>
       <p className="label">404</p>
       <h1 className="page-title">{t.title}</h1>
       <p className="lead">{t.text}</p>

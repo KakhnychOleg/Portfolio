@@ -316,7 +316,11 @@ export const uk: Dictionary = {
       github: "Відкрити GitHub",
       source: "Вихідний код цього сайту",
       language: "English version",
+      wakeNinja: "Розбудити ніндзя",
     },
+  },
+  okbot: {
+    zeroBugs: "0 багів",
   },
   booking: {
     title: "Забронювати дзвінок з Олегом",

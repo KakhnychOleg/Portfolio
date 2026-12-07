@@ -44,7 +44,7 @@ export function Cases({ cases, archive, pages, t, archiveOpenInitially = false, 
   const page = paginate(archive, shown);
 
   return (
-    <section className="dark panel sec" id="cases" aria-labelledby="cases-title">
+    <section className="dark panel sec" id="cases" aria-labelledby="cases-title" data-okbot-spot>
       <div className="wrap">
         <div className="cases-head">
           <div>

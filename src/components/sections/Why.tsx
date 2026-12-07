@@ -14,6 +14,7 @@ export function Why({
   return (
     <section
       className="sec wrap"
+      data-okbot-spot
       style={flush ? { paddingTop: 0 } : undefined}
       aria-labelledby="why-title"
     >
