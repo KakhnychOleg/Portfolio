@@ -22,7 +22,7 @@ export interface Segment {
   y: number;
 }
 
-export interface World {
+export interface World<S extends Segment = Segment> {
   /** px/s². */
   gravity: number;
   /** Air drag: the share of speed lost per second is about this (exponential decay). */
@@ -38,13 +38,14 @@ export interface World {
   bottom: number;
   /** Horizontal speed above which he flies through a side wall instead of bouncing. */
   escapeSpeed: number;
-  segments: readonly Segment[];
+  segments: readonly S[];
 }
 
-export interface StepResult {
+export interface StepResult<S extends Segment = Segment> {
   body: Body;
-  /** The floor he landed on during this step, if any. */
-  landed: Segment | null;
+  /** The floor he landed on during this step, if any: one of the world's segments, or the
+   * document floor (a new segment) after he settles there. */
+  landed: S | Segment | null;
 }
 
 /** Longest step simulated at once: a background tab or a slow frame never teleports him. */
@@ -55,7 +56,7 @@ export const clampDt = (dt: number) => Math.min(MAX_DT, Math.max(0, dt));
 /** Below this vertical speed a bounce on the document floor counts as landing. */
 const SETTLE_SPEED = 90;
 
-export function step(body: Body, dt: number, world: World): StepResult {
+export function step<S extends Segment>(body: Body, dt: number, world: World<S>): StepResult<S> {
   const t = clampDt(dt);
   const damp = Math.exp(-world.drag * t);
   let vx = body.vx * damp;
@@ -67,7 +68,7 @@ export function step(body: Body, dt: number, world: World): StepResult {
 
   // Landing: the feet crossed a segment's height from above, inside its horizontal range.
   if (vy > 0) {
-    let best: Segment | null = null;
+    let best: S | null = null;
     for (const s of world.segments) {
       const crossed = body.y <= s.y && y >= s.y;
       if (crossed && x >= s.x0 && x <= s.x1 && (!best || s.y < best.y)) best = s;

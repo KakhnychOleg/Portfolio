@@ -118,9 +118,12 @@ export function restOnFloor(p: Pose): number {
   const c = p.crouch;
   const hipY = HIP_Y + c;
   const shoulder: Point = [SHOULDER[0], SHOULDER[1] + c];
-  const armEnds = ([[12, 94 + c], [108, 94 + c]] as Point[]).map((pt) =>
-    rotate(pt, p.arms, shoulder),
-  );
+  const armEnds = (
+    [
+      [12, 94 + c],
+      [108, 94 + c],
+    ] as Point[]
+  ).map((pt) => rotate(pt, p.arms, shoulder));
   const headEdge: Point[] = [
     [60, 24 + c],
     [60, 84 + c],
