@@ -152,7 +152,7 @@ export const initialState: BotState = {
   from: { x: 0, y: 0 },
   to: { x: 0, y: 0 },
   bug: null,
-  bugIn: 8,
+  bugIn: 6,
   plan: 2,
   phase: 0,
   blink: 3,
@@ -369,10 +369,14 @@ function calmTick(s: BotState, dt: number, r: () => number): BotState {
     return to(s, "hunting", { dir: s.bug.x >= s.x ? 1 : -1 });
   }
 
+  // Once a bug is about, he wanders towards it instead of at random.
+  const toBug: 1 | -1 | null = s.bug ? (s.bug.x >= s.x ? 1 : -1) : null;
+  if (toBug && s.mode === "walking") s.dir = toBug;
   s.plan -= dt;
   if (s.mode === "idle") {
     if (s.plan > 0) return s;
-    return to(s, "walking", { plan: 3 + r() * 4, dir: r() < 0.35 ? (-s.dir as 1 | -1) : s.dir });
+    const turn = r() < 0.35 ? (-s.dir as 1 | -1) : s.dir;
+    return to(s, "walking", { plan: 3 + r() * 4, dir: toBug ?? turn });
   }
   s.x += s.dir * WALK_SPEED * dt;
   s.phase += dt * 8;

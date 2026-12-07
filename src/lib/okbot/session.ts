@@ -66,3 +66,6 @@ export function shouldAppear(store: Store | null, rand: () => number, chance = C
 export const markSeen = (store: Store | null) => write(store, KEYS.seen, "1");
 export const markGone = (store: Store | null) => write(store, KEYS.gone, "1");
 export const isGone = (store: Store | null) => read(store, KEYS.gone) === "1";
+
+/** Window event that wakes him up (the command palette sends it). */
+export const WAKE_EVENT = "okbot:wake";
