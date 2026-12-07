@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Manrope } from "next/font/google";
 import { Header } from "@/components/layout/Header";
@@ -54,6 +55,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <Header content={content} />
         {children}
         <ConsoleHello />
+        {/* Cookieless page-view analytics. Only on Vercel: elsewhere its script would 404. */}
+        {process.env.VERCEL ? <Analytics /> : null}
         <BookingDialog url={site.booking} t={content.t.booking} />
       </body>
     </html>
