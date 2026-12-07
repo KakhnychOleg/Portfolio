@@ -133,7 +133,7 @@ export function MobileNav({
         <div className="mnav-top">
           <a className="logo" href={data.homeHref} aria-label={labels.home} onClick={close}>
             OK<b>.</b>
-            <span>Oleh Kakhnych</span>
+            <span className="logo-name">Oleh Kakhnych</span>
           </a>
           <LangSwitch locale={locale} label={labels.language} className="lang" />
           <button type="button" className="menu-toggle mnav-close" onClick={close}>
