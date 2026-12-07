@@ -53,6 +53,12 @@ export function paletteCommands(content: Content): Command[] {
       action: "switch-language" as const,
       keywords: ["en", "ua"],
     },
+    {
+      id: "okbot",
+      label: a.wakeNinja,
+      action: "wake-ninja" as const,
+      keywords: ["ok-bot", "bot", "easter egg", "ninja"],
+    },
   ].map((c) => ({ ...c, group: g.actions }));
 
   return [...pages, ...projects, ...expertise, ...actions];

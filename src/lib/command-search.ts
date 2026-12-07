@@ -1,5 +1,5 @@
 /** What a command does when it runs. Links navigate; actions are handled by the palette. */
-export type CommandAction = "copy-email" | "switch-language";
+export type CommandAction = "copy-email" | "switch-language" | "wake-ninja";
 
 export interface Command {
   id: string;
