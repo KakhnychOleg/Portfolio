@@ -32,7 +32,9 @@ export function OkBotLoader({ zeroBugs }: { zeroBugs: string }) {
 
     const decide = () => {
       if (new URLSearchParams(window.location.search).get("okbot") === "1") onWake();
+      // Automated browsers (tests, audits) only get him on request: he must not block a click.
       else if (
+        !navigator.webdriver &&
         document.querySelector("[data-okbot-spot]") &&
         shouldAppear(sessionStore(), Math.random)
       ) {
