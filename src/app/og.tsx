@@ -2,9 +2,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import { works } from "@/content/works";
+import { site } from "@/content/site";
 import type { Content } from "@/i18n/content";
-import { deliveredCount } from "@/lib/works";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -41,7 +40,7 @@ async function fonts() {
 export async function renderOgImage({ t }: Content) {
   const og = t.og;
   const photo = `data:image/jpeg;base64,${(await asset("assets", "og-photo.jpg")).toString("base64")}`;
-  const facts = [og.years, og.sites.replace("{n}", String(deliveredCount(works))), og.speed];
+  const facts = [og.years, og.sites.replace("{n}", `${site.projectsDelivered}+`), og.speed];
 
   return new ImageResponse(
     <div

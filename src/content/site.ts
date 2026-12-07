@@ -19,6 +19,11 @@ export const site = {
   github: "https://github.com/KakhnychOleg",
   repo: "https://github.com/KakhnychOleg/Portfolio",
   cv: "/Oleh_Kakhnych_CV_Full-Stack.pdf",
+  /**
+   * Projects delivered since 2021, per Oleh: the 47 listed on the site (works.ts) plus about 200
+   * iGaming landing and promo pages built at WildWeb and as freelance work, not listed one by one.
+   */
+  projectsDelivered: 247,
   person: {
     name: "Oleh Kakhnych",
     jobTitle: "Full-Stack Web Engineer",

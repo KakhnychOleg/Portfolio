@@ -12,11 +12,12 @@ import { Why } from "@/components/sections/Why";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { expertiseItems } from "@/i18n/expertise";
 import { reviews, stack } from "@/content/sections";
+import { site } from "@/content/site";
 import { works } from "@/content/works";
 import { contentFor } from "@/i18n/content";
 import { casePages, casesLabels, localizeWorks } from "@/i18n/sections";
 import { personSchema, webSiteSchema } from "@/i18n/schema";
-import { deliveredCount, liveWorks, pickCases } from "@/lib/works";
+import { liveWorks, pickCases } from "@/lib/works";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const content = await contentFor(params);
@@ -28,7 +29,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <JsonLd data={[personSchema(content), webSiteSchema(content)]} />
       <Hero t={t} marquee={live.map((w) => w.name)} contactHref={href("/contact")} />
       <Services items={expertiseItems(content)} t={t.services} />
-      <Why t={t.why} delivered={deliveredCount(works)} />
+      <Why t={t.why} delivered={site.projectsDelivered} />
       <Founder t={t.founder} onLinkedIn={t.ui.onLinkedIn} cv={t.ui.downloadCv} />
       <Reviews t={t.reviews} reviews={reviews} onLinkedIn={t.ui.onLinkedIn} />
       <Stack stack={stack} t={t.stack} />

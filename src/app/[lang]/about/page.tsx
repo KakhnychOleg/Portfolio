@@ -19,7 +19,7 @@ import { pageMetadata } from "@/i18n/metadata";
 import { personSchema } from "@/i18n/schema";
 import { localizeWorks } from "@/i18n/sections";
 import { faqPage } from "@/lib/json-ld";
-import { deliveredCount, pickCases, workSlug } from "@/lib/works";
+import { pickCases, workSlug } from "@/lib/works";
 
 type Props = PageProps<"/[lang]/about">;
 
@@ -58,7 +58,7 @@ export default async function AboutPage({ params }: Props) {
           <ShotStack
             shots={cases.slice(0, 5).map((w) => ({ shot: w.shot!, name: w.name }))}
             badge={{
-              value: `${deliveredCount(works)}+`,
+              value: `${site.projectsDelivered}+`,
               label: a.badgeLabel,
               note: a.badgeNote,
             }}
@@ -106,7 +106,7 @@ export default async function AboutPage({ params }: Props) {
 
       <Why
         t={{ ...t.why, paragraphs: t.why.paragraphs.slice(1) }}
-        delivered={deliveredCount(works)}
+        delivered={site.projectsDelivered}
       />
 
       <section className="sec wrap" style={{ paddingTop: 0 }} aria-labelledby="works-title">

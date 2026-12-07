@@ -114,10 +114,14 @@ const faq: Faq[] = [
   },
 ];
 
-/** `value: "count"` is replaced with the number of delivered sites from works.ts. */
+/** `value: "count"` is replaced with site.projectsDelivered. */
 const figures: Figure[] = [
   { title: "Experience", value: "5+", note: "years of professional web development" },
-  { title: "Delivered", value: "count", note: "websites and web apps built or supported" },
+  {
+    title: "Delivered",
+    value: "count",
+    note: "projects, including iGaming landing and promo pages",
+  },
   {
     title: "Scale",
     value: "3,000+",
@@ -298,7 +302,7 @@ export const en = {
     role: "Full-Stack Web Engineer",
     lines: ["I build fast,", "findable web products."],
     years: "5+ years",
-    sites: "{n} websites",
+    sites: "{n} projects",
     speed: "Lighthouse 90+",
     open: "Open to remote Full-Stack & Frontend roles",
   },
@@ -504,7 +508,7 @@ export const en = {
       otherLabel: "Archive",
       otherTitle: "Other projects",
       otherLead:
-        "Earlier work that is no longer online: retired, parked or on hold. Listed for completeness, without links.",
+        "Earlier work that is no longer online: retired, parked or on hold. Listed for completeness, without links. About 200 iGaming landing and promo pages are not listed one by one.",
       network: "Cupidworld network",
       networkSummary:
         "Cupidworld and four affiliated sites: website development, SEO, a careers filter, animation and automated page templates.",
@@ -534,7 +538,7 @@ export const en = {
       label: "About",
       title: "Full-Stack Web Engineer, open to remote roles",
       lead: "I build React and TypeScript apps, headless CMS platforms and fast, high-converting websites. Since 2021 I have worked for product teams, agencies and clients in Switzerland, the USA and Ukraine.",
-      badgeLabel: "websites and web apps",
+      badgeLabel: "projects delivered",
       badgeNote: "built or supported since 2021",
       educationLabel: "Education",
       educationTitle: "Education and languages",
