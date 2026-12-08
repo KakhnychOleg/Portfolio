@@ -1,5 +1,7 @@
 import { type Page, expect, test } from "@playwright/test";
 
+import { openPalette } from "./palette";
+
 /** Waits until OK-bot has jumped out of the logo and stands on a section. */
 async function bot(page: Page, path = "/?okbot=1") {
   await page.goto(path);
@@ -65,8 +67,7 @@ test.describe("OK-bot", () => {
     page,
   }) => {
     await page.goto("/");
-    await page.keyboard.press("Control+k");
-    const dialog = page.getByRole("dialog", { name: "Search pages, projects and actions" });
+    const dialog = await openPalette(page);
     await dialog.getByRole("combobox").fill("Bug");
     await dialog.getByRole("option", { name: /Release a bug/ }).click();
     await expect(dialog).toBeHidden();

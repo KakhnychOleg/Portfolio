@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+import { openPalette } from "./palette";
+
 const isMobile = (name: string) => name === "mobile";
 
 test.describe("portfolio", () => {
@@ -237,9 +239,7 @@ test.describe("portfolio", () => {
 
   test("command palette opens with the keyboard, searches and navigates", async ({ page }) => {
     await page.goto("/");
-    await page.keyboard.press("Control+k");
-    const dialog = page.getByRole("dialog", { name: "Search pages, projects and actions" });
-    await expect(dialog).toBeVisible();
+    const dialog = await openPalette(page);
     const input = dialog.getByRole("combobox");
     await expect(input).toBeFocused();
     await input.fill("soldesk"); // a typo: fuzzy search still finds SoloDesk
@@ -260,10 +260,7 @@ test.describe("portfolio", () => {
 
   test("command palette passes axe checks", async ({ page }) => {
     await page.goto("/");
-    await page.keyboard.press("Control+k");
-    await expect(
-      page.getByRole("dialog", { name: "Search pages, projects and actions" }),
-    ).toBeVisible();
+    await openPalette(page);
     const result = await new AxeBuilder({ page }).include(".palette").analyze();
     expect(result.violations).toEqual([]);
   });
