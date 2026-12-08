@@ -3,6 +3,7 @@ import {
   type BotEvent,
   type BotState,
   CALM_LIMIT,
+  MISSION,
   MISSION_TOTAL,
   type Env,
   type Floor,
@@ -244,7 +245,7 @@ describe("bug mission (from the command palette)", () => {
     expect(run(s, 0.8).bug?.x).toBe(500);
   });
 
-  it("jumps out, slashes the bug, bows and is back in the logo in about four seconds", () => {
+  it("jumps out, slashes the bug, bows and is back in the logo in about five seconds", () => {
     let s = apply(initialState, mission);
     const modes = new Set<string>();
     let slashedAt = -1;
@@ -260,12 +261,15 @@ describe("bug mission (from the command palette)", () => {
     expect(s.mode).toBe("inLogo");
     expect(s.mission).toBe(false);
     expect(slashedAt).toBeGreaterThan(1.5);
-    expect(MISSION_TOTAL).toBeGreaterThanOrEqual(3.5);
-    expect(MISSION_TOTAL).toBeLessThanOrEqual(5);
+    expect(MISSION_TOTAL).toBeGreaterThanOrEqual(4.5);
+    expect(MISSION_TOTAL).toBeLessThanOrEqual(6);
   });
 
   it("is called off when the visitor grabs him", () => {
-    const out = run(apply(initialState, mission), 1.8);
+    const out = run(
+      apply(initialState, mission),
+      MISSION.stand + MISSION.jump + MISSION.land + 0.1,
+    );
     const grabbed = reduce(out, { type: "grab", x: out.x, y: out.y - 20, t: 0 });
     expect(grabbed.mode).toBe("dragged");
     expect(grabbed.mission).toBe(false);

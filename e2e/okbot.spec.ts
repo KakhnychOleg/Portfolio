@@ -77,7 +77,7 @@ test.describe("OK-bot", () => {
     await expect(bot).toHaveAttribute("data-state", "slashing", { timeout: 6_000 });
     await expect(bot).toHaveAttribute("data-state", "inLogo", { timeout: 6_000 });
     // The whole scene, from the click to the logo being whole again, stays short.
-    expect(Date.now() - started).toBeLessThan(7_000);
+    expect(Date.now() - started).toBeLessThan(8_000);
   });
 
   test.describe("with reduced motion", () => {

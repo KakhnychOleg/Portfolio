@@ -94,7 +94,7 @@ export interface BotState {
   samples: Sample[];
   /**
    * A bug hunt asked for from the command palette: the bug is already on the page, he jumps out of
-   * the logo straight at it, slashes it, bows and goes home. Faster timings (MISSION), ~4 s total.
+   * the logo straight at it, slashes it, bows and goes home. Own timings (MISSION), ~5 s total.
    */
   mission: boolean;
 }
@@ -133,13 +133,13 @@ export const T = {
   getUp: 0.7,
   ret: 0.55,
 } as const;
-/** Mission timings: the whole “bug → ninja → slash → home” scene takes about four seconds. */
+/** Mission timings: the whole “bug → ninja → slash → home” scene takes about five seconds. */
 export const MISSION = {
-  stand: 1.0,
-  jump: 0.7,
-  land: 0.25,
-  bow: 0.7,
-  ret: 0.7,
+  stand: 1.3,
+  jump: 0.9,
+  land: 0.4,
+  bow: 1.1,
+  ret: 0.9,
 } as const;
 /** Mission scene length in seconds (bug shows → he is back in the logo). */
 export const MISSION_TOTAL =

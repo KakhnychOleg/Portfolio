@@ -34,8 +34,7 @@ interface Spot extends Floor {
 }
 
 const RED = "#e2231a";
-/** Figure height in rig units (head top to feet): the scale makes this 66 px, 48 px on phones. */
-/** Figure height in rig units (head top to feet), for scaling him to ~66 px on screen. */
+/** Figure height in rig units (head top to feet): the scale makes this 56 px, 42 px on phones. */
 const FIGURE = 148;
 const OUT: readonly Mode[] = ["hidden", "inLogo", "gone"];
 const LIFTED: readonly Mode[] = ["emerging", "dragged", "flying", "returning"];
@@ -95,7 +94,7 @@ export function OkBot({ wake, mission, auto, zeroBugs }: OkBotProps) {
     let logo: Rect = { left: 0, top: 0, right: 0, bottom: 0 };
     let headerH = 68;
     let docBottom = 0;
-    let scale = 66 / FIGURE;
+    let scale = 56 / FIGURE;
     let waiting = false;
 
     // ---------- Layout ----------
@@ -103,7 +102,7 @@ export function OkBot({ wake, mission, auto, zeroBugs }: OkBotProps) {
       const sx = window.scrollX;
       const sy = window.scrollY;
       const vw = document.documentElement.clientWidth;
-      scale = (vw < 640 ? 48 : 66) / FIGURE;
+      scale = (vw < 640 ? 42 : 56) / FIGURE;
       bot!.style.width = `${120 * scale}px`;
       bot!.style.height = `${200 * scale}px`;
       const els = new Set(
