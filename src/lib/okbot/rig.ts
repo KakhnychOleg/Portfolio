@@ -28,7 +28,14 @@ export interface Pose {
 
 export const BOX = { width: 120, height: 200 } as const;
 export const FLOOR = 190;
-export const LEG = 98;
+/**
+ * Leg length: the K's diagonals at standard proportions. A K is about 0.62 as wide as it is tall
+ * and its diagonals meet at the middle of the stem, so with the stem (arm bar) 96 long each
+ * diagonal is √(60² + 48²) ≈ 77 and leaves the stem at ≈ 39° (atan 48/60).
+ */
+export const LEG = 77;
+/** Leg angle from vertical in the resting pose: the K's diagonals at their natural angle. */
+export const STANCE = 39;
 export const SHOULDER: Point = [60, 94];
 export const HIP_Y = 98;
 /** Half the stroke width: the round end of a stroke reaches this far past its point. */
@@ -39,8 +46,8 @@ export type Point = readonly [number, number];
 const IDLE: Pose = {
   lean: 0,
   arms: 0,
-  legL: -18,
-  legR: 18,
+  legL: -STANCE,
+  legR: STANCE,
   headTilt: 0,
   eyes: "open",
   katana: false,
@@ -53,15 +60,15 @@ const pose = (p: Partial<Pose>): Pose => ({ ...IDLE, ...p });
 /** The approved poses. */
 export const POSES = {
   idle: IDLE,
-  walkA: pose({ legL: -26, legR: 22, arms: -4 }),
-  walkB: pose({ legL: 10, legR: -14, arms: 4 }),
-  sneak: pose({ crouch: 14, legL: -34, legR: 30, arms: -6, eyes: "focus", tails: 40 }),
-  slash: pose({ katana: true, arms: -28, lean: 6, legL: -30, legR: 26, eyes: "focus", tails: 55 }),
+  walkA: pose({ legL: -34, legR: 30, arms: -4 }),
+  walkB: pose({ legL: 14, legR: -20, arms: 4 }),
+  sneak: pose({ crouch: 9, legL: -50, legR: 46, arms: -6, eyes: "focus", tails: 40 }),
+  slash: pose({ katana: true, arms: -28, lean: 6, legL: -48, legR: 42, eyes: "focus", tails: 55 }),
   bow: pose({ headTilt: 24, eyes: "closed" }),
-  hovered: pose({ lean: -10, arms: 18, legL: -8, legR: 30, tails: -20 }),
+  hovered: pose({ lean: -10, arms: 18, legL: -22, legR: 48, tails: -20 }),
   fallen: pose({ lean: -90, eyes: "x", tails: 0 }),
-  flying: pose({ lean: 25, arms: -20, legL: -45, legR: 50, eyes: "x", tails: 70 }),
-  landing: pose({ crouch: 22, legL: -42, legR: 42, arms: 10, eyes: "closed", tails: 30 }),
+  flying: pose({ lean: 25, arms: -20, legL: -60, legR: 64, eyes: "x", tails: 70 }),
+  landing: pose({ crouch: 14, legL: -56, legR: 56, arms: 10, eyes: "closed", tails: 30 }),
 } satisfies Record<string, Pose>;
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -88,8 +95,8 @@ export function walkPose(phase: number, base: Pose = IDLE): Pose {
   const s = Math.sin(phase);
   return {
     ...base,
-    legL: s * 24,
-    legR: -s * 24,
+    legL: s * 32,
+    legR: -s * 32,
     arms: s * 5,
     tails: 25 + Math.sin(phase * 2) * 10,
   };

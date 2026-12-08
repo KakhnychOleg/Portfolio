@@ -1,5 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { FLOOR, POSES, foot, mixPose, restOnFloor, rigFrame, rotate, walkPose } from "./rig";
+import {
+  FLOOR,
+  HIP_Y,
+  LEG,
+  POSES,
+  STANCE,
+  foot,
+  mixPose,
+  restOnFloor,
+  rigFrame,
+  rotate,
+  walkPose,
+} from "./rig";
 
 describe("mixPose", () => {
   it("interpolates angles", () => {
@@ -31,20 +43,30 @@ describe("geometry", () => {
   });
 
   it("puts a straight leg's foot one leg length below the hip", () => {
-    expect(foot(0, 98)).toEqual([60, 196]);
+    expect(foot(0, HIP_Y)).toEqual([60, HIP_Y + LEG]);
+  });
+
+  it("uses the proportions of a standard K: legs ≈ 77 long, spread ≈ 39° from vertical", () => {
+    expect(LEG).toBe(77);
+    expect(POSES.idle.legL).toBe(-STANCE);
+    expect(POSES.idle.legR).toBe(STANCE);
+    // The K's diagonals reach 0.62 of the stem length across: 60 of 96.
+    const [, footY] = foot(STANCE, HIP_Y);
+    expect(footY - HIP_Y).toBeCloseTo(60, 0);
   });
 
   it("keeps a standing figure on the floor", () => {
-    // The idle feet end just below 190; the lift barely moves him.
-    expect(Math.abs(restOnFloor(POSES.idle))).toBeLessThan(3);
+    // The idle feet end above y = 190 (short K legs); the lift puts them on the floor.
+    const [, footY] = foot(POSES.idle.legL, HIP_Y);
+    expect(footY + restOnFloor(POSES.idle)).toBeCloseTo(FLOOR);
   });
 
   it("lifts a fallen figure so the lowest point rests on the floor", () => {
     const lift = restOnFloor(POSES.fallen);
-    // Rotated −90° around the feet, the left arm end is the lowest point: it ends 6.5 px (half
-    // a stroke) above the floor, so the round stroke cap touches it.
-    const [, armY] = rotate([12, 94], -90, [60, FLOOR]);
-    expect(armY + lift).toBeCloseTo(FLOOR - 6.5);
+    // Rotated −90° around the feet, the left foot (spread wider than the arm end) is the lowest
+    // point: it ends 6.5 px (half a stroke) above the floor, so the round stroke cap touches it.
+    const [, lowY] = rotate(foot(POSES.fallen.legL, HIP_Y), -90, [60, FLOOR]);
+    expect(lowY + lift).toBeCloseTo(FLOOR - 6.5);
   });
 
   it("lowers a crouching figure less than its crouch, legs spread", () => {
@@ -63,7 +85,7 @@ describe("geometry", () => {
 describe("walkPose", () => {
   it("swings the legs in opposite directions", () => {
     const p = walkPose(Math.PI / 2);
-    expect(p.legL).toBeCloseTo(24);
-    expect(p.legR).toBeCloseTo(-24);
+    expect(p.legL).toBeCloseTo(32);
+    expect(p.legR).toBeCloseTo(-32);
   });
 });

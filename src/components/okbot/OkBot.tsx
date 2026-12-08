@@ -35,7 +35,8 @@ interface Spot extends Floor {
 
 const RED = "#e2231a";
 /** Figure height in rig units (head top to feet): the scale makes this 66 px, 48 px on phones. */
-const FIGURE = 172;
+/** Figure height in rig units (head top to feet), for scaling him to ~66 px on screen. */
+const FIGURE = 148;
 const OUT: readonly Mode[] = ["hidden", "inLogo", "gone"];
 const LIFTED: readonly Mode[] = ["emerging", "dragged", "flying", "returning"];
 const CALM: readonly Mode[] = ["walking", "idle"];
@@ -225,7 +226,8 @@ export function OkBot({ wake, mission, auto, zeroBugs }: OkBotProps) {
       send({
         type: "spawn",
         from,
-        to: { x: bugX + side * 30 * scale, y: floor.y },
+        // Far enough that his wider K stance lands next to the bug, not on it.
+        to: { x: bugX + side * 48 * scale, y: floor.y },
         platform: floor,
         bugX,
       });
