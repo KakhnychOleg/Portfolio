@@ -55,9 +55,9 @@ export function paletteCommands(content: Content): Command[] {
     },
     {
       id: "okbot",
-      label: a.wakeNinja,
-      action: "wake-ninja" as const,
-      keywords: ["ok-bot", "bot", "easter egg", "ninja"],
+      label: a.releaseBug,
+      action: "release-bug" as const,
+      keywords: ["bug", "баг", "ninja", "ніндзя", "ok-bot", "easter egg"],
     },
   ].map((c) => ({ ...c, group: g.actions }));
 

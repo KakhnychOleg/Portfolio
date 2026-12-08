@@ -1,7 +1,7 @@
 "use client";
 
 import { type ComponentType, useEffect, useState } from "react";
-import { WAKE_EVENT, sessionStore, shouldAppear } from "@/lib/okbot/session";
+import { BUG_EVENT, WAKE_EVENT, sessionStore, shouldAppear } from "@/lib/okbot/session";
 import type { OkBotProps } from "./OkBot";
 
 /**
@@ -13,6 +13,7 @@ import type { OkBotProps } from "./OkBot";
 export function OkBotLoader({ zeroBugs }: { zeroBugs: string }) {
   const [Bot, setBot] = useState<ComponentType<OkBotProps> | null>(null);
   const [wake, setWake] = useState(0);
+  const [mission, setMission] = useState(0);
   const [auto, setAuto] = useState(false);
 
   useEffect(() => {
@@ -29,6 +30,12 @@ export function OkBotLoader({ zeroBugs }: { zeroBugs: string }) {
       setWake((w) => w + 1);
     };
     window.addEventListener(WAKE_EVENT, onWake);
+    const onBug = () => {
+      if (motion.matches) return;
+      void load();
+      setMission((m) => m + 1);
+    };
+    window.addEventListener(BUG_EVENT, onBug);
 
     const decide = () => {
       if (new URLSearchParams(window.location.search).get("okbot") === "1") onWake();
@@ -56,11 +63,12 @@ export function OkBotLoader({ zeroBugs }: { zeroBugs: string }) {
     return () => {
       alive = false;
       window.removeEventListener(WAKE_EVENT, onWake);
+      window.removeEventListener(BUG_EVENT, onBug);
       window.removeEventListener("load", whenIdle);
       if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle);
       clearTimeout(idle);
     };
   }, []);
 
-  return Bot ? <Bot wake={wake} auto={auto} zeroBugs={zeroBugs} /> : null;
+  return Bot ? <Bot wake={wake} mission={mission} auto={auto} zeroBugs={zeroBugs} /> : null;
 }

@@ -316,7 +316,7 @@ export const uk: Dictionary = {
       github: "Відкрити GitHub",
       source: "Вихідний код цього сайту",
       language: "English version",
-      wakeNinja: "Розбудити ніндзя",
+      releaseBug: "Випустити баг",
     },
   },
   okbot: {

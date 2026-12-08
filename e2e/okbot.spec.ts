@@ -61,16 +61,22 @@ test.describe("OK-bot", () => {
     await expect(page.locator("html")).not.toHaveClass(/okbot-out/);
   });
 
-  test("the palette command wakes him", async ({ page }) => {
+  test("typing “Bug” in the palette releases a bug he hunts down and goes home", async ({
+    page,
+  }) => {
     await page.goto("/");
     await page.keyboard.press("Control+k");
     const dialog = page.getByRole("dialog", { name: "Search pages, projects and actions" });
-    await dialog.getByRole("combobox").fill("ninja");
-    await dialog.getByRole("option", { name: /Wake the ninja/ }).click();
+    await dialog.getByRole("combobox").fill("Bug");
+    await dialog.getByRole("option", { name: /Release a bug/ }).click();
     await expect(dialog).toBeHidden();
-    await expect(page.locator(".okbot")).toHaveAttribute("data-state", /^(idle|walking)$/, {
-      timeout: 15_000,
-    });
+    const started = Date.now();
+    await expect(page.locator(".okbot-bug")).toBeVisible({ timeout: 5_000 });
+    const bot = page.locator(".okbot");
+    await expect(bot).toHaveAttribute("data-state", "slashing", { timeout: 6_000 });
+    await expect(bot).toHaveAttribute("data-state", "inLogo", { timeout: 6_000 });
+    // The whole scene, from the click to the logo being whole again, stays short.
+    expect(Date.now() - started).toBeLessThan(7_000);
   });
 
   test.describe("with reduced motion", () => {

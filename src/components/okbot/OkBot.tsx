@@ -21,6 +21,8 @@ import { markGone, markSeen, sessionStore } from "@/lib/okbot/session";
 export interface OkBotProps {
   /** Grows each time someone asks for him (palette command, ?okbot=1): he comes out now. */
   wake: number;
+  /** Grows each time the palette's "Release a bug" runs: a bug appears and he hunts it down. */
+  mission: number;
   /** He came on his own: wait a little and appear only next to a section that opted in. */
   auto: boolean;
   /** "0 bugs", floated up after a slash. */
@@ -49,13 +51,17 @@ const inside = (r: Rect, x: number, y: number, pad = 0) =>
  * never re-renders per frame. The loop sleeps while the tab is hidden, while he is in the logo,
  * and while he strolls off-screen.
  */
-export function OkBot({ wake, auto, zeroBugs }: OkBotProps) {
+export function OkBot({ wake, mission, auto, zeroBugs }: OkBotProps) {
   const layerRef = useRef<HTMLDivElement>(null);
   const botRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const bugRef = useRef<HTMLDivElement>(null);
   const noteRef = useRef<HTMLSpanElement>(null);
-  const api = useRef<{ wake: () => void; send: (e: BotEvent) => void } | null>(null);
+  const api = useRef<{
+    wake: () => void;
+    mission: () => void;
+    send: (e: BotEvent) => void;
+  } | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -197,6 +203,34 @@ export function OkBot({ wake, auto, zeroBugs }: OkBotProps) {
       return true;
     }
 
+    /** Palette "Release a bug": a bug appears in view, he jumps out of the logo straight at it. */
+    function spawnMission(): void {
+      measure();
+      const sx = window.scrollX;
+      const vw = document.documentElement.clientWidth;
+      const floor = pickFloor(false) ?? {
+        id: -1,
+        spot: false,
+        x0: sx + 24,
+        x1: sx + vw - 24,
+        y: window.scrollY + window.innerHeight - 24,
+      };
+      const lo = Math.max(floor.x0 + 90, sx + 90);
+      const hi = Math.min(floor.x1 - 90, sx + vw - 90);
+      const bugX = lo + Math.random() * Math.max(0, hi - lo);
+      const home = logoDoc();
+      const from = { x: (home.left + home.right) / 2, y: home.bottom - 2 };
+      // Land a step away from the bug, on the side he comes from.
+      const side = bugX >= from.x ? -1 : 1;
+      send({
+        type: "spawn",
+        from,
+        to: { x: bugX + side * 30 * scale, y: floor.y },
+        platform: floor,
+        bugX,
+      });
+    }
+
     // ---------- Drawing ----------
     let shownState = "";
     let shownEyes = -1;
@@ -212,7 +246,9 @@ export function OkBot({ wake, auto, zeroBugs }: OkBotProps) {
         layer!.classList.toggle("is-up", LIFTED.includes(s.mode));
       }
       if (!visible) {
-        bugEl!.style.visibility = note!.style.visibility = "hidden";
+        // A mission bug is already on the page while he gets ready in the logo.
+        if (s.mission && s.mode === "emerging") drawBug(s);
+        else bugEl!.style.visibility = note!.style.visibility = "hidden";
         return;
       }
       bot!.style.transform = `translate3d(${s.x - 60 * scale}px,${s.y - 190 * scale}px,0) scale(${s.size})`;
@@ -241,6 +277,10 @@ export function OkBot({ wake, auto, zeroBugs }: OkBotProps) {
         layer!.classList.toggle("is-dark", dark);
       }
 
+      drawBug(s);
+    }
+
+    function drawBug(s: typeof state) {
       const bug = s.bug;
       const p = s.platform;
       bugEl!.style.visibility = bug && p ? "visible" : "hidden";
@@ -424,6 +464,11 @@ export function OkBot({ wake, auto, zeroBugs }: OkBotProps) {
     }
 
     api.current = {
+      mission: () => {
+        if (!OUT.includes(state.mode) || motion.matches) return;
+        waiting = false;
+        spawnMission();
+      },
       wake: () => {
         if (!OUT.includes(state.mode) || motion.matches) return;
         waiting = false;
@@ -453,6 +498,10 @@ export function OkBot({ wake, auto, zeroBugs }: OkBotProps) {
   useEffect(() => {
     if (wake > 0) api.current?.wake();
   }, [wake]);
+
+  useEffect(() => {
+    if (mission > 0) api.current?.mission();
+  }, [mission]);
 
   // A new page: he heads home to the logo instead of standing on a section that is gone.
   const firstPath = useRef(pathname);

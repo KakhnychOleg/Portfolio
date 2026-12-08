@@ -92,6 +92,11 @@ export interface BotState {
   /** Offset from the pointer to his feet while dragged, and the pointer's recent path. */
   grab: Point;
   samples: Sample[];
+  /**
+   * A bug hunt asked for from the command palette: the bug is already on the page, he jumps out of
+   * the logo straight at it, slashes it, bows and goes home. Faster timings (MISSION), ~4 s total.
+   */
+  mission: boolean;
 }
 
 export interface Env {
@@ -104,7 +109,7 @@ export interface Env {
 }
 
 export type BotEvent =
-  | { type: "spawn"; from: Point; to: Point; platform: Floor }
+  | { type: "spawn"; from: Point; to: Point; platform: Floor; bugX?: number }
   | { type: "tick"; dt: number; env: Env; elapsed?: number }
   | { type: "hover" }
   | { type: "grab"; x: number; y: number; t: number }
@@ -128,6 +133,17 @@ export const T = {
   getUp: 0.7,
   ret: 0.55,
 } as const;
+/** Mission timings: the whole “bug → ninja → slash → home” scene takes about four seconds. */
+export const MISSION = {
+  stand: 1.0,
+  jump: 0.7,
+  land: 0.25,
+  bow: 0.7,
+  ret: 0.7,
+} as const;
+/** Mission scene length in seconds (bug shows → he is back in the logo). */
+export const MISSION_TOTAL =
+  MISSION.stand + MISSION.jump + MISSION.land + T.slash + MISSION.bow + MISSION.ret;
 export const CALM_LIMIT = 60;
 const WALK_SPEED = 46;
 const SNEAK_SPEED = 32;
@@ -158,7 +174,11 @@ export const initialState: BotState = {
   blink: 3,
   grab: { x: 0, y: 0 },
   samples: [],
+  mission: false,
 };
+
+/** Duration of a timed step, shortened during a mission. */
+const dur = (s: BotState, key: keyof typeof MISSION): number => (s.mission ? MISSION[key] : T[key]);
 
 const OUT: readonly Mode[] = ["hidden", "inLogo", "gone"];
 const CALM: readonly Mode[] = ["walking", "idle"];
@@ -168,7 +188,7 @@ const UNGRABBABLE: readonly Mode[] = [...OUT, "emerging", "returning", "dragged"
 /** True while the figure is on the page (not hidden, not in the logo, not mid-logo-animation). */
 export function isVisible(s: BotState): boolean {
   if (OUT.includes(s.mode)) return false;
-  return !(s.mode === "emerging" && s.t < T.stand);
+  return !(s.mode === "emerging" && s.t < dur(s, "stand"));
 }
 
 const to = (s: BotState, mode: Mode, patch: Partial<BotState> = {}): BotState => ({
@@ -195,13 +215,18 @@ export function reduce(s: BotState, e: BotEvent): BotState {
         to: e.to,
         platform: e.platform,
         dir: e.to.x >= e.from.x ? 1 : -1,
+        ...(e.bugX === undefined
+          ? {}
+          : { mission: true, bug: { x: e.bugX, dir: e.bugX >= e.to.x ? -1 : 1, dead: null } }),
       });
     case "hover":
-      return HOVERABLE.includes(s.mode) ? to(s, "startled", { calm: 0 }) : s;
+      // Touching him calls the mission off: after that he behaves as usual.
+      return HOVERABLE.includes(s.mode) ? to(s, "startled", { calm: 0, mission: false }) : s;
     case "grab":
       if (UNGRABBABLE.includes(s.mode) || !isVisible(s)) return s;
       return to(s, "dragged", {
         calm: 0,
+        mission: false,
         grab: { x: s.x - e.x, y: s.y - e.y },
         samples: [{ x: e.x, y: e.y, t: e.t }],
         platform: null,
@@ -256,8 +281,9 @@ function tick(prev: BotState, rawDt: number, env: Env, elapsed: number): BotStat
   s.blink -= dt;
   if (s.blink < -0.12) s.blink = 2.5 + r() * 3;
 
-  // The bug crawls along the platform, turning at its ends; a slashed one only ages.
-  if (s.bug && s.platform) {
+  // The bug crawls along the platform, turning at its ends; a slashed one only ages. A mission
+  // bug waits where it appeared, so the jump lands right next to it.
+  if (s.bug && s.platform && (!s.mission || s.bug.dead !== null)) {
     const b = s.bug;
     if (b.dead !== null) s.bug = { ...b, dead: b.dead + dt };
     else {
@@ -275,8 +301,8 @@ function tick(prev: BotState, rawDt: number, env: Env, elapsed: number): BotStat
 
   switch (s.mode) {
     case "emerging": {
-      if (s.t < T.stand) return { ...s, size: env.logoSize };
-      const k = clamp01((s.t - T.stand) / T.jump);
+      if (s.t < dur(s, "stand")) return { ...s, size: env.logoSize };
+      const k = clamp01((s.t - dur(s, "stand")) / dur(s, "jump"));
       s.x = lerp(s.from.x, s.to.x, k);
       s.y = lerp(s.from.y, s.to.y, k) - Math.sin(Math.PI * k) * 110;
       s.size = lerp(env.logoSize, 1, easeOut(k));
@@ -301,7 +327,10 @@ function tick(prev: BotState, rawDt: number, env: Env, elapsed: number): BotStat
       if (s.bug && s.bug.dead === null && s.t >= T.strike) s.bug = { ...s.bug, dead: 0 };
       return s.t >= T.slash ? to(s, "bowing") : s;
     case "bowing":
-      return s.t >= T.bow ? to(s, "walking", { bug: null, bugIn: 14 + r() * 14, plan: 4 }) : s;
+      if (s.t < dur(s, "bow")) return s;
+      return s.mission
+        ? to(s, "returning", { from: { x: s.x, y: s.y } })
+        : to(s, "walking", { bug: null, bugIn: 14 + r() * 14, plan: 4 });
     case "startled":
       return s.t >= T.startle ? to(s, "falling") : s;
     case "falling":
@@ -335,14 +364,16 @@ function tick(prev: BotState, rawDt: number, env: Env, elapsed: number): BotStat
       return s;
     }
     case "landing":
-      return s.t >= T.land ? to(s, "idle", { plan: 0.8 + r() }) : s;
+      if (s.t < dur(s, "land")) return s;
+      if (s.mission && s.bug) return to(s, "slashing", { dir: s.bug.x >= s.x ? 1 : -1 });
+      return to(s, "idle", { plan: 0.8 + r() });
     case "returning": {
-      const k = clamp01(s.t / T.ret);
+      const k = clamp01(s.t / dur(s, "ret"));
       const home = center(env.logo);
       s.x = lerp(s.from.x, home.x, easeInOut(k));
       s.y = lerp(s.from.y, home.y, easeInOut(k)) - Math.sin(Math.PI * k) * 70;
       s.size = lerp(1, env.logoSize, easeInOut(k));
-      if (k >= 1) return to(s, "inLogo", { bug: null, size: env.logoSize });
+      if (k >= 1) return to(s, "inLogo", { bug: null, size: env.logoSize, mission: false });
       return s;
     }
     default:
@@ -396,7 +427,7 @@ export function poseFor(s: BotState): Pose {
     s.blink < 0 && p.eyes === "open" ? { ...p, eyes: "closed" } : p;
   switch (s.mode) {
     case "emerging":
-      return mixPose(JUMP, POSES.landing, clamp01((s.t - T.stand) / T.jump));
+      return mixPose(JUMP, POSES.landing, clamp01((s.t - dur(s, "stand")) / dur(s, "jump")));
     case "walking":
       return blink(walkPose(s.phase));
     case "hunting":
@@ -413,7 +444,7 @@ export function poseFor(s: BotState): Pose {
       return { ...settled, katana: isStriking(s) };
     }
     case "bowing": {
-      const k = s.t / T.bow;
+      const k = s.t / dur(s, "bow");
       if (k < 0.3) return mixPose(POSES.idle, POSES.bow, k / 0.3);
       return k > 0.75 ? mixPose(POSES.bow, POSES.idle, (k - 0.75) / 0.25) : POSES.bow;
     }
@@ -434,11 +465,11 @@ export function poseFor(s: BotState): Pose {
     case "flying":
       return POSES.flying;
     case "landing": {
-      const k = s.t / T.land;
+      const k = s.t / dur(s, "land");
       return k < 0.35 ? POSES.landing : mixPose(POSES.landing, POSES.idle, (k - 0.35) / 0.65);
     }
     case "returning":
-      return mixPose(POSES.idle, { ...JUMP, eyes: "closed" }, s.t / T.ret);
+      return mixPose(POSES.idle, { ...JUMP, eyes: "closed" }, s.t / dur(s, "ret"));
     default:
       return blink(POSES.idle);
   }

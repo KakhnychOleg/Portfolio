@@ -3,6 +3,7 @@ import {
   type BotEvent,
   type BotState,
   CALM_LIMIT,
+  MISSION_TOTAL,
   type Env,
   type Floor,
   T,
@@ -230,5 +231,43 @@ describe("layout", () => {
 describe("timeout", () => {
   it("sends him home", () => {
     expect(reduce(standing(), { type: "timeout" }).mode).toBe("returning");
+  });
+});
+
+describe("bug mission (from the command palette)", () => {
+  const mission: BotEvent = { ...spawn, to: { x: 476, y: 1000 }, bugX: 500 } as BotEvent;
+
+  it("shows the bug at once and keeps it still while he comes out", () => {
+    const s = apply(initialState, mission);
+    expect(s.mission).toBe(true);
+    expect(s.bug).toEqual({ x: 500, dir: -1, dead: null });
+    expect(run(s, 0.8).bug?.x).toBe(500);
+  });
+
+  it("jumps out, slashes the bug, bows and is back in the logo in about four seconds", () => {
+    let s = apply(initialState, mission);
+    const modes = new Set<string>();
+    let slashedAt = -1;
+    for (let i = 0; i < Math.round((MISSION_TOTAL + 0.3) * 60); i++) {
+      s = reduce(s, { type: "tick", dt: 1 / 60, env: env() });
+      modes.add(s.mode);
+      if (slashedAt < 0 && s.bug?.dead === 0) slashedAt = i / 60;
+    }
+    expect([...modes]).toEqual(
+      expect.arrayContaining(["emerging", "landing", "slashing", "bowing", "returning", "inLogo"]),
+    );
+    expect(modes.has("walking")).toBe(false);
+    expect(s.mode).toBe("inLogo");
+    expect(s.mission).toBe(false);
+    expect(slashedAt).toBeGreaterThan(1.5);
+    expect(MISSION_TOTAL).toBeGreaterThanOrEqual(3.5);
+    expect(MISSION_TOTAL).toBeLessThanOrEqual(5);
+  });
+
+  it("is called off when the visitor grabs him", () => {
+    const out = run(apply(initialState, mission), 1.8);
+    const grabbed = reduce(out, { type: "grab", x: out.x, y: out.y - 20, t: 0 });
+    expect(grabbed.mode).toBe("dragged");
+    expect(grabbed.mission).toBe(false);
   });
 });

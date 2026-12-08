@@ -12,7 +12,7 @@ import {
 } from "react";
 import { type Locale, locales, switchLocale } from "@/i18n/config";
 import { type Command, searchCommands } from "@/lib/command-search";
-import { WAKE_EVENT } from "@/lib/okbot/session";
+import { BUG_EVENT } from "@/lib/okbot/session";
 import { Icon } from "./Icons";
 
 export interface PaletteLabels {
@@ -114,8 +114,8 @@ export function CommandPalette({
       return; // stay open so the confirmation can be read
     }
     close();
-    if (command.action === "wake-ninja") {
-      window.dispatchEvent(new Event(WAKE_EVENT));
+    if (command.action === "release-bug") {
+      window.dispatchEvent(new Event(BUG_EVENT));
     } else if (command.action === "switch-language") {
       const other = locales.find((l) => l !== locale) ?? locale;
       window.location.assign(switchLocale(pathname, other));

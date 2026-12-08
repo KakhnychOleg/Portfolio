@@ -67,5 +67,7 @@ export const markSeen = (store: Store | null) => write(store, KEYS.seen, "1");
 export const markGone = (store: Store | null) => write(store, KEYS.gone, "1");
 export const isGone = (store: Store | null) => read(store, KEYS.gone) === "1";
 
-/** Window event that wakes him up (the command palette sends it). */
+/** Window event that wakes him up (?okbot=1 uses the same path). */
 export const WAKE_EVENT = "okbot:wake";
+/** Window event from the command palette: release a bug for him to hunt. */
+export const BUG_EVENT = "okbot:bug";
