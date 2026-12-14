@@ -36,6 +36,8 @@ function rewrite(request: NextRequest, pathname: string) {
 export const config = {
   // Skip Next internals, the API, metadata files and anything with a file extension.
   matcher: [
-    "/((?!_next|api|images|icon|sitemap|robots|.*opengraph-image|.*twitter-image|.*\\.[\\w]+$).*)",
+    // Skip internal locale paths (/en, /uk). The proxy rewrites public URLs onto them, and
+    // this proxy runs again on that rewrite. Redirecting there would send the browser in a loop.
+    "/((?!_next|api|images|icon|sitemap|robots|en(?:/|$)|uk(?:/|$)|.*opengraph-image|.*twitter-image|.*\\.[\\w]+$).*)",
   ],
 };
