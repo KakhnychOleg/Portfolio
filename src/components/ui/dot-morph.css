@@ -4,16 +4,13 @@
   inset: 0;
 }
 
-/* The canvas bleeds past the box (mostly left, up and down) so the shapes read larger without
-   widening the column the three-line heading depends on. It never takes pointer events: the
-   component listens on window, so the heading and buttons underneath stay clickable. */
+/* The canvas fills its square. It never takes pointer events: the component listens on window,
+   so the heading and buttons stay clickable. */
 .hero-visual .dm-canvas {
   position: absolute;
-  inset: auto;
-  left: -10%;
-  top: -8%;
-  width: 115%;
-  height: 112%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   opacity: 0;
   animation: dm-in 0.9s ease 0.15s forwards;
@@ -106,12 +103,6 @@
     max-width: 34rem;
     max-height: none;
     margin: 0 auto;
-  }
-  .hero-visual .dm-canvas {
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
   }
   .dm-caption {
     bottom: 0;

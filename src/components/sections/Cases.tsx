@@ -70,11 +70,11 @@ export function Cases({ cases, archive, pages, t, archiveOpenInitially = false, 
         </div>
 
         <div className="cases">
-          {filterByCategory(cases, filter).map((w, k) => (
+          {filterByCategory(cases, filter).map((w) => (
             <article
               key={w.name}
               className="case"
-              style={{ "--k": k, "--glow": w.glow ?? "#e2231a" } as React.CSSProperties}
+              style={{ "--glow": w.glow ?? "#e2231a" } as React.CSSProperties}
             >
               <div className="case-info">
                 <div className="tags">

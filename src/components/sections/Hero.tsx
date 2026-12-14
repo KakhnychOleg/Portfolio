@@ -41,23 +41,25 @@ export function Hero({
         </div>
       </section>
 
-      <section className="trust" aria-label={hero.trustLabel}>
-        <div className="trust-grid">
-          {t.trust.map((x) => (
-            <div key={x.title}>
-              <b>{x.title}</b>
-              <span>{x.text}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-      <div className="marquee" role="region" aria-label={hero.marqueeLabel}>
-        <div className="marquee-track">
-          {[...marquee, ...marquee].map((name, i) => (
-            <span key={i} aria-hidden={i >= marquee.length || undefined}>
-              {name}
-            </span>
-          ))}
+      <div className="band">
+        <section className="trust" aria-label={hero.trustLabel}>
+          <div className="trust-grid">
+            {t.trust.map((x) => (
+              <div key={x.title}>
+                <b>{x.title}</b>
+                <span>{x.text}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+        <div className="marquee" role="region" aria-label={hero.marqueeLabel}>
+          <div className="marquee-track">
+            {[...marquee, ...marquee].map((name, i) => (
+              <span key={i} aria-hidden={i >= marquee.length || undefined}>
+                {name}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </>

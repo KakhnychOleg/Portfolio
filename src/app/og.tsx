@@ -35,7 +35,7 @@ async function fonts() {
 
 /**
  * Social card for opengraph-image and twitter-image, in the page's language: dark panel with the
- * headline and three facts on the left, the photo on the right fading into the panel.
+ * headline and three facts on the left, portrait on the right with a short soft seam.
  */
 export async function renderOgImage({ t }: Content) {
   const og = t.og;
@@ -67,17 +67,20 @@ export async function renderOgImage({ t }: Content) {
           width: PHOTO_W,
           height: 630,
           objectFit: "cover",
+          /* Bias left in the source so the face sits clear of the seam. */
+          objectPosition: "28% 14%",
         }}
       />
+      {/* ~48px soft seam — anything wider washed out the portrait. */}
       <div
         style={{
           position: "absolute",
-          right: 0,
+          left: 1200 - PHOTO_W,
           top: 0,
-          width: PHOTO_W,
+          width: 48,
           height: 630,
           display: "flex",
-          background: `linear-gradient(90deg, ${ink} 0%, rgba(14,14,15,0.85) 22%, rgba(14,14,15,0) 60%)`,
+          background: `linear-gradient(90deg, ${ink} 0%, rgba(14,14,15,0) 100%)`,
         }}
       />
       {/* Red accent line along the bottom edge. */}
