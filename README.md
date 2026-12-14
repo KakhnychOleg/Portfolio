@@ -4,7 +4,7 @@ Personal site of a Full-Stack Web Engineer (React, TypeScript, Next.js, Astro). 
 English and Ukrainian: home, expertise areas, live projects with a page each, experience, how I
 work, FAQ and contact.
 
-**Live:** https://portfolio-eight-chi-k8fglph1s7.vercel.app
+**Live:** https://www.ok-dev.space/
 
 ![CI](https://github.com/KakhnychOleg/Portfolio/actions/workflows/ci.yml/badge.svg)
 
