@@ -292,7 +292,7 @@ test.describe("portfolio", () => {
       },
     });
     expect(good.status()).toBe(200);
-    expect((await good.json()).mailto).toMatch(/^mailto:/);
+    expect(await good.json()).toEqual({ ok: true });
   });
 });
 

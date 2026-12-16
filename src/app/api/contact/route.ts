@@ -1,6 +1,7 @@
 import { site } from "@/content/site";
-import { mailtoHref, validateContact } from "@/lib/contact-schema";
+import { validateContact } from "@/lib/contact-schema";
 import { createRateLimiter } from "@/lib/rate-limit";
+import { sendContactEmail } from "@/lib/send-contact-email";
 
 // 5 requests per 10 minutes per client IP.
 const limiter = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
@@ -50,6 +51,10 @@ export async function POST(request: Request) {
     );
   }
 
-  // No email provider yet: hand the brief back as a mailto: link the browser opens.
-  return Response.json({ ok: true, mailto: mailtoHref(site.email, result.data) });
+  const sent = await sendContactEmail(result.data);
+  if (!sent.ok) {
+    return Response.json({ ok: false, error: sent.error }, { status: 503 });
+  }
+
+  return Response.json({ ok: true });
 }

@@ -461,11 +461,11 @@ export const en = {
       company: "Company or project",
       message: "Tell me about the role or the project *",
       submit: "Send message",
-      idle: "Opens your email app with everything filled in.",
+      idle: "I reply by email, usually within one business day.",
       invalid: "Add your name, a valid email and a few words about the role or project.",
       sending: "Sending…",
       failed: "Something went wrong. Write to {email}.",
-      sent: "Your email app should open now. If not, write to {email}.",
+      sent: "Message sent. I will get back to you soon.",
     },
   },
   footer: {

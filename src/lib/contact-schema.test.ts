@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mailtoHref, validateContact } from "./contact-schema";
+import { formatContactEmail, validateContact } from "./contact-schema";
 
 const valid = {
   name: "Anna",
@@ -28,30 +28,27 @@ describe("contact form validation", () => {
   });
 
   it("rejects a filled honeypot", () => {
-    const result = validateContact({ ...valid, website: "http://spam" });
-    expect(result.ok).toBe(false);
+    expect(validateContact({ ...valid, website: "http://spam" }).ok).toBe(false);
   });
 
   it("rejects oversized messages", () => {
     expect(validateContact({ ...valid, message: "x".repeat(5001) }).ok).toBe(false);
   });
 
-  it("builds a mailto link with the brief encoded", () => {
+  it("formats the subject and body for email", () => {
     const result = validateContact(valid);
     if (!result.ok) throw new Error("expected valid");
-    const href = mailtoHref("me@example.com", result.data);
-    expect(href.startsWith("mailto:me@example.com?subject=")).toBe(true);
-    const body = decodeURIComponent(href.split("&body=")[1]);
-    expect(body).toContain("We are hiring a senior frontend engineer.");
-    expect(body).toContain("Topic: Full-time role");
-    expect(body).toContain("Company: Acme");
-    expect(body.endsWith("anna@example.com")).toBe(true);
+    const { subject, text } = formatContactEmail(result.data);
+    expect(subject).toBe("Full-time role: message from Anna");
+    expect(text).toContain("We are hiring a senior frontend engineer.");
+    expect(text).toContain("Topic: Full-time role");
+    expect(text).toContain("Company: Acme");
+    expect(text.endsWith("anna@example.com")).toBe(true);
   });
 
   it("leaves the company line out when it is empty", () => {
     const result = validateContact({ ...valid, company: "" });
     if (!result.ok) throw new Error("expected valid");
-    const body = decodeURIComponent(mailtoHref("me@example.com", result.data).split("&body=")[1]);
-    expect(body).not.toContain("Company:");
+    expect(formatContactEmail(result.data).text).not.toContain("Company:");
   });
 });
