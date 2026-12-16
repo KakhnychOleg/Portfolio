@@ -49,28 +49,49 @@ describe("sendContactEmail", () => {
     expect(send).not.toHaveBeenCalled();
   });
 
-  it("sends through Resend with reply-to set to the visitor", async () => {
+  it("emails Oleh then sends a receipt to the visitor", async () => {
     process.env.RESEND_API_KEY = "re_test";
-    process.env.CONTACT_FROM = "Portfolio <hello@ok-dev.space>";
+    process.env.CONTACT_FROM = "Portfolio <hello@mail.ok-dev.space>";
     send.mockResolvedValue({ data: { id: "1" }, error: null });
     const { sendContactEmail } = await import("./send-contact-email");
-    await expect(sendContactEmail(input)).resolves.toEqual({ ok: true });
-    expect(send).toHaveBeenCalledWith(
+    await expect(sendContactEmail(input, "en")).resolves.toEqual({ ok: true });
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(send).toHaveBeenNthCalledWith(
+      1,
       expect.objectContaining({
-        from: "Portfolio <hello@ok-dev.space>",
+        from: "Portfolio <hello@mail.ok-dev.space>",
         to: "kakhnych.oleg@gmail.com",
         replyTo: "anna@example.com",
         subject: "Full-time role: message from Anna",
       }),
     );
+    expect(send).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({
+        to: "anna@example.com",
+        replyTo: "kakhnych.oleg@gmail.com",
+        subject: "Got your message — Oleh Kakhnych",
+        html: expect.stringContaining("Hi Anna,"),
+      }),
+    );
   });
 
-  it("returns a soft error when Resend rejects the send", async () => {
+  it("still succeeds if only the receipt fails after the inbox mail", async () => {
+    process.env.RESEND_API_KEY = "re_test";
+    send
+      .mockResolvedValueOnce({ data: { id: "1" }, error: null })
+      .mockResolvedValueOnce({ data: null, error: { message: "bounce" } });
+    const { sendContactEmail } = await import("./send-contact-email");
+    await expect(sendContactEmail(input)).resolves.toEqual({ ok: true });
+  });
+
+  it("returns a soft error when Resend rejects the inbox send", async () => {
     process.env.RESEND_API_KEY = "re_test";
     send.mockResolvedValue({ data: null, error: { message: "boom" } });
     const { sendContactEmail } = await import("./send-contact-email");
     const result = await sendContactEmail(input);
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.error).toMatch(/Could not send/i);
+    expect(send).toHaveBeenCalledTimes(1);
   });
 });

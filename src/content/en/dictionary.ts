@@ -461,11 +461,11 @@ export const en = {
       company: "Company or project",
       message: "Tell me about the role or the project *",
       submit: "Send message",
-      idle: "I reply by email, usually within one business day.",
+      idle: "You will get a confirmation email. I reply within 48 hours — usually sooner.",
       invalid: "Add your name, a valid email and a few words about the role or project.",
       sending: "Sending…",
       failed: "Something went wrong. Write to {email}.",
-      sent: "Message sent. I will get back to you soon.",
+      sent: "Message sent. Check your inbox for a confirmation — I will reply within 48 hours.",
     },
   },
   footer: {

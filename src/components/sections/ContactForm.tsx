@@ -3,19 +3,21 @@
 import { type FormEvent, useState } from "react";
 import { Arrow } from "@/components/ui/Icons";
 import type { Dictionary } from "@/content/en/dictionary";
+import type { Locale } from "@/i18n/config";
 import { type FieldErrors, validateContact } from "@/lib/contact-schema";
 import { fmt } from "@/lib/format";
 
 interface Props {
   topics: string[];
   email: string;
+  locale: Locale;
   t: Dictionary["contact"]["form"];
 }
 
 type Status = { kind: "idle" | "sending" | "sent" | "error"; text: string };
 
 /** Validates in the browser, then posts to /api/contact which emails Oleh via Resend. */
-export function ContactForm({ topics, email, t }: Props) {
+export function ContactForm({ topics, email, locale, t }: Props) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle", text: t.idle });
   const sent = fmt(t.sent, { email });
@@ -38,7 +40,7 @@ export function ContactForm({ topics, email, t }: Props) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, locale }),
       });
       const body = (await res.json()) as {
         ok: boolean;

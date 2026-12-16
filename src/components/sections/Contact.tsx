@@ -39,7 +39,12 @@ export function Contact({ content }: { content: Content }) {
               </a>
             </div>
           </div>
-          <ContactForm topics={t.contact.topics} email={site.email} t={t.contact.form} />
+          <ContactForm
+            topics={t.contact.topics}
+            email={site.email}
+            locale={content.locale}
+            t={t.contact.form}
+          />
         </div>
         <Footer content={content} />
       </div>
