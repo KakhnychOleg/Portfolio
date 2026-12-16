@@ -32,14 +32,12 @@ export function validateContact(
   return { ok: false, errors };
 }
 
-/** mailto: link with the message filled in. Used until an email provider is chosen. */
-export function mailtoHref(to: string, input: ContactInput): string {
+/** Plain-text email body and subject for the contact form. */
+export function formatContactEmail(input: ContactInput): { subject: string; text: string } {
   const subject = `${input.topic}: message from ${input.name}`;
   const lines = [input.message, "", `Topic: ${input.topic}`];
   if (input.company) lines.push(`Company: ${input.company}`);
-  lines.push("");
-  lines.push(input.name, input.email);
+  lines.push("", input.name, input.email);
   if (input.phone) lines.push(input.phone);
-  const body = lines.join("\n");
-  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return { subject, text: lines.join("\n") };
 }

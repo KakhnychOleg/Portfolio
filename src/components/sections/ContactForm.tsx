@@ -3,7 +3,7 @@
 import { type FormEvent, useState } from "react";
 import { Arrow } from "@/components/ui/Icons";
 import type { Dictionary } from "@/content/en/dictionary";
-import { type FieldErrors, mailtoHref, validateContact } from "@/lib/contact-schema";
+import { type FieldErrors, validateContact } from "@/lib/contact-schema";
 import { fmt } from "@/lib/format";
 
 interface Props {
@@ -14,14 +14,12 @@ interface Props {
 
 type Status = { kind: "idle" | "sending" | "sent" | "error"; text: string };
 
-/**
- * Validates in the browser for instant feedback, then on the server (/api/contact).
- * Until an email provider is connected the server answers with a mailto: link that opens the mail app.
- */
+/** Validates in the browser, then posts to /api/contact which emails Oleh via Resend. */
 export function ContactForm({ topics, email, t }: Props) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle", text: t.idle });
   const sent = fmt(t.sent, { email });
+  const failed = fmt(t.failed, { email });
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -44,24 +42,18 @@ export function ContactForm({ topics, email, t }: Props) {
       });
       const body = (await res.json()) as {
         ok: boolean;
-        mailto?: string;
         errors?: FieldErrors;
         error?: string;
       };
       if (!res.ok || !body.ok) {
         setErrors(body.errors ?? {});
-        setStatus({
-          kind: "error",
-          text: body.error ?? fmt(t.failed, { email }),
-        });
+        setStatus({ kind: "error", text: body.error ?? failed });
         return;
       }
-      window.location.href = body.mailto ?? mailtoHref(email, local.data);
+      form.reset();
       setStatus({ kind: "sent", text: sent });
     } catch {
-      // Network down: still let the visitor send the brief from their mail app.
-      window.location.href = mailtoHref(email, local.data);
-      setStatus({ kind: "sent", text: sent });
+      setStatus({ kind: "error", text: failed });
     }
   }
 

@@ -21,5 +21,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
+    // Accepts valid form posts without calling Resend.
+    env: { ...process.env, CONTACT_DRY_RUN: "1" },
   },
 });

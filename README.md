@@ -75,6 +75,19 @@ npm run build && npm start
 The canonical origin (canonical links, sitemap, social cards) comes from `NEXT_PUBLIC_SITE_URL`
 if set, otherwise from Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, otherwise `http://localhost:3000`.
 
+### Contact form email
+
+The form posts to `/api/contact` and sends mail through [Resend](https://resend.com). Set these on
+Vercel (Production) and optionally in a local `.env.local` (see `.env.example`):
+
+| Variable | Purpose |
+| -------- | ------- |
+| `RESEND_API_KEY` | Resend API key |
+| `CONTACT_FROM` | Verified sender, e.g. `Oleh Kakhnych <hello@mail.ok-dev.space>` |
+| `CONTACT_DRY_RUN` | `1` accepts the form without sending (Playwright / local without a key) |
+
+Reply-To is the visitor's email so you can answer from your inbox.
+
 ## Test
 
 ```bash
