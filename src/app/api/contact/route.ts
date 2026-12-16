@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { receiptLocale } from "@/lib/contact-receipt";
 import { validateContact } from "@/lib/contact-schema";
 import { createRateLimiter } from "@/lib/rate-limit";
 import { sendContactEmail } from "@/lib/send-contact-email";
@@ -51,7 +52,12 @@ export async function POST(request: Request) {
     );
   }
 
-  const sent = await sendContactEmail(result.data);
+  const locale =
+    typeof payload === "object" && payload !== null && "locale" in payload
+      ? receiptLocale((payload as { locale: unknown }).locale)
+      : "en";
+
+  const sent = await sendContactEmail(result.data, locale);
   if (!sent.ok) {
     return Response.json({ ok: false, error: sent.error }, { status: 503 });
   }
