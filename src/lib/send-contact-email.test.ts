@@ -4,9 +4,6 @@ import type { ContactInput } from "./contact-schema";
 const input: ContactInput = {
   name: "Anna",
   email: "anna@example.com",
-  phone: "",
-  topic: "Project",
-  company: "",
   message: "We need a new marketing website.",
   website: "",
 };
@@ -62,7 +59,7 @@ describe("sendContactEmail", () => {
         from: "Portfolio <hello@mail.ok-dev.space>",
         to: "kakhnych.oleg@gmail.com",
         replyTo: "anna@example.com",
-        subject: "Project: message from Anna",
+        subject: "Message from Anna",
       }),
     );
     expect(send).toHaveBeenNthCalledWith(

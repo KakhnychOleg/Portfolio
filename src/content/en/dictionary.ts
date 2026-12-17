@@ -391,11 +391,24 @@ export const en = {
   why: {
     label: "In numbers",
     title: "Five years of shipping for international teams",
+    /** Compact home trust strip title; full `title` stays on About. */
+    trustTitle: "Trusted by teams in Switzerland, the USA, Ukraine, Cyprus and Israel",
     paragraphs: [
       "I'm a Full-Stack Web Engineer with 5+ years of professional experience: React and TypeScript products, headless CMS platforms, WordPress builds and marketing websites for teams in Switzerland, the USA and Ukraine.",
       "Today I own the entire frontend of a Swiss product used by 3,000+ people a month. Before that I built WordPress platforms, e-learning and dating features and iGaming marketing sites at WildWeb, React interfaces for a US company and client websites at WEZOM.",
     ],
     figures,
+    /** Four facts for the home trust strip (no CV-style category titles). */
+    trustFigures: [
+      { title: "", value: "5+", note: "years of professional web development" },
+      { title: "", value: "count", note: "projects delivered" },
+      {
+        title: "",
+        value: "3,000+",
+        note: "monthly users on a product frontend I own",
+      },
+      { title: "", value: "90+", note: "Lighthouse scores I raise sites to" },
+    ] satisfies Figure[],
   },
   founder: {
     label: "About me",
@@ -409,7 +422,9 @@ export const en = {
   },
   reviews: {
     label: "Recommendations",
-    title: "What people I've worked with say",
+    title: "What clients and teammates say",
+    expand: "Show more",
+    collapse: "Show less",
   },
   stack: {
     label: "Technologies",
@@ -452,13 +467,9 @@ export const en = {
     title: "Have a project in mind?",
     titleAccent: "Let's talk.",
     note: "Your message comes straight to me.",
-    topics: ["Project", "Improve existing site", "Consulting", "Something else"],
     form: {
       name: "Your name *",
       email: "Email *",
-      phone: "Phone or messenger",
-      topic: "Topic",
-      company: "Company or project",
       message: "Tell me about the project *",
       submit: "Send message",
       idle: "You will get a confirmation email. I reply within 48 hours - usually sooner.",

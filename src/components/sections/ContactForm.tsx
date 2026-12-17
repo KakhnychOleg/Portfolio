@@ -8,7 +8,6 @@ import { type FieldErrors, validateContact } from "@/lib/contact-schema";
 import { fmt } from "@/lib/format";
 
 interface Props {
-  topics: string[];
   email: string;
   locale: Locale;
   t: Dictionary["contact"]["form"];
@@ -17,7 +16,7 @@ interface Props {
 type Status = { kind: "idle" | "sending" | "sent" | "error"; text: string };
 
 /** Validates in the browser, then posts to /api/contact which emails Oleh via Resend. */
-export function ContactForm({ topics, email, locale, t }: Props) {
+export function ContactForm({ email, locale, t }: Props) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle", text: t.idle });
   const sent = fmt(t.sent, { email });
@@ -82,24 +81,6 @@ export function ContactForm({ topics, email, locale, t }: Props) {
         <label htmlFor="f-email">{t.email}</label>
         <input id="f-email" {...field("email")} type="email" required autoComplete="email" />
         {error("email")}
-      </div>
-      <div className="field">
-        <label htmlFor="f-phone">{t.phone}</label>
-        <input id="f-phone" {...field("phone")} autoComplete="tel" />
-        {error("phone")}
-      </div>
-      <div className="field">
-        <label htmlFor="f-topic">{t.topic}</label>
-        <select id="f-topic" name="topic">
-          {topics.map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
-      </div>
-      <div className="field full">
-        <label htmlFor="f-company">{t.company}</label>
-        <input id="f-company" {...field("company")} autoComplete="organization" />
-        {error("company")}
       </div>
       <div className="field full">
         <label htmlFor="f-msg">{t.message}</label>

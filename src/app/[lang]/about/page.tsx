@@ -68,9 +68,9 @@ export default async function AboutPage({ params }: Props) {
 
       <Founder t={t.founder} onLinkedIn={t.ui.onLinkedIn} cv={t.ui.downloadCv} />
 
-      <Experience t={t.experience} flush />
+      <Experience t={t.experience} />
 
-      <section className="sec wrap" style={{ paddingTop: 0 }} aria-labelledby="edu-title">
+      <section className="sec wrap" aria-labelledby="edu-title">
         <Head label={a.educationLabel} title={a.educationTitle} id="edu-title" />
         <div className="edu">
           <div className="edu-card">
@@ -104,12 +104,9 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
-      <Why
-        t={{ ...t.why, paragraphs: t.why.paragraphs.slice(1) }}
-        delivered={site.projectsDelivered}
-      />
+      <Why t={t.why} delivered={site.projectsDelivered} />
 
-      <section className="sec wrap" style={{ paddingTop: 0 }} aria-labelledby="works-title">
+      <section className="sec wrap" aria-labelledby="works-title">
         <Head label={a.worksLabel} title={a.worksTitle} id="works-title" />
         <WorkCards
           works={cases.slice(0, 4)}
