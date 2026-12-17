@@ -12,8 +12,8 @@ export function Founder({
 }: {
   t: Dictionary["founder"];
   onLinkedIn: string;
-  /** Label of the CV download button. */
-  cv: string;
+  /** Optional CV download label — used on About, omitted on the home page. */
+  cv?: string;
 }) {
   return (
     <section className="sec wrap" id="about" aria-labelledby="about-title">
@@ -57,9 +57,11 @@ export function Founder({
             <BookLink url={site.booking} className="btn btn-accent">
               {t.cta} <Arrow />
             </BookLink>
-            <a className="btn btn-ghost" href={site.cv} download>
-              {cv} <Arrow />
-            </a>
+            {cv ? (
+              <a className="btn btn-ghost" href={site.cv} download>
+                {cv} <Arrow />
+              </a>
+            ) : null}
           </div>
         </div>
       </div>

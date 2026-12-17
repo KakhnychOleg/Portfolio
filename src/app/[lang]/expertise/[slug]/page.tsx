@@ -76,7 +76,7 @@ export default async function ExpertisePage({ params }: Props) {
         lead={x.lead}
         pills={meta.stack}
         cta={{
-          primary: t.ui.hireMe,
+          primary: t.ui.discussProject,
           secondary: related.length ? { label: t.ui.seeWork, href: "#cases" } : undefined,
         }}
         aside={
@@ -145,7 +145,7 @@ export default async function ExpertisePage({ params }: Props) {
 
       <CtaBand
         title={p.ctaTitle}
-        button={t.ui.hireMe}
+        button={t.ui.discussProject}
         book={{ url: site.booking, label: t.ui.bookCall }}
       />
 

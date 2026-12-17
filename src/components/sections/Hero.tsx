@@ -1,4 +1,5 @@
 import { Arrow } from "@/components/ui/Icons";
+import { BookLink } from "@/components/ui/BookingDialog";
 import { site } from "@/content/site";
 import { DotMorph } from "@/components/ui/DotMorph";
 import type { Dictionary } from "@/content/en/dictionary";
@@ -29,11 +30,11 @@ export function Hero({
           <p className="lead">{hero.lead}</p>
           <div className="hero-cta">
             <a className="btn btn-accent" href={contactHref}>
-              {t.ui.hireMe} <Arrow />
+              {t.ui.discussProject} <Arrow />
             </a>
-            <a className="btn btn-ghost" href={site.cv} download>
-              {t.ui.downloadCv} <Arrow />
-            </a>
+            <BookLink url={site.booking} className="btn btn-ghost">
+              {t.ui.bookCall} <Arrow />
+            </BookLink>
           </div>
         </div>
         <div className="hero-visual" aria-hidden="true">

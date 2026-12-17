@@ -38,8 +38,8 @@ export default async function AboutPage({ params }: Props) {
   const { t, href } = content;
   const a = t.pages.about;
   const cases = localizeWorks(content, pickCases(works));
-  // Availability, time zone, languages and code samples: what people ask about the person.
-  const faq = [t.faq.items[0], t.faq.items[4], t.faq.items[5], t.faq.items[9]];
+  // Time zone, languages, long-term fit and stack: what people ask about the person.
+  const faq = [t.faq.items[6], t.faq.items[7], t.faq.items[9], t.faq.items[3]];
 
   return (
     <main id="top">
@@ -52,8 +52,8 @@ export default async function AboutPage({ params }: Props) {
         label2={t.ui.breadcrumbs}
         label={a.label}
         title={a.title}
-        lead={a.lead}
-        cta={{ primary: t.ui.hireMe, secondary: { label: t.ui.downloadCv, href: site.cv } }}
+        lead={`${a.lead} ${a.careerNote}`}
+        cta={{ primary: t.ui.discussProject, secondary: { label: t.ui.downloadCv, href: site.cv } }}
         aside={
           <ShotStack
             shots={cases.slice(0, 5).map((w) => ({ shot: w.shot!, name: w.name }))}
@@ -121,7 +121,7 @@ export default async function AboutPage({ params }: Props) {
 
       <CtaBand
         title={a.ctaTitle}
-        button={t.ui.hireMe}
+        button={t.ui.discussProject}
         book={{ url: site.booking, label: t.ui.bookCall }}
       />
 

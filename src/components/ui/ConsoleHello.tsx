@@ -21,9 +21,8 @@ export function ConsoleHello() {
     const body = "font: 14px/1.6 system-ui, sans-serif; color: inherit;";
     console.log("%cHi, fellow developer 👋", title);
     console.log(
-      `%cLooking for a Full-Stack or Frontend engineer? Let's talk: ${site.email}\n` +
-        `This site is open source: ${site.repo}\n` +
-        "Tip: press ⌘K (Ctrl K) or / to search the site.",
+      `%cBuilding a site or product frontend? Let's talk: ${site.email}\n` +
+        `This site is open source: ${site.repo}`,
       body,
     );
   }, []);

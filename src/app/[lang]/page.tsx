@@ -27,10 +27,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <main id="top">
       <JsonLd data={[personSchema(content), webSiteSchema(content)]} />
-      <Hero t={t} marquee={live.map((w) => w.name)} contactHref={href("/contact")} />
+      <Hero t={t} marquee={live.map((w) => w.name)} contactHref="#contact" />
       <Services items={expertiseItems(content)} t={t.services} />
       <Why t={t.why} delivered={site.projectsDelivered} />
-      <Founder t={t.founder} onLinkedIn={t.ui.onLinkedIn} cv={t.ui.downloadCv} />
+      <Founder t={t.founder} onLinkedIn={t.ui.onLinkedIn} />
       <Reviews t={t.reviews} reviews={reviews} onLinkedIn={t.ui.onLinkedIn} />
       <Stack stack={stack} t={t.stack} />
       <Cases
@@ -40,7 +40,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         t={casesLabels(content)}
       />
       <Experience t={t.experience} limit={3} moreHref={href("/about#experience")} />
-      <Process steps={t.process.steps} t={{ ...t.process, cta: t.ui.hireMe }} />
+      <Process steps={t.process.steps} t={{ ...t.process, cta: t.ui.discussProject }} />
       <Engagement t={t.engagement} />
       <Contact content={content} />
     </main>

@@ -1,0 +1,59 @@
+/**
+ * Design tokens for the editorial redesign.
+ * Light site chrome; dark gradient panels use --panel* (Cases, Contact, band).
+ */
+
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --fg: #0e0e0f;
+  --surface: #f3f3f1;
+  --fg-muted: #5f5f66;
+  --border: rgb(14 14 15 / 0.1);
+  --accent: #e2231a;
+  --accent-hover: #c41d15;
+  --accent-on-dark: #ff4a3d;
+  --accent-soft: #ffb4a6;
+  --success: #0d7a46;
+  --glow: rgb(226 35 26 / 0.14);
+
+  /* Dark sections with gradients — not a site-wide theme. */
+  --panel: #0e0e0f;
+  --panel-2: #1a1a1c;
+  --panel-fg: #ffffff;
+  --panel-muted: rgb(255 255 255 / 0.62);
+  --panel-line: rgb(255 255 255 / 0.12);
+
+  /* Legacy aliases used across globals.css */
+  --white: var(--bg);
+  --paper: var(--surface);
+  --ink: var(--fg);
+  --ink-2: var(--panel-2);
+  --muted: var(--fg-muted);
+  --muted-dark: var(--panel-muted);
+  --line: var(--border);
+  --line-dark: var(--panel-line);
+  --accent-ink: var(--accent-hover);
+
+  --sans: var(--font-manrope), system-ui, sans-serif;
+  --mono: var(--font-jetbrains), ui-monospace, monospace;
+  --display: var(--font-display), var(--sans);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 450ms;
+  --duration-reveal: 800ms;
+
+  --g: clamp(1.25rem, 3.5vw, 2.75rem);
+  --r: clamp(1.5rem, 3vw, 2.5rem);
+  --page: 80rem;
+  --space: 0.5rem;
+}
+
+.type-display {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}

@@ -5,9 +5,9 @@ const input: ContactInput = {
   name: "Anna",
   email: "anna@example.com",
   phone: "",
-  topic: "Full-time role",
+  topic: "Project",
   company: "",
-  message: "We are hiring a frontend engineer.",
+  message: "We need a new marketing website.",
   website: "",
 };
 
@@ -62,7 +62,7 @@ describe("sendContactEmail", () => {
         from: "Portfolio <hello@mail.ok-dev.space>",
         to: "kakhnych.oleg@gmail.com",
         replyTo: "anna@example.com",
-        subject: "Full-time role: message from Anna",
+        subject: "Project: message from Anna",
       }),
     );
     expect(send).toHaveBeenNthCalledWith(
@@ -70,7 +70,7 @@ describe("sendContactEmail", () => {
       expect.objectContaining({
         to: "anna@example.com",
         replyTo: "kakhnych.oleg@gmail.com",
-        subject: "Got your message — Oleh Kakhnych",
+        subject: "Got your message - Oleh Kakhnych",
         html: expect.stringContaining("Hi Anna,"),
       }),
     );

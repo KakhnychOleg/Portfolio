@@ -1,6 +1,6 @@
 // Identity and contact facts. Source of truth: Oleh's resume.
 export const site = {
-  name: "Oleh Kakhnych — Full-Stack Web Engineer",
+  name: "Oleh Kakhnych - Full-Stack Web Engineer",
   /**
    * Absolute origin for canonical links, the sitemap and social cards. An explicit
    * NEXT_PUBLIC_SITE_URL wins; on Vercel the production domain is provided automatically, so

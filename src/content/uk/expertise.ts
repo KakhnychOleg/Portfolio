@@ -271,7 +271,7 @@ export const expertise: Record<ExpertiseSlug, ExpertiseCopy> = {
     faq: [
       {
         q: "На які оцінки ви орієнтуєтеся?",
-        a: "90+ у Lighthouse і PageSpeed — до такого рівня я піднімаю сайти на роботі. Це портфоліо запускає Lighthouse CI з бюджетом 95+ у кожній категорії.",
+        a: "90+ у Lighthouse і PageSpeed - до такого рівня я піднімаю сайти на роботі. Це портфоліо запускає Lighthouse CI з бюджетом 95+ у кожній категорії.",
       },
       {
         q: "Чи впливає швидкість на пошук?",

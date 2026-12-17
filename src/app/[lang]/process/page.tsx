@@ -41,7 +41,7 @@ export default async function ProcessPage({ params }: Props) {
         label={t.process.label}
         title={t.process.title}
         lead={p.lead}
-        cta={{ primary: t.ui.hireMe }}
+        cta={{ primary: t.ui.discussProject }}
         aside={<ProcessDial steps={steps.map((s) => s.name)} label={p.stepLabel} />}
       />
 
@@ -58,7 +58,7 @@ export default async function ProcessPage({ params }: Props) {
         </ol>
       </section>
 
-      <Process steps={steps} t={{ ...t.process, cta: t.ui.hireMe }} />
+      <Process steps={steps} t={{ ...t.process, cta: t.ui.discussProject }} />
 
       <section className="sec wrap" aria-labelledby="day-title">
         <Head label={p.dayLabel} title={p.dayTitle} id="day-title" />
@@ -100,7 +100,7 @@ export default async function ProcessPage({ params }: Props) {
 
       <CtaBand
         title={p.ctaTitle}
-        button={t.ui.hireMe}
+        button={t.ui.discussProject}
         book={{ url: site.booking, label: t.ui.bookCall }}
       />
 
