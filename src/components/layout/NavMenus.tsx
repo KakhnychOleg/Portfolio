@@ -22,7 +22,7 @@ export interface NavData {
     | "mainNav"
     | "mobileNav"
     | "cta"
-    | "cv"
+    | "book"
     | "home"
     | "language"
     | "back",
@@ -31,7 +31,7 @@ export interface NavData {
   expertiseHref: string;
   contactHref: string;
   homeHref: string;
-  cvHref: string;
+  bookingUrl: string;
 }
 
 /** True when `href` is the current page or one of its children. */

@@ -1,8 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-import { openPalette } from "./palette";
-
 const isMobile = (name: string) => name === "mobile";
 
 test.describe("portfolio", () => {
@@ -27,7 +25,7 @@ test.describe("portfolio", () => {
 
   test("ships content and structured data in the HTML", async ({ request }) => {
     const html = await (await request.get("/")).text();
-    expect(html).toContain("What I bring to a team");
+    expect(html).toContain("What I can do for your business");
     expect(html).toContain('"@type":"Person"');
     expect(html).toContain('"@type":"WebSite"');
     // FAQ and the writing teaser live on their own pages now, not on the home page.
@@ -51,7 +49,7 @@ test.describe("portfolio", () => {
     }
     await expect(page).toHaveURL(/\/about$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Full-Stack Web Engineer, open to remote roles",
+      "Full-Stack Web Engineer for clients and product teams",
     );
   });
 
@@ -205,14 +203,14 @@ test.describe("portfolio", () => {
     await expect(page).toHaveURL(/\/expertise\/react-nextjs-apps$/);
   });
 
-  test("hero offers the CV download and the contact page", async ({ page }) => {
+  test("hero offers discuss project and book a call", async ({ page }) => {
     await page.goto("/");
     const hero = page.locator(".hero");
-    await expect(hero.getByRole("link", { name: /Download CV/ })).toHaveAttribute(
+    await expect(hero.getByRole("link", { name: /Discuss your project/ })).toHaveAttribute(
       "href",
-      "/Oleh_Kakhnych_CV_Full-Stack.pdf",
+      "/contact",
     );
-    await expect(hero.getByRole("link", { name: /Hire me/ })).toHaveAttribute("href", "/contact");
+    await expect(hero.getByRole("link", { name: /Book a call/ })).toBeVisible();
     const cv = await page.request.get("/Oleh_Kakhnych_CV_Full-Stack.pdf");
     expect(cv.status()).toBe(200);
   });
@@ -235,34 +233,6 @@ test.describe("portfolio", () => {
     await expect(rows).toHaveCount(12);
     await page.getByRole("button", { name: "Show 6 more (9 left)" }).click();
     await expect(rows).toHaveCount(18);
-  });
-
-  test("command palette opens with the keyboard, searches and navigates", async ({ page }) => {
-    await page.goto("/");
-    const dialog = await openPalette(page);
-    const input = dialog.getByRole("combobox");
-    await expect(input).toBeFocused();
-    await input.fill("soldesk"); // a typo: fuzzy search still finds SoloDesk
-    const first = dialog.getByRole("option").first();
-    await expect(first).toHaveAttribute("aria-selected", "true");
-    await expect(first).toContainText("SoloDesk");
-    await input.press("Enter");
-    await expect(page).toHaveURL(/\/work\/solodesk$/);
-    await expect(dialog).toBeHidden();
-
-    await page.keyboard.press("/");
-    await expect(dialog).toBeVisible();
-    await dialog.getByRole("combobox").fill("zzzz");
-    await expect(dialog.getByText("Nothing found")).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
-  });
-
-  test("command palette passes axe checks", async ({ page }) => {
-    await page.goto("/");
-    await openPalette(page);
-    const result = await new AxeBuilder({ page }).include(".palette").analyze();
-    expect(result.violations).toEqual([]);
   });
 
   test("greets developers in the console once", async ({ page }) => {

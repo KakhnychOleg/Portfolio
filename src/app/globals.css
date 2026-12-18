@@ -1,24 +1,4 @@
-/* Ported from the approved prototype. Plain CSS keeps visual parity exact; tokens live on :root. */
-:root {
-  --white: #ffffff;
-  --paper: #f3f3f1;
-  --ink: #0e0e0f;
-  --ink-2: #1a1a1c;
-  --accent: #e2231a;
-  --accent-ink: #c41d15;
-  --accent-on-dark: #ff4a3d;
-  --muted: #5f5f66;
-  --muted-dark: rgb(255 255 255 / 0.62);
-  --line: rgb(14 14 15 / 0.1);
-  --line-dark: rgb(255 255 255 / 0.12);
-  --sans: var(--font-manrope), system-ui, sans-serif;
-  --mono: var(--font-jetbrains), ui-monospace, monospace;
-  --ease: cubic-bezier(0.2, 0.7, 0, 1);
-  --g: clamp(1.25rem, 3.5vw, 2.75rem);
-  --r: clamp(1.5rem, 3vw, 2.5rem);
-  /* Content stops growing here, so a 27" monitor stays a composed page. */
-  --page: 80rem;
-}
+/* Component styles. Design tokens live in tokens.css (imported first from the layout). */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -189,8 +169,9 @@ h1.title {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  color: #fff;
-  background-color: var(--ink);
+  color: var(--panel-fg);
+  /* Dark gradient panels on the light site chrome. */
+  background-color: var(--panel);
   background-image:
     radial-gradient(ellipse 52% 42% at 0% 0%, rgb(226 35 26 / 0.16), transparent 62%),
     radial-gradient(ellipse 38% 32% at 100% 100%, rgb(255 74 61 / 0.07), transparent 58%);
@@ -402,24 +383,47 @@ a:focus-visible > .ch {
 .hero {
   padding-top: clamp(3rem, 7vh, 5.5rem);
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 2rem;
+  /* minmax(0, …) stops long nowrap lines from blowing into the visual column. */
+  grid-template-columns: minmax(0, 1.2fr) minmax(12rem, 0.8fr);
+  gap: clamp(1.25rem, 3vw, 2.75rem);
   align-items: center;
+}
+.hero > :first-child {
+  min-width: 0;
+  max-width: 100%;
 }
 .hero h1 {
   font-weight: 600;
-  /* The cap keeps the longest line ("and grow websites", 8.08em) inside the 741px column. */
-  font-size: clamp(2.8rem, 6.2vw, 5.6rem);
-  line-height: 0.98;
+  /* Mobile scales down; desktop is a fixed 70px for three short lines. */
+  font-size: clamp(2.35rem, 6.5vw, 70px);
+  line-height: 1.08;
   letter-spacing: -0.045em;
   margin-top: 1.25rem;
+  overflow-wrap: normal;
+}
+@media (min-width: 1001px) {
+  .hero h1 {
+    font-size: 70px;
+  }
+}
+/* Mid desktop: keep text and mascot in separate columns without collision. */
+@media (min-width: 1001px) and (max-width: 1280px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.25fr) minmax(11rem, 0.7fr);
+    gap: 1.25rem;
+  }
+  .hero-visual {
+    max-width: 17rem;
+    max-height: 17rem;
+  }
 }
 .hero h1 .ln {
   display: block;
-  /* overflow: hidden; */
-  padding-bottom: 0.04em;
+  overflow: hidden;
+  /* Room for Unbounded descenders inside the reveal mask. */
+  padding-bottom: 0.12em;
 }
-/* Desktop: always exactly three lines. */
+/* Desktop: keep the three-line display rhythm; copy must fit the text column. */
 @media (min-width: 1001px) {
   .hero h1 .ln > span {
     white-space: nowrap;
@@ -461,10 +465,14 @@ a:focus-visible > .ch {
 }
 .hero-visual {
   position: relative;
+  z-index: 0;
   aspect-ratio: 1;
-  max-height: 34rem;
-  justify-self: end;
   width: 100%;
+  max-width: min(100%, 28rem);
+  max-height: 30rem;
+  justify-self: end;
+  min-width: 0;
+  pointer-events: none;
 }
 
 .band {
@@ -595,7 +603,7 @@ a:focus-visible > .ch {
 .code-card {
   width: 100%;
   border-radius: 0.9rem;
-  background: var(--ink);
+  background: var(--panel);
   color: #e6e6e6;
   font-family: var(--mono);
   font-size: clamp(0.62rem, 0.9vw, 0.8rem);
@@ -709,13 +717,88 @@ a:focus-visible > .ch {
   margin: 1rem 0 1.6rem;
 }
 
+/* ---------- Home trust strip (compact facts, not About figures) ---------- */
+.trust-strip-title {
+  max-width: 36ch;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+.trust-strip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.trust-strip-list li {
+  padding: 1.5rem 1.5rem 1.35rem;
+  border-right: 1px solid var(--line);
+}
+.trust-strip-list li:first-child {
+  padding-left: 0;
+}
+.trust-strip-list li:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+.trust-strip-list b {
+  display: block;
+  font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.trust-strip-list span {
+  display: block;
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  max-width: 18ch;
+}
+@media (max-width: 1000px) {
+  .trust-strip-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .trust-strip-list li {
+    padding: 1.5rem 1.25rem 1.35rem;
+  }
+  .trust-strip-list li:nth-child(odd) {
+    padding-left: 0;
+  }
+  .trust-strip-list li:nth-child(even) {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .trust-strip-list li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 560px) {
+  .trust-strip-list {
+    grid-template-columns: 1fr;
+    border-top: 0;
+  }
+  .trust-strip-list li,
+  .trust-strip-list li:nth-child(odd),
+  .trust-strip-list li:nth-child(even),
+  .trust-strip-list li:first-child,
+  .trust-strip-list li:last-child {
+    border-right: 0;
+    border-top: 1px solid var(--line);
+    padding: 1.35rem 0;
+  }
+  .trust-strip-list span {
+    max-width: none;
+  }
+}
+
 /* ---------- Why + figures ---------- */
 .why {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   gap: clamp(2rem, 5vw, 5rem);
-  margin-top: 3rem;
-  border-top: 1px solid var(--line);
   padding-top: 3rem;
 }
 .why-copy p {
@@ -820,9 +903,10 @@ a:focus-visible > .ch {
 /* ---------- Testimonials (rendered only when real LinkedIn recommendations exist) ---------- */
 .reviews {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 3rem;
+  align-items: stretch;
 }
 .review {
   background: var(--paper);
@@ -831,22 +915,72 @@ a:focus-visible > .ch {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  min-height: 100%;
+  height: 100%;
 }
-.review p {
-  flex: 1;
+.review-quote {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.review-quote p {
+  margin: 0;
+  flex: 1 1 auto;
+}
+.review-quote p.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+}
+.review-toggle {
+  align-self: flex-start;
+  margin-top: 0.85rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.review-toggle:hover {
+  color: var(--accent);
+}
+.review-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 .review footer {
   display: flex;
   justify-content: space-between;
-  align-items: end;
+  align-items: center;
   gap: 1rem;
+  margin-top: auto;
   border-top: 1px solid var(--line);
   padding-top: 1rem;
   font-size: 0.88rem;
 }
-.review footer span {
+.review footer figcaption {
+  min-width: 0;
+}
+/* Only the role line — not .ch inside the LinkedIn link (that needs display:grid). */
+.review footer figcaption span {
   color: var(--muted);
   display: block;
+}
+.review footer > a {
+  flex-shrink: 0;
+  line-height: 0;
+}
+@media (max-width: 1000px) {
+  .reviews {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- Stack ---------- */
@@ -1216,6 +1350,7 @@ a:focus-visible > .ch {
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
   margin-top: 3rem;
+  align-items: stretch;
 }
 .model {
   border: 1px solid var(--line);
@@ -1224,6 +1359,7 @@ a:focus-visible > .ch {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  height: 100%;
   transition:
     border-color 0.3s,
     transform 0.5s var(--ease);
@@ -1257,6 +1393,9 @@ a:focus-visible > .ch {
 }
 .model .pill {
   align-self: flex-start;
+}
+.model > .btn {
+  margin-top: auto;
 }
 
 /* ---------- FAQ ---------- */
@@ -1301,7 +1440,7 @@ a:focus-visible > .ch {
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--panel);
   color: #fff;
   transition:
     transform 0.4s var(--ease),
@@ -1402,6 +1541,11 @@ form {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.7rem;
+}
+@media (min-width: 1001px) {
+  .contact-grid > form {
+    padding-top: 45px;
+  }
 }
 .field {
   display: grid;
@@ -1591,7 +1735,7 @@ form {
   z-index: 100;
   padding: 0.7rem 1rem;
   border-radius: 0.8rem;
-  background: var(--ink);
+  background: var(--panel);
   color: #fff;
   text-decoration: none;
 }
@@ -1832,7 +1976,7 @@ form {
   align-items: flex-start;
   padding: 1.5rem;
   border-radius: 1.25rem;
-  background: var(--ink);
+  background: var(--panel);
   color: #fff;
 }
 .mega-feature .label {
@@ -1941,7 +2085,7 @@ form {
   color: var(--ink);
 }
 .lang a[aria-current="true"] {
-  background: var(--ink);
+  background: var(--panel);
   color: #fff;
 }
 
@@ -3079,7 +3223,7 @@ form {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--ink);
+  background: var(--panel);
   transform-origin: left;
   transform: scaleX(var(--w));
 }
@@ -3112,7 +3256,7 @@ form {
   gap: 0.6rem;
 }
 .btn-dark {
-  background: var(--ink);
+  background: var(--panel);
   color: #fff;
 }
 .btn-dark i {
@@ -3278,7 +3422,7 @@ form {
 }
 
 /* ---------- Portfolio additions ---------- */
-/* Expertise mega panel: two columns of areas with a one-line note, the "open to work" card beside. */
+/* Expertise mega panel: two columns of areas with a one-line note and a featured CTA card. */
 .top .main-nav .mega-list {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.25rem 1.5rem;
@@ -3655,150 +3799,6 @@ form {
   }
   .case-actions .btn {
     width: 100%;
-  }
-}
-
-/* ---------- Command palette (⌘K) ---------- */
-.palette-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  height: 2.6rem;
-  padding: 0 0.7rem 0 0.8rem;
-  border-radius: 99px;
-  border: 1px solid var(--line);
-  background: var(--white);
-  color: var(--ink);
-  transition:
-    border-color 0.25s,
-    background 0.25s;
-}
-.palette-toggle:hover {
-  border-color: var(--ink);
-  background: var(--paper);
-}
-.palette-toggle svg,
-.palette-field svg {
-  width: 1.05rem;
-  height: 1.05rem;
-  flex: none;
-}
-.palette-toggle kbd,
-.palette-field kbd {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  padding: 0.2rem 0.45rem;
-  border: 1px solid var(--line);
-  border-radius: 0.4rem;
-  background: var(--paper);
-  white-space: nowrap;
-}
-.palette {
-  width: min(40rem, calc(100vw - 2rem));
-  max-height: min(34rem, calc(100svh - 4rem));
-  margin: 12vh auto auto;
-  padding: 0;
-  border: 0;
-  border-radius: 1.25rem;
-  background: var(--white);
-  color: var(--ink);
-  box-shadow: 0 40px 80px -20px rgb(0 0 0 / 0.45);
-  overflow: hidden;
-}
-.palette[open] {
-  animation: palette-in 0.22s var(--ease);
-}
-.palette::backdrop {
-  background: rgb(14 14 15 / 0.45);
-  backdrop-filter: blur(4px);
-}
-@keyframes palette-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
-  }
-}
-.palette-box {
-  display: flex;
-  flex-direction: column;
-  max-height: inherit;
-}
-.palette-field {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 1.1rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-}
-.palette-field input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: none;
-  background: none;
-  font: inherit;
-  font-size: 1.05rem;
-  color: var(--ink);
-}
-.palette-field input::placeholder {
-  color: var(--muted);
-}
-.palette-list {
-  list-style: none;
-  margin: 0;
-  padding: 0.5rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.palette-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.65rem 0.8rem;
-  border-radius: 0.75rem;
-  cursor: pointer;
-  border-left: 2px solid transparent;
-}
-.palette-item[aria-selected="true"] {
-  background: var(--paper);
-  border-left-color: var(--accent);
-}
-.palette-label {
-  font-weight: 600;
-}
-.palette-group {
-  flex: none;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.palette-empty {
-  padding: 1.5rem 1.2rem;
-  color: var(--muted);
-}
-.palette-foot {
-  margin: 0;
-  padding: 0.7rem 1.1rem;
-  border-top: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--muted);
-}
-/* Phones rarely have a keyboard: keep the shortcut working, drop the header button. */
-@media (max-width: 1100px) {
-  .palette-toggle {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .palette[open] {
-    animation: none;
   }
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Arrow } from "@/components/ui/Icons";
 import { Device } from "@/components/ui/Device";
 import type { Category, Work } from "@/content/types";
@@ -74,7 +74,7 @@ export function Cases({ cases, archive, pages, t, archiveOpenInitially = false, 
             <article
               key={w.name}
               className="case"
-              style={{ "--glow": w.glow ?? "#e2231a" } as React.CSSProperties}
+              style={{ "--glow": w.glow ?? "#e2231a" } as CSSProperties}
             >
               <div className="case-info">
                 <div className="tags">
@@ -84,9 +84,9 @@ export function Cases({ cases, archive, pages, t, archiveOpenInitially = false, 
                 <h3>{w.name}</h3>
                 <p>{w.summary}</p>
                 <div className="tags">
-                  {w.tags.map((t) => (
-                    <span key={t} className="pill">
-                      {t}
+                  {w.tags.map((tag) => (
+                    <span key={tag} className="pill">
+                      {tag}
                     </span>
                   ))}
                 </div>

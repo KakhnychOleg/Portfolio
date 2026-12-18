@@ -50,7 +50,7 @@ export default async function ExpertiseHub({ params }: Props) {
         label={p.label}
         title={p.title}
         lead={p.lead}
-        cta={{ primary: t.ui.hireMe, secondary: { label: t.ui.seeWork, href: href("/work") } }}
+        cta={{ primary: t.ui.discussProject, secondary: { label: t.ui.seeWork, href: href("/work") } }}
       />
       <section className="sec wrap" style={{ paddingTop: 0 }} aria-labelledby="areas-title">
         <h2 className="sr-only" id="areas-title">

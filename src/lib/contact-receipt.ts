@@ -15,23 +15,23 @@ export type ReceiptCopy = {
 
 const copy: Record<Locale, ReceiptCopy> = {
   en: {
-    subject: "Got your message — Oleh Kakhnych",
+    subject: "Got your message - Oleh Kakhnych",
     greeting: "Hi {name},",
     lead: "Thanks for writing. Your message landed safely in my inbox.",
     timing:
-      "I'm reading it now and will get back to you within 48 hours — usually sooner.",
+      "I'm reading it now and will get back to you within 48 hours - usually sooner.",
     note: "No need to resend. If anything urgent comes up, just reply to this email.",
     cta: "Open the portfolio",
     signOff: "Talk soon,\nOleh",
     footer: "Oleh Kakhnych · Full-Stack Web Engineer",
   },
   uk: {
-    subject: "Ваше повідомлення отримано — Oleh Kakhnych",
+    subject: "Ваше повідомлення отримано - Oleh Kakhnych",
     greeting: "Привіт, {name}!",
     lead: "Дякую за лист. Ваше повідомлення вже в мене в inbox.",
     timing:
-      "Я його переглядаю і зв’яжуся з вами протягом 48 годин — зазвичай це відбувається швидше.",
-    note: "Надсилати повторно не потрібно. Якщо щось термінове — просто відповідайте на цей лист.",
+      "Я його переглядаю і зв’яжуся з вами протягом 48 годин - зазвичай це відбувається швидше.",
+    note: "Надсилати повторно не потрібно. Якщо щось термінове - просто відповідайте на цей лист.",
     cta: "Відкрити портфоліо",
     signOff: "До скорого,\nОлег",
     footer: "Oleh Kakhnych · Full-Stack Web Engineer",

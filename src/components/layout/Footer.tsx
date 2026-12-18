@@ -75,11 +75,6 @@ export function Footer({ content }: { content: Content }) {
                 <a href={l.href}>{l.label}</a>
               </li>
             ))}
-            <li>
-              <a href={site.cv} download>
-                {t.ui.downloadCv}
-              </a>
-            </li>
           </ul>
         </nav>
         <div>

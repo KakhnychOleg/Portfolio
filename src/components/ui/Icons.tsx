@@ -150,9 +150,9 @@ export function IconSprite() {
   );
 }
 
-export function Icon({ id }: { id: string }) {
+export function Icon({ id, viewBox = "0 0 24 24" }: { id: string; viewBox?: string }) {
   return (
-    <svg aria-hidden="true">
+    <svg aria-hidden="true" viewBox={viewBox} width="1em" height="1em">
       <use href={`#${id}`} />
     </svg>
   );
@@ -162,7 +162,7 @@ export function Icon({ id }: { id: string }) {
 export function Arrow() {
   return (
     <i>
-      <Icon id="arrow" />
+      <Icon id="arrow" viewBox="0 0 16 16" />
     </i>
   );
 }

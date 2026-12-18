@@ -26,6 +26,8 @@ const PAIRS = [
   ["Icon ring: accent-on-dark on ink (non-text, 3:1)", "#ff4a3d", INK, true],
   ["Icon glyph: white on accent (hover)", WHITE, "#e2231a", true],
   ["Founder caption muted on frosted white", "#5f5f66", "rgba(255,255,255,0.82)"],
+  ["Panel muted on panel", "rgba(255,255,255,0.62)", "#0e0e0f"],
+  ["Panel accent on panel", "#ff4a3d", "#0e0e0f"],
 ];
 
 function parse(color, under = [255, 255, 255]) {

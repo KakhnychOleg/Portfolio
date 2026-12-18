@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Manrope } from "next/font/google";
+import { JetBrains_Mono, Manrope, Unbounded } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { OkBotLoader } from "@/components/okbot/OkBotLoader";
 import { BookingDialog } from "@/components/ui/BookingDialog";
@@ -10,6 +10,7 @@ import { site } from "@/content/site";
 import { locales } from "@/i18n/config";
 import { contentFor } from "@/i18n/content";
 import { pageMetadata } from "@/i18n/metadata";
+import "../tokens.css";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -23,6 +24,13 @@ const mono = JetBrains_Mono({
   subsets: ["latin", "cyrillic"],
   weight: ["500"],
   variable: "--font-jetbrains",
+  display: "swap",
+});
+
+const display = Unbounded({
+  subsets: ["latin", "cyrillic"],
+  weight: ["500", "700"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -47,7 +55,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const content = await contentFor(params);
   return (
-    <html lang={content.locale} className={`${manrope.variable} ${mono.variable}`}>
+    <html lang={content.locale} className={`${manrope.variable} ${mono.variable} ${display.variable}`}>
       <body>
         <a className="skip" href="#top">
           {content.t.ui.skip}

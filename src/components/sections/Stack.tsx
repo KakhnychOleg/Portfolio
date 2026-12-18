@@ -6,9 +6,12 @@ import { type KeyboardEvent, useRef, useState } from "react";
 export function Stack({
   stack,
   t,
+  flush = false,
 }: {
   stack: Record<string, [string, string][]>;
   t: { label: string; title: string; tabsLabel: string };
+  /** Drops top padding when the section should sit tight against the one above. */
+  flush?: boolean;
 }) {
   const names = Object.keys(stack);
   const [active, setActive] = useState(0);
@@ -38,7 +41,7 @@ export function Stack({
     <section
       className="sec wrap"
       id="stack"
-      style={{ paddingTop: 0 }}
+      style={flush ? { paddingTop: 0 } : undefined}
       aria-labelledby="stack-title"
     >
       <p className="label">{t.label}</p>

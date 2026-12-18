@@ -34,17 +34,9 @@ export function Contact({ content }: { content: Content }) {
               <BookLink url={site.booking} className="btn btn-accent contact-book">
                 {t.ui.bookCall} <Arrow />
               </BookLink>
-              <a className="btn btn-ghost contact-book" href={site.cv} download>
-                {t.ui.downloadCv} <Arrow />
-              </a>
             </div>
           </div>
-          <ContactForm
-            topics={t.contact.topics}
-            email={site.email}
-            locale={content.locale}
-            t={t.contact.form}
-          />
+          <ContactForm email={site.email} locale={content.locale} t={t.contact.form} />
         </div>
         <Footer content={content} />
       </div>
