@@ -62,11 +62,15 @@ test.describe("OK-bot", () => {
   });
 
   test("dispatching a bug event makes him hunt it down and go home", async ({ page }) => {
-    await page.goto("/?okbot=1");
+    // Without ?okbot=1: a hunt starts from the logo, and he ignores it while he is already out.
+    await page.goto("/");
     const el = page.locator(".okbot");
-    await expect(el).toHaveAttribute("data-state", /^(idle|walking)$/, { timeout: 15_000 });
+    // Repeated until the page has hydrated and listens.
+    await expect(async () => {
+      await page.evaluate(() => window.dispatchEvent(new Event("okbot:bug")));
+      await expect(el).toBeAttached({ timeout: 500 });
+    }).toPass({ timeout: 15_000 });
     const started = Date.now();
-    await page.evaluate(() => window.dispatchEvent(new Event("okbot:bug")));
     await expect(page.locator(".okbot-bug")).toBeVisible({ timeout: 5_000 });
     await expect(el).toHaveAttribute("data-state", "slashing", { timeout: 6_000 });
     await expect(el).toHaveAttribute("data-state", "inLogo", { timeout: 6_000 });

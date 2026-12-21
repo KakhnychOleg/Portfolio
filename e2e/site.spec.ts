@@ -3,6 +3,15 @@ import { expect, test } from "@playwright/test";
 
 const isMobile = (name: string) => name === "mobile";
 
+/** Hides the name of the headless browser's software renderer, to test the 3D scene itself. */
+const allowSoftwareWebGL = () => {
+  const original = WebGL2RenderingContext.prototype.getParameter;
+  WebGL2RenderingContext.prototype.getParameter = function (name) {
+    const value = original.call(this, name);
+    return typeof value === "string" && /swiftshader/i.test(value) ? "Test GPU" : value;
+  };
+};
+
 test.describe("portfolio", () => {
   test("loads without console errors or horizontal scroll", async ({ page }) => {
     const errors: string[] = [];
@@ -25,7 +34,7 @@ test.describe("portfolio", () => {
 
   test("ships content and structured data in the HTML", async ({ request }) => {
     const html = await (await request.get("/")).text();
-    expect(html).toContain("What I can do for your business");
+    expect(html).toContain("Where are you now?");
     expect(html).toContain('"@type":"Person"');
     expect(html).toContain('"@type":"WebSite"');
     // FAQ and the writing teaser live on their own pages now, not on the home page.
@@ -96,7 +105,7 @@ test.describe("portfolio", () => {
   test("book a call opens the calendar popup and closes on Escape", async ({ page }) => {
     await page.goto("/");
     await page
-      .locator("#about")
+      .locator("#contact")
       .getByRole("link", { name: /Book a call/ })
       .click();
     const dialog = page.getByRole("dialog", { name: "Book a call with Oleh" });
@@ -159,15 +168,33 @@ test.describe("portfolio", () => {
     expect(html).toContain('"@type":"BreadcrumbList"');
     expect(html).toContain('"@type":"FAQPage"');
     expect(html).toMatch(/hreflang="uk"[^>]*href="[^"]*\/ua\/expertise\/headless-cms"/i);
-    const redirect = await request.get("/en/work", { maxRedirects: 0 });
-    expect(redirect.status()).toBe(308);
+    // Internal addresses are not redirected (that looped in production); the canonical link
+    // tells search engines which one counts.
+    const canonical = async (path: string) =>
+      (await (await request.get(path)).text()).match(/rel="canonical" href="([^"]*)"/)?.[1];
+    expect(await canonical("/en/work")).toMatch(/:\d+\/work$/);
+    expect(await canonical("/uk/work")).toMatch(/\/ua\/work$/);
     expect((await request.get("/no-such-page")).status()).toBe(404);
     expect((await request.get("/ua/no-such-page")).status()).toBe(404);
-    const old = await request.get("/uk/work", { maxRedirects: 0 });
-    expect(old.status()).toBe(308);
-    expect(old.headers().location).toMatch(/\/ua\/work$/);
     for (const gone of ["/services", "/blog", "/industries/logistics"])
       expect((await request.get(gone)).status()).toBe(404);
+  });
+
+  test("every kind of page has a social card in its language", async ({ request }) => {
+    for (const [path, lang] of [
+      ["/", "en"],
+      ["/ua", "uk"],
+      ["/work", "en"],
+      ["/ua/work/solodesk", "uk"],
+      ["/ua/expertise/headless-cms", "uk"],
+      ["/contact", "en"],
+    ]) {
+      const html = await (await request.get(path)).text();
+      const card = html.match(/property="og:image" content="([^"]*)"/)?.[1] ?? "";
+      expect(card, path).toContain(`/${lang}/opengraph-image`);
+      const image = await request.get(new URL(card).pathname);
+      expect(image.headers()["content-type"]).toBe("image/jpeg");
+    }
   });
 
   test("contact menu opens, moves focus with arrows and closes on Escape and outside click", async ({
@@ -178,6 +205,9 @@ test.describe("portfolio", () => {
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await expect(page.getByRole("menuitem", { name: /Telegram/ })).toBeFocused();
+    const list = (await page.locator("#contact-pop").boundingBox())!;
+    expect(list.x).toBeGreaterThanOrEqual(0);
+    expect(list.x + list.width).toBeLessThanOrEqual(page.viewportSize()!.width);
     await page.keyboard.press("ArrowDown");
     await expect(page.getByRole("menuitem", { name: /WhatsApp/ })).toBeFocused();
     await page.keyboard.press("End");
@@ -191,32 +221,108 @@ test.describe("portfolio", () => {
     await expect(page.getByRole("menuitem", { name: /Telegram/ })).toBeHidden();
   });
 
-  test("expertise accordion keeps one item open and links to the area page", async ({ page }) => {
+  test("hero leads to the form and to the work", async ({ page }) => {
     await page.goto("/");
-    const first = page.getByRole("button", { name: /Frontend architecture/ });
-    const second = page.getByRole("button", { name: /React & Next.js apps/ });
-    await expect(first).toHaveAttribute("aria-expanded", "true");
-    await second.click();
-    await expect(second).toHaveAttribute("aria-expanded", "true");
-    await expect(first).toHaveAttribute("aria-expanded", "false");
-    await page.getByRole("link", { name: "Read more React & Next.js apps" }).click();
-    await expect(page).toHaveURL(/\/expertise\/react-nextjs-apps$/);
-  });
-
-  test("hero offers discuss project and book a call", async ({ page }) => {
-    await page.goto("/");
-    const hero = page.locator(".hero");
-    await expect(hero.getByRole("link", { name: /Discuss your project/ })).toHaveAttribute(
+    const hero = page.locator("section[aria-labelledby=hero-title]");
+    await expect(hero.getByRole("link", { name: "Discuss your project" })).toHaveAttribute(
       "href",
-      "/contact",
+      "#contact",
     );
-    await expect(hero.getByRole("link", { name: /Book a call/ })).toBeVisible();
+    await hero.getByRole("link", { name: "See the work" }).click();
+    await expect(page.getByRole("heading", { name: "See for yourself." })).toBeInViewport();
     const cv = await page.request.get("/Oleh_Kakhnych_CV_Full-Stack.pdf");
     expect(cv.status()).toBe(200);
   });
 
-  test("stack tabs work with the keyboard", async ({ page }) => {
+  test("without a graphics card the first screen is a plain page with a screenshot", async ({
+    page,
+  }) => {
+    // Headless Chromium draws WebGL on the processor, which the page treats as "no 3D".
     await page.goto("/");
+    const hero = page.locator("section[aria-labelledby=hero-title]");
+    await expect(hero).toHaveAttribute("data-mode", "static");
+    await expect(hero.getByRole("img")).toBeVisible();
+    await expect(hero.locator("canvas")).toHaveCount(0);
+  });
+
+  test("with WebGL the wall shows projects and takes one screen", async ({ page }, info) => {
+    // The processor draws here: a small window keeps it quick, and it still needs more time.
+    test.slow();
+    if (!isMobile(info.project.name)) await page.setViewportSize({ width: 800, height: 560 });
+    await page.addInitScript(allowSoftwareWebGL);
+    await page.goto("/");
+    const hero = page.locator("section[aria-labelledby=hero-title]");
+    await expect(hero).toHaveAttribute("data-mode", "3d");
+    await expect(hero.locator("canvas")).toHaveCount(1, { timeout: 20_000 });
+    // Paused first: on a slow machine the show could move on, or come round, by itself.
+    await hero.getByRole("button", { name: "Pause the slideshow" }).click();
+    const name = hero.locator(".wall-bar b");
+    const before = await name.innerText();
+    await hero.getByRole("button", { name: "Next project" }).click();
+    await expect(name).not.toHaveText(before);
+    // The work must stay one swipe away: no long pinned scroll.
+    const height = await hero.evaluate((el) => el.getBoundingClientRect().height);
+    expect(height).toBeLessThanOrEqual(page.viewportSize()!.height);
+  });
+
+  test("a direct link to the form lands on the form", async ({ page }) => {
+    await page.addInitScript(allowSoftwareWebGL);
+    await page.goto("/#contact");
+    await expect(page.locator(".wall")).toHaveAttribute("data-mode", "static");
+    await expect(page.locator("#contact")).toBeInViewport();
+  });
+
+  test("benefit cards move with the arrow buttons", async ({ page }) => {
+    await page.goto("/");
+    const cards = page.getByRole("group", { name: "Why it works." });
+    const back = cards.getByRole("button", { name: "Previous" });
+    await expect(back).toBeDisabled();
+    await cards.getByRole("button", { name: "Next" }).click();
+    await expect(back).toBeEnabled();
+  });
+
+  test("two fingers on a trackpad move the benefit cards sideways only", async ({ page }, info) => {
+    test.skip(isMobile(info.project.name), "phones have no trackpad");
+    await page.goto("/");
+    const cards = page.getByRole("group", { name: "Why it works." });
+    const back = cards.getByRole("button", { name: "Previous" });
+    await cards.scrollIntoViewIfNeeded();
+    await cards.getByRole("heading", { name: "Opens fast." }).hover();
+    const top = await page.evaluate(() => scrollY);
+    for (let i = 0; i < 12; i++) await page.mouse.wheel(40, 0);
+    await expect(back).toBeEnabled();
+    expect(await page.evaluate(() => scrollY)).toBe(top);
+    await page.mouse.wheel(0, 200);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(top);
+  });
+
+  test("an offer picks the matching answer in the form and it reaches the email", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Ask for an audit" }).click();
+    const form = page.locator("#contact form");
+    await expect(form.getByRole("button", { name: "An audit" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    // The answer is stubbed: this checks what the form sends, not the mail service.
+    let sent: { message?: string } = {};
+    await page.route("**/api/contact", async (route) => {
+      sent = route.request().postDataJSON();
+      await route.fulfill({ json: { ok: true } });
+    });
+    await form.getByLabel("Your message").fill("We sell garden furniture.");
+    await form.getByLabel("Your name").fill("Anna");
+    await form.getByLabel("Email").fill("anna@example.com");
+    await form.getByRole("button", { name: "Send message" }).click();
+    await expect(form.getByRole("status")).toContainText("Message sent");
+    expect(sent.message).toBe("An audit\n\nWe sell garden furniture.");
+  });
+
+  test("stack tabs work with the keyboard", async ({ page }) => {
+    // Stack lives on About, not on the selling home funnel.
+    await page.goto("/about");
     const frontend = page.getByRole("tab", { name: "Frontend" });
     await frontend.focus();
     await page.keyboard.press("ArrowRight");
@@ -227,8 +333,7 @@ test.describe("portfolio", () => {
   });
 
   test("all projects shows 12, then 6 more", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("button", { name: /All projects/ }).click();
+    await page.goto("/work");
     const rows = page.locator("#archive li");
     await expect(rows).toHaveCount(12);
     await page.getByRole("button", { name: "Show 6 more (9 left)" }).click();
@@ -271,9 +376,45 @@ test.describe("reduced motion", () => {
 
   test("hero copy is visible immediately and process steps stay readable", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator(".hero .lead")).toHaveCSS("opacity", "1");
-    await expect(page.locator(".hero h1 .ln > span").first()).toHaveCSS("transform", "none");
-    await expect(page.locator(".marquee-track")).toHaveCSS("animation-name", "none");
+    const hero = page.locator("section[aria-labelledby=hero-title]");
+    await expect(hero.getByRole("heading", { level: 1 })).toHaveCSS("opacity", "1");
+    const running = await hero.evaluate((el) => el.getAnimations({ subtree: true }).length);
+    expect(running).toBe(0);
+    // No moving wall: the screenshot is simply there.
+    await expect(page.locator(".wall")).toHaveAttribute("data-mode", "static");
+    await expect(hero.getByRole("img")).toBeVisible();
+  });
+});
+
+test.describe("language on the first visit", () => {
+  const cases = [
+    { locale: "uk-UA", path: /\/ua$/, lang: "uk" },
+    { locale: "ru-RU", path: /:\d+\/$/, lang: "en" },
+    { locale: "de-CH", path: /:\d+\/$/, lang: "en" },
+  ];
+  for (const { locale, path, lang } of cases)
+    test(`${locale} opens the ${lang} version`, async ({ browser, baseURL }) => {
+      const context = await browser.newContext({ locale, baseURL });
+      const page = await context.newPage();
+      await page.goto("/");
+      await expect(page).toHaveURL(path);
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await context.close();
+    });
+
+  test("a language picked by hand is kept", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({
+      locale: "uk-UA",
+      baseURL,
+      viewport: { width: 1440, height: 900 },
+    });
+    const page = await context.newPage();
+    await page.goto("/");
+    await page.locator(".top .lang").getByRole("link", { name: "EN" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await page.goto("/work");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await context.close();
   });
 });
 
@@ -300,7 +441,7 @@ for (const path of [
         document
           .getAnimations()
           .filter((a) => a.effect?.getTiming().iterations !== Infinity)
-          .map((a) => a.finished),
+          .map((a) => a.finished.catch(() => {})), // a cancelled one is over too
       ),
     );
     const results = await new AxeBuilder({ page })
