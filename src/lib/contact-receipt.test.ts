@@ -11,8 +11,9 @@ describe("contact receipt", () => {
     const mail = formatContactReceipt("Anna", "en");
     expect(mail.subject).toMatch(/Got your message/);
     expect(mail.text).toContain("Hi Anna,");
-    expect(mail.text).toMatch(/48 hours/);
-    expect(mail.text).toMatch(/usually sooner/i);
+    expect(mail.text).toMatch(/write to you personally/);
+    // No promised reply time.
+    expect(mail.text).not.toMatch(/hours/i);
     expect(mail.html).toContain("Hi Anna,");
     expect(mail.html).toContain("#e2231a");
   });
@@ -21,7 +22,8 @@ describe("contact receipt", () => {
     const mail = formatContactReceipt("Анна", "uk");
     expect(mail.subject).toMatch(/отримано/);
     expect(mail.text).toContain("Привіт, Анна!");
-    expect(mail.text).toMatch(/48 годин/);
+    expect(mail.text).toMatch(/особисто напишу вам/);
+    expect(mail.text).not.toMatch(/годин/);
     expect(mail.html).toContain('lang="uk"');
   });
 

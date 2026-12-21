@@ -18,7 +18,7 @@ const copy: Record<Locale, ReceiptCopy> = {
     subject: "Got your message - Oleh Kakhnych",
     greeting: "Hi {name},",
     lead: "Thanks for writing. Your message landed safely in my inbox.",
-    timing: "I'm reading it now and will get back to you within 48 hours - usually sooner.",
+    timing: "I will read it and write to you personally with questions and the next step.",
     note: "No need to resend. If anything urgent comes up, just reply to this email.",
     cta: "Open the portfolio",
     signOff: "Talk soon,\nOleh",
@@ -28,8 +28,7 @@ const copy: Record<Locale, ReceiptCopy> = {
     subject: "Ваше повідомлення отримано - Oleh Kakhnych",
     greeting: "Привіт, {name}!",
     lead: "Дякую за лист. Ваше повідомлення вже в мене в inbox.",
-    timing:
-      "Я його переглядаю і зв’яжуся з вами протягом 48 годин - зазвичай це відбувається швидше.",
+    timing: "Я прочитаю його й особисто напишу вам із запитаннями та наступним кроком.",
     note: "Надсилати повторно не потрібно. Якщо щось термінове - просто відповідайте на цей лист.",
     cta: "Відкрити портфоліо",
     signOff: "До скорого,\nОлег",
