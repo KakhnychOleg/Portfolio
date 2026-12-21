@@ -74,7 +74,7 @@ const experience: ExperienceItem[] = [
 const faq: Faq[] = [
   {
     q: "How do we start a project?",
-    a: "Send a short brief or book a call. I reply within 48 hours, we clarify goals and constraints, then you get a written proposal with scope and next steps.",
+    a: "Send a short brief or book a call. We clarify goals and constraints, then you get a written proposal with scope and next steps.",
   },
   {
     q: "What can you build for me?",
@@ -258,7 +258,7 @@ export const en = {
   meta: {
     title: "Web developer for business websites | Oleh Kakhnych",
     description:
-      "I build landing pages, company websites and online stores for businesses. Fast and SEO-ready, 247+ projects since 2021. Reply within 48 hours.",
+      "I build landing pages, company websites and online stores for businesses. Fast and SEO-ready, 247+ projects since 2021. Tell me about your project.",
     ogTitle: "Oleh Kakhnych - Full-Stack Web Engineer",
     ogDescription:
       "Landing pages and turnkey sites: fast, clear and ready to turn visitors into enquiries. React, TypeScript, Lighthouse 90+.",
@@ -351,7 +351,8 @@ export const en = {
     expertiseLabel: "What I do",
     featuredLabel: "Start here",
     featuredTitle: "Need a website that sells?",
-    featuredText: "Tell me about the project - I reply within 48 hours with clear next steps.",
+    featuredText:
+      "Tell me about the project - I will come back with questions and clear next steps.",
     featuredCta: "Discuss your project",
   },
   channels: {
@@ -474,7 +475,7 @@ export const en = {
       items: [
         {
           name: "You write",
-          text: "I reply within 48 hours and ask a few questions about the business.",
+          text: "I read your brief and ask a few questions about the business.",
           you: "a couple of sentences about the task.",
         },
         {
@@ -619,7 +620,7 @@ export const en = {
   },
   contact: {
     title: "Start with a message.",
-    lead: "Two sentences are enough. I reply within 48 hours, usually sooner.",
+    lead: "Two sentences are enough. I will come back with questions, ideas and a clear next step.",
     or: "Or reach me here:",
     form: {
       hello: "Hi! What does your business need?",
@@ -644,7 +645,7 @@ export const en = {
       },
       sending: "Sending…",
       failed: "Something went wrong. Write to {email}.",
-      sent: "Message sent. Check your inbox for a confirmation. I will reply within 48 hours.",
+      sent: "Message sent. Check your inbox for a confirmation. I will write to you personally about the next step.",
     },
   },
   footer: {
@@ -808,7 +809,7 @@ export const en = {
     contact: {
       metaTitle: "Contact a web developer",
       metaDescription:
-        "Have a website project in mind? Write to Oleh Kakhnych by email, Telegram, WhatsApp or the form - reply within 48 hours.",
+        "Have a website project in mind? Write to Oleh Kakhnych by email, Telegram, WhatsApp or the form and get a clear next step.",
     },
   },
 };
