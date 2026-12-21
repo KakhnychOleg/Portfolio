@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Manrope } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { OkBotLoader } from "@/components/okbot/OkBotLoader";
 import { BookingDialog } from "@/components/ui/BookingDialog";
@@ -10,7 +11,10 @@ import { site } from "@/content/site";
 import { locales } from "@/i18n/config";
 import { contentFor } from "@/i18n/content";
 import { pageMetadata } from "@/i18n/metadata";
+import "../tokens.css";
 import "../globals.css";
+import "../tailwind.css";
+import "@/components/home/wall.css";
 
 const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
@@ -24,6 +28,8 @@ const mono = JetBrains_Mono({
   weight: ["500"],
   variable: "--font-jetbrains",
   display: "swap",
+  // Only small technical labels use it, so it must not compete with the headline font.
+  preload: false,
 });
 
 export function generateStaticParams() {
@@ -34,9 +40,14 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { locale, t } = await contentFor(params);
   return {
     metadataBase: new URL(site.url),
+    ...pageMetadata({
+      locale,
+      path: "/",
+      title: t.meta.title,
+      description: t.meta.description,
+    }),
     title: { default: t.meta.title, template: t.meta.titleTemplate },
     robots: { index: true, follow: true },
-    ...pageMetadata({ locale, path: "/", description: t.meta.description }),
   };
 }
 
@@ -55,6 +66,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <IconSprite />
         <Header content={content} />
         {children}
+        <Footer content={content} />
         <ConsoleHello />
         <OkBotLoader zeroBugs={content.t.okbot.zeroBugs} />
         {/* Cookieless page-view analytics. Only on Vercel: elsewhere its script would 404. */}

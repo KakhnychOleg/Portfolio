@@ -22,11 +22,11 @@ describe("contact receipt", () => {
     expect(mail.subject).toMatch(/отримано/);
     expect(mail.text).toContain("Привіт, Анна!");
     expect(mail.text).toMatch(/48 годин/);
-    expect(mail.html).toContain("lang=\"uk\"");
+    expect(mail.html).toContain('lang="uk"');
   });
 
   it("escapes HTML in the visitor name", () => {
-    const mail = formatContactReceipt('<img src=x onerror=alert(1)>', "en");
+    const mail = formatContactReceipt("<img src=x onerror=alert(1)>", "en");
     expect(mail.html).not.toContain("<img");
     expect(mail.html).toContain("&lt;img");
   });

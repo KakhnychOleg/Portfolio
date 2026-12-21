@@ -1,8 +1,8 @@
+import { Offers } from "@/components/home/Offers";
 import type { Metadata } from "next";
 import { Head, LinkCards, StepStrip } from "@/components/page/Blocks";
 import { PageHero } from "@/components/page/PageHero";
 import { Contact } from "@/components/sections/Contact";
-import { Engagement } from "@/components/sections/Engagement";
 import { Stack } from "@/components/sections/Stack";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { stack } from "@/content/sections";
@@ -50,7 +50,10 @@ export default async function ExpertiseHub({ params }: Props) {
         label={p.label}
         title={p.title}
         lead={p.lead}
-        cta={{ primary: t.ui.hireMe, secondary: { label: t.ui.seeWork, href: href("/work") } }}
+        cta={{
+          primary: t.ui.discussProject,
+          secondary: { label: t.ui.seeWork, href: href("/work") },
+        }}
       />
       <section className="sec wrap" style={{ paddingTop: 0 }} aria-labelledby="areas-title">
         <h2 className="sr-only" id="areas-title">
@@ -63,7 +66,7 @@ export default async function ExpertiseHub({ params }: Props) {
         <Head label={t.process.label} title={t.process.title} id="steps-title" />
         <StepStrip steps={t.process.steps} />
       </section>
-      <Engagement t={t.engagement} />
+      <Offers content={content} />
       <Contact content={content} />
     </main>
   );

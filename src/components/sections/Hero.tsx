@@ -1,67 +1,51 @@
-import { Arrow } from "@/components/ui/Icons";
-import { site } from "@/content/site";
-import { DotMorph } from "@/components/ui/DotMorph";
-import type { Dictionary } from "@/content/en/dictionary";
+import { getImageProps } from "next/image";
+import { WallScene } from "@/components/home/WallScene";
+import { buttonVariants } from "@/components/ui/button";
+import type { Content } from "@/i18n/content";
 
-export function Hero({
-  t,
-  marquee,
-  contactHref,
-}: {
-  t: Dictionary;
-  marquee: string[];
-  contactHref: string;
-}) {
-  const { hero } = t;
+/** On the wall: Oleh's design concepts, marked as such, then sites he built. */
+const shown = [
+  { key: "nexus", name: "Nexus Residences", file: "nexus" },
+  { key: "unveiled", name: "Unveiled NFT", file: "unveiled" },
+  { key: "saas", name: "SoloDesk", file: "solodesk" },
+  { key: "ez", name: "EZ Blockchain", file: "ezblockchain" },
+] as const;
+
+const image = (file: string, width: number) =>
+  getImageProps({
+    src: `/images/wall/${file}.webp`,
+    alt: "",
+    width,
+    height: Math.round((width * 9) / 16),
+  }).props.src;
+
+/** The promise next to the proof: real sites on a wall of tiles. */
+export function Hero({ content }: { content: Content }) {
+  const { t } = content;
+  const projects = shown.map(({ key, name, file }) => ({
+    name,
+    about: t.hero.wall.items[key],
+    // The sources for 2x screens: 1080 px wide on phones, 1920 px on the rest.
+    phone: image(file, 540),
+    desktop: image(file, 960),
+  }));
   return (
-    <>
-      <section className="wrap hero" aria-labelledby="hero-title">
-        <div>
-          <p className="label">{hero.label}</p>
-          <h1 id="hero-title">
-            <span className="sr-only">{hero.srTitle}</span>
-            {hero.lines.map((line) => (
-              <span key={line} className="ln" aria-hidden="true">
-                <span>{line}</span>
-              </span>
-            ))}
-          </h1>
-          <p className="lead">{hero.lead}</p>
-          <div className="hero-cta">
-            <a className="btn btn-accent" href={contactHref}>
-              {t.ui.hireMe} <Arrow />
-            </a>
-            <a className="btn btn-ghost" href={site.cv} download>
-              {t.ui.downloadCv} <Arrow />
-            </a>
-          </div>
-        </div>
-        <div className="hero-visual" aria-hidden="true">
-          <DotMorph labels={{ stages: hero.stages }} />
-        </div>
-      </section>
-
-      <div className="band">
-        <section className="trust" aria-label={hero.trustLabel}>
-          <div className="trust-grid">
-            {t.trust.map((x) => (
-              <div key={x.title}>
-                <b>{x.title}</b>
-                <span>{x.text}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-        <div className="marquee" role="region" aria-label={hero.marqueeLabel}>
-          <div className="marquee-track">
-            {[...marquee, ...marquee].map((name, i) => (
-              <span key={i} aria-hidden={i >= marquee.length || undefined}>
-                {name}
-              </span>
-            ))}
-          </div>
-        </div>
+    <WallScene t={t.hero} projects={projects}>
+      <h1 id="hero-title" className="wall-title">
+        {t.hero.title}
+      </h1>
+      <p className="wall-text text-muted">{t.hero.lead}</p>
+      <div className="wall-actions">
+        <a className={buttonVariants({ size: "lg" })} href="#contact">
+          {t.ui.discussProject}
+        </a>
+        <a
+          className={`${buttonVariants({ variant: "text", size: "text" })} max-sm:w-full`}
+          href="#work"
+        >
+          {t.hero.work}
+        </a>
       </div>
-    </>
+    </WallScene>
   );
 }

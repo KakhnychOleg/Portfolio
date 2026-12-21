@@ -51,7 +51,7 @@ export function DotMorph({ labels }: DotMorphProps) {
     if (!canvas || !caption || !ctx) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Coarser grid on small screens: fewer dots, same shapes.
-    const grid = window.matchMedia("(max-width: 1000px)").matches ? 56 : 72;
+    const grid = window.matchMedia("(max-width: 900px)").matches ? 56 : 72;
 
     let targets: Targets[] = [];
     let sw: Swarm | null = null;

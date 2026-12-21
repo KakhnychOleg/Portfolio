@@ -70,6 +70,8 @@ export interface Review {
   text: string;
   name: string;
   role: string;
+  /** Square portrait in /public/images/people, only with the person's consent. Initials until then. */
+  photo?: string;
   /** LinkedIn URL of the recommendation's author. */
   url: string;
 }

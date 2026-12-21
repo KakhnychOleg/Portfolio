@@ -1,13 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { formatContactEmail, validateContact } from "./contact-schema";
+import { formatContactEmail, validateContact, withTopic } from "./contact-schema";
 
 const valid = {
   name: "Anna",
   email: "anna@example.com",
-  phone: "",
-  topic: "Full-time role",
-  company: "Acme",
-  message: "We are hiring a senior frontend engineer.",
+  message: "We need a new marketing website.",
   website: "",
 };
 
@@ -39,16 +36,14 @@ describe("contact form validation", () => {
     const result = validateContact(valid);
     if (!result.ok) throw new Error("expected valid");
     const { subject, text } = formatContactEmail(result.data);
-    expect(subject).toBe("Full-time role: message from Anna");
-    expect(text).toContain("We are hiring a senior frontend engineer.");
-    expect(text).toContain("Topic: Full-time role");
-    expect(text).toContain("Company: Acme");
+    expect(subject).toBe("Message from Anna");
+    expect(text).toContain("We need a new marketing website.");
     expect(text.endsWith("anna@example.com")).toBe(true);
   });
+});
 
-  it("leaves the company line out when it is empty", () => {
-    const result = validateContact({ ...valid, company: "" });
-    if (!result.ok) throw new Error("expected valid");
-    expect(formatContactEmail(result.data).text).not.toContain("Company:");
+describe("withTopic", () => {
+  it("puts the picked topic on the first line", () => {
+    expect(withTopic("  We sell saunas. ", "An audit")).toBe("An audit\n\nWe sell saunas.");
   });
 });

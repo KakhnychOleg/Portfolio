@@ -1,16 +1,17 @@
 import { LiveLcp } from "@/components/ui/LiveLcp";
 import type { Dictionary } from "@/content/en/dictionary";
 
-/** `flush` drops the top padding where the section follows another light section (the home page). */
+/** `flush` drops the top padding when this section should sit tight against the one above. */
 export function Why({
   t,
   delivered,
-  flush = true,
+  flush = false,
 }: {
   t: Dictionary["why"];
   delivered: number;
   flush?: boolean;
 }) {
+  const hasCopy = t.paragraphs.length > 0;
   return (
     <section
       className="sec wrap"
@@ -22,12 +23,14 @@ export function Why({
       <h2 className="title" id="why-title">
         {t.title}
       </h2>
-      <div className="why">
-        <div className="why-copy">
-          {t.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
+      <div className="why" style={hasCopy ? undefined : { gridTemplateColumns: "1fr" }}>
+        {hasCopy ? (
+          <div className="why-copy">
+            {t.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        ) : null}
         <dl className="figs">
           {t.figures.map((f) => (
             <div key={f.title} className="fig">

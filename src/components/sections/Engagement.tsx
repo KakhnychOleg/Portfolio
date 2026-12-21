@@ -1,7 +1,7 @@
 import { Arrow } from "@/components/ui/Icons";
 import type { Dictionary } from "@/content/en/dictionary";
 
-/** Ways to work with Oleh: a full-time role first, then contracts and selected projects. No prices. */
+/** Ways to work with Oleh: new builds, audits and improvements. No invented prices. */
 export function Engagement({ t }: { t: Dictionary["engagement"] }) {
   return (
     <section className="sec wrap" id="ways" aria-labelledby="ways-title">

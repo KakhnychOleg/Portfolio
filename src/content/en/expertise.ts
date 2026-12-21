@@ -6,7 +6,7 @@ export const expertise: Record<ExpertiseSlug, ExpertiseCopy> = {
   "frontend-architecture": {
     name: "Frontend architecture",
     short: "React and TypeScript frontends planned to grow with the product",
-    title: "Frontend architecture for React and TypeScript products",
+    title: "Frontend architecture: React, TypeScript",
     lead: "I design frontend architecture from scratch, align it with the team and implement it end to end. At Business Innovation Group I own the frontend of a React and TypeScript product used by 3,000+ people a month.",
     metaDescription:
       "Frontend architecture for React and TypeScript products: structure, reusable component libraries and delivery end to end, aligned with the team.",
@@ -52,7 +52,7 @@ export const expertise: Record<ExpertiseSlug, ExpertiseCopy> = {
   "react-nextjs-apps": {
     name: "React & Next.js apps",
     short: "Interactive web apps in React, Next.js and TypeScript",
-    title: "React and Next.js developer for interactive web apps",
+    title: "React and Next.js web app developer",
     lead: "I build interactive interfaces in React, Next.js and TypeScript: configurators, dashboards and product UI connected to REST APIs, from Figma designs to production.",
     metaDescription:
       "React and Next.js developer with 5+ years of experience: TypeScript web apps, REST API integrations, reusable UI components and accessible interfaces.",
@@ -98,7 +98,7 @@ export const expertise: Record<ExpertiseSlug, ExpertiseCopy> = {
   "astro-marketing-sites": {
     name: "Astro & marketing sites",
     short: "Fast, multilingual marketing websites that bring in leads",
-    title: "Astro developer for fast, multilingual marketing websites",
+    title: "Astro developer: marketing websites",
     lead: "I build marketing websites that load fast, rank and convert. For SoloDesk, a Swiss accounting SaaS, I built the multilingual marketing website with React, Astro and TypeScript.",
     metaDescription:
       "Astro and React developer for marketing websites: multilingual builds, landing pages, technical SEO and PageSpeed 90+, with live projects to see.",
@@ -144,7 +144,7 @@ export const expertise: Record<ExpertiseSlug, ExpertiseCopy> = {
   "headless-cms": {
     name: "Headless CMS (Payload)",
     short: "Payload CMS and Astro platforms with reusable content blocks",
-    title: "Headless CMS development with Payload CMS and Astro",
+    title: "Headless CMS development: Payload CMS",
     lead: "I build headless CMS platforms on Payload CMS and Astro with reusable component libraries, so the marketing team publishes pages without waiting for a developer.",
     metaDescription:
       "Headless CMS developer: Payload CMS and Astro platforms with reusable blocks and clean content models, plus WordPress builds with ACF and Gutenberg.",
@@ -190,7 +190,7 @@ export const expertise: Record<ExpertiseSlug, ExpertiseCopy> = {
   "wordpress-development": {
     name: "WordPress development",
     short: "Custom themes, plugins, Gutenberg blocks and WooCommerce",
-    title: "WordPress developer for custom themes, plugins and blocks",
+    title: "WordPress developer: themes and plugins",
     lead: "I build custom WordPress themes and plugins with React-powered Gutenberg blocks, WooCommerce stores, subscription platforms and multilingual sites, with PHP and MySQL behind them.",
     metaDescription:
       "WordPress developer: custom themes and plugins, React Gutenberg blocks, WooCommerce, Stripe and WayForPay payments, and multilingual builds.",
@@ -236,7 +236,7 @@ export const expertise: Record<ExpertiseSlug, ExpertiseCopy> = {
   "performance-core-web-vitals": {
     name: "Speed & Core Web Vitals",
     short: "Lighthouse and PageSpeed 90+ through real fixes in the code",
-    title: "Website speed optimization and Core Web Vitals",
+    title: "Website speed and Core Web Vitals",
     lead: "I raise Lighthouse and PageSpeed scores to 90+ with code splitting, lazy loading, caching and bundle optimization. The home page of this site shows its own LCP, measured in your browser.",
     metaDescription:
       "Core Web Vitals and speed optimization: Lighthouse and PageSpeed 90+ through code splitting, lazy loading, caching, image and bundle optimization.",

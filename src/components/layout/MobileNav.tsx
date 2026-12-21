@@ -1,8 +1,10 @@
 "use client";
 
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { Arrow, ChannelIcon, Icon } from "@/components/ui/Icons";
+import { BookLink } from "@/components/ui/BookingDialog";
 import type { Channel } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import { LangSwitch } from "./LangSwitch";
@@ -37,77 +39,83 @@ export function MobileNav({
   const panels = useRef<Partial<Record<Screen, HTMLElement | null>>>({});
   const pathname = usePathname() ?? "/";
   const [path, setPath] = useState<Screen[]>(["root"]);
-  const screen = path[path.length - 1];
   const { labels } = data;
 
-  const current = (href: string) => (isCurrent(pathname, href) ? "page" : undefined);
-  const close = () => dialog.current?.close();
-  // After the state update, move focus to the new screen's heading for keyboard and screen readers.
-  const focusPanel = (id: Screen) =>
-    requestAnimationFrame(() =>
-      panels.current[id]
-        ?.querySelector<HTMLElement>("[data-focus]")
-        ?.focus({ preventScroll: true }),
-    );
-  const go = (id: Screen) => {
+  function close() {
+    dialog.current?.close();
+  }
+
+  function open(id: Screen) {
     setPath((p) => [...p, id]);
-    focusPanel(id);
-  };
-  const back = () => {
-    const prev = path[path.length - 2] ?? "root";
+    requestAnimationFrame(() => {
+      panels.current[id]?.querySelector<HTMLElement>("[data-focus]")?.focus();
+    });
+  }
+
+  function back() {
     setPath((p) => (p.length > 1 ? p.slice(0, -1) : p));
-    focusPanel(prev);
-  };
+    requestAnimationFrame(() => {
+      panels.current[path[path.length - 2]]?.querySelector<HTMLElement>("[data-focus]")?.focus();
+    });
+  }
+
+  function stateOf(id: Screen): "active" | "behind" | "ahead" {
+    const i = path.indexOf(id);
+    if (i === path.length - 1) return "active";
+    if (i >= 0) return "behind";
+    return "ahead";
+  }
+
+  function link(href: string, label: string) {
+    return (
+      <a href={href} aria-current={isCurrent(pathname, href) ? "page" : undefined} onClick={close}>
+        {label}
+      </a>
+    );
+  }
 
   const all: Panel[] = [
     { id: "root", title: labels.menu },
-    { id: "expertise", title: labels.expertise },
+    { id: "expertise", title: labels.expertise, text: labels.expertiseLabel },
   ];
-  const titleOf = (id: Screen) => all.find((p) => p.id === id)?.title ?? "";
-  const stateOf = (id: Screen) =>
-    id === screen ? "active" : path.includes(id) ? "behind" : "ahead";
 
-  const row = (id: Screen, label: string, count?: number) => (
-    <li key={id}>
-      <button type="button" className="mnav-row" onClick={() => go(id)}>
-        <span>{label}</span>
-        {count !== undefined && (
-          <em className="mnav-count" aria-hidden="true">
-            {count}
-          </em>
-        )}
-        <Icon id="i-chev" />
-      </button>
-    </li>
-  );
-
-  const link = (href: string, label: string, hint?: string) => (
-    <li key={href}>
-      <a className="mnav-row" href={href} aria-current={current(href)} onClick={close}>
-        <span>
-          {label}
-          {hint && <small>{hint}</small>}
-        </span>
-      </a>
-    </li>
-  );
-
-  const body = (id: Screen) => {
-    if (id === "root")
+  function body(id: Screen) {
+    if (id === "root") {
       return (
         <ul className="mnav-list">
-          {row("expertise", labels.expertise, data.expertise.length)}
-          {data.links.map((l) => link(l.href, l.label))}
-          {link(data.contactHref, labels.contact)}
+          <li>
+            <button type="button" onClick={() => open("expertise")}>
+              {labels.expertise}
+              <ChevronRight aria-hidden="true" />
+            </button>
+          </li>
+          {data.links.map((l) => (
+            <li key={l.href}>{link(l.href, l.label)}</li>
+          ))}
+          <li>{link(data.contactHref, labels.contact)}</li>
         </ul>
       );
+    }
     return (
-      <ul className="mnav-list sub">
-        {data.expertise.map((x) => link(x.href, x.name, x.short))}
-        {link(data.expertiseHref, labels.allExpertise)}
+      <ul className="mnav-list">
+        {data.expertise.map((e) => (
+          <li key={e.slug}>
+            <a href={e.href} onClick={close}>
+              <span>
+                <strong>{e.name}</strong>
+                <small>{e.short}</small>
+              </span>
+            </a>
+          </li>
+        ))}
+        <li className="mnav-all">
+          <a href={data.expertiseHref} onClick={close}>
+            {labels.allExpertise} <Arrow />
+          </a>
+        </li>
       </ul>
     );
-  };
+  }
 
   return (
     <>
@@ -127,13 +135,12 @@ export function MobileNav({
         className="mnav"
         aria-label={labels.mobileNav}
         onClick={(e) => e.target === e.currentTarget && close()}
-        // Every opening starts from the top-level menu.
         onClose={() => setPath(["root"])}
       >
         <div className="mnav-top">
+          {/* Plain text, not <Logo>: OK-bot animates the header mark only. */}
           <a className="logo" href={data.homeHref} aria-label={labels.home} onClick={close}>
             OK<b>.</b>
-            <span className="logo-name">Oleh Kakhnych</span>
           </a>
           <LangSwitch locale={locale} label={labels.language} className="lang" />
           <button type="button" className="menu-toggle mnav-close" onClick={close}>
@@ -164,16 +171,12 @@ export function MobileNav({
                 ) : (
                   <div className="mnav-head">
                     <button type="button" className="mnav-back" onClick={back}>
-                      <Icon id="i-chev" />
-                      {labels.back}
+                      <ChevronLeft aria-hidden="true" />
+                      <span className="sr-only">{labels.back}</span>
                     </button>
-                    {trail.length > 0 && (
-                      <p className="mnav-trail">
-                        {trail.map((x) => (
-                          <span key={x}>{titleOf(x)}</span>
-                        ))}
-                      </p>
-                    )}
+                    <p className="mnav-path" aria-hidden="true">
+                      {trail.map((id) => all.find((x) => x.id === id)?.title).join(" / ")}
+                    </p>
                     <h2 id={`mnav-h-${p.id}`} tabIndex={-1} data-focus="">
                       {p.title}
                     </h2>
@@ -195,9 +198,9 @@ export function MobileNav({
             ))}
           </div>
           <div className="mnav-cta">
-            <a className="btn btn-ghost" href={data.cvHref} download>
-              {labels.cv} <Arrow />
-            </a>
+            <BookLink url={data.bookingUrl} className="btn btn-ghost">
+              {labels.book} <Arrow />
+            </BookLink>
             <a className="btn btn-accent" href="#contact" onClick={close}>
               {labels.cta} <Arrow />
             </a>

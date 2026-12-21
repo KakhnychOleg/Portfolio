@@ -1,8 +1,6 @@
 import { channels } from "@/content/channels";
 import { site } from "@/content/site";
-import { CommandPalette } from "@/components/ui/CommandPalette";
 import { type Content, expertiseList } from "@/i18n/content";
-import { paletteCommands } from "@/i18n/palette";
 import { ContactMenu } from "./ContactMenu";
 import { LangSwitch } from "./LangSwitch";
 import { Logo } from "./Logo";
@@ -33,8 +31,8 @@ export function navData(content: Content): NavData {
       closeMenu: t.ui.closeMenu,
       mainNav: t.ui.mainNav,
       mobileNav: t.ui.mobileNav,
-      cta: t.ui.hireMe,
-      cv: t.ui.downloadCv,
+      cta: t.ui.discussProject,
+      book: t.ui.bookCall,
       home: t.ui.logoHome,
       language: t.ui.language,
       back: t.ui.back,
@@ -42,7 +40,7 @@ export function navData(content: Content): NavData {
     expertiseHref: href("/expertise"),
     contactHref: href("/contact"),
     homeHref: href("/"),
-    cvHref: site.cv,
+    bookingUrl: site.booking,
   };
 }
 
@@ -56,12 +54,6 @@ export function Header({ content }: { content: Content }) {
         <Logo label={t.ui.logoHome} href={data.homeHref} />
         <NavMenus data={data} />
         <div className="top-cta">
-          <CommandPalette
-            commands={paletteCommands(content)}
-            labels={t.palette}
-            locale={locale}
-            email={site.email}
-          />
           <LangSwitch locale={locale} label={t.ui.language} />
           <ContactMenu
             channels={localized}
@@ -70,7 +62,7 @@ export function Header({ content }: { content: Content }) {
           />
           <MobileNav data={data} channels={localized} locale={locale} />
           <a className="btn btn-accent top-quote" href="#contact">
-            {t.ui.hireMe}
+            {t.nav.cta}
           </a>
         </div>
       </div>

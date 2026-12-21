@@ -73,8 +73,16 @@ const experience: ExperienceItem[] = [
 
 const faq: Faq[] = [
   {
-    q: "Are you open to a full-time role?",
-    a: "Yes. I'm looking for a remote Full-Stack or Frontend role in a product team. I'm also open to contracts and selected projects.",
+    q: "How do we start a project?",
+    a: "Send a short brief or book a call. I reply within 48 hours, we clarify goals and constraints, then you get a written proposal with scope and next steps.",
+  },
+  {
+    q: "What can you build for me?",
+    a: "Marketing sites, product frontends and headless CMS platforms on React, TypeScript, Next.js, Astro or WordPress - with technical SEO, speed work and AI features when they help the product.",
+  },
+  {
+    q: "Can you improve a site that already exists?",
+    a: "Yes. I take over codebases built by others: performance and Core Web Vitals, technical SEO, redesigns, CMS work and AI features. At Business Innovation Group I also support subsidiary sites and run handovers.",
   },
   {
     q: "What is your main stack?",
@@ -94,23 +102,15 @@ const faq: Faq[] = [
   },
   {
     q: "Which languages do you speak?",
-    a: "Ukrainian and Russian natively, English at B2 and Polish at A2. I use English with international teams.",
-  },
-  {
-    q: "How do you test your code?",
-    a: "Type checks, linting and code review on every change. I'm deepening my automated testing: this portfolio has unit and component tests in Vitest and React Testing Library, end-to-end and accessibility tests in Playwright with axe, and Lighthouse CI, all in GitHub Actions.",
-  },
-  {
-    q: "Can you take over an existing project?",
-    a: "Yes. I have supported and fixed many sites built by other developers, and at Business Innovation Group I support developers on the subsidiary websites and run onboarding during project handovers.",
+    a: "Ukrainian and Russian natively, English at B2 and Polish at A2. I use English with international teams and clients.",
   },
   {
     q: "Do you use AI tools?",
     a: "Yes: GitHub Copilot, Cursor, ChatGPT and other assistants for routine work, and the OpenAI API for product features. I review and understand every change before it ships.",
   },
   {
-    q: "Where can I see your code?",
-    a: "This portfolio is open source on GitHub, and the live projects on the Work page can be opened and inspected. Most of my commercial code belongs to employers and clients, so it stays private.",
+    q: "Are you open to a long-term role?",
+    a: "My focus is client projects. I stay open to selected long-term opportunities when the fit is right - details and CV are on the About page.",
   },
 ];
 
@@ -196,34 +196,32 @@ const steps: Step[] = [
 
 const models: EngagementModel[] = [
   {
-    badge: "Priority",
+    badge: "Build",
     popular: true,
-    name: "Full-time remote role",
-    text: "A Full-Stack or Frontend position in a product team, working in your tools, repository and rituals.",
+    name: "Website from scratch",
+    text: "A landing page or business site - planned, built and shipped with one direct contact.",
     list: [
-      "React, TypeScript, Next.js or Astro",
-      "Overlap with European working hours",
-      "Ownership from architecture to release",
+      "From your design or a clear brief, with React, TypeScript, Next.js, Astro or WordPress",
+      "Lighthouse 90+, SEO and payment integrations when you need them",
     ],
-    cta: "Hire me",
+    cta: "Start a new site",
   },
   {
-    badge: "Contract",
-    name: "Contract work",
-    text: "A defined piece of frontend work for your team: a feature, a migration or a performance push.",
-    list: ["Scope agreed in writing", "Work in your repository", "Handover and documentation"],
-    cta: "Discuss a contract",
+    badge: "Improve",
+    name: "Improve an existing site (speed, SEO)",
+    text: "Performance, technical SEO and conversion fixes on a site you already have.",
+    list: [
+      "Core Web Vitals, Lighthouse and technical SEO",
+      "Clear findings and changes ready to ship",
+    ],
+    cta: "Improve my site",
   },
   {
-    badge: "Projects",
-    name: "Selected projects",
-    text: "A marketing website, a headless CMS or a speed and SEO fix, when the project is a good fit.",
-    list: [
-      "Astro, Next.js or WordPress",
-      "Speed and technical SEO included",
-      "One direct contact: me",
-    ],
-    cta: "Tell me about it",
+    badge: "Audit",
+    name: "Consulting & audit",
+    text: "A focused review of speed, SEO, structure or AI readiness, with next steps you can act on.",
+    list: ["Express or deeper review by scope", "Findings in writing, optional follow-up build"],
+    cta: "Book an audit",
   },
 ];
 
@@ -258,18 +256,18 @@ const categories: Record<Category, string> = {
 
 export const en = {
   meta: {
-    title: "Oleh Kakhnych — Full-Stack Web Engineer (React, TypeScript)",
+    title: "Web developer for business websites | Oleh Kakhnych",
     description:
-      "Full-stack developer with 5+ years in React, TypeScript, Next.js and Astro. Open to remote Full-Stack or Frontend roles. Live work, CV, contact.",
-    ogTitle: "Oleh Kakhnych — Full-Stack Web Engineer",
+      "I build landing pages, company websites and online stores for businesses. Fast and SEO-ready, 247+ projects since 2021. Reply within 48 hours.",
+    ogTitle: "Oleh Kakhnych - Full-Stack Web Engineer",
     ogDescription:
-      "I build fast, findable web products with React and TypeScript. Open to remote Full-Stack and Frontend roles.",
+      "Landing pages and turnkey sites: fast, clear and ready to turn visitors into enquiries. React, TypeScript, Lighthouse 90+.",
     titleTemplate: "%s | Oleh Kakhnych",
   },
   ui: {
     skip: "Skip to content",
     home: "Home",
-    logoHome: "Oleh Kakhnych, home",
+    logoHome: "OK. Oleh Kakhnych, home",
     menu: "Menu",
     closeMenu: "Close menu",
     back: "Back",
@@ -279,10 +277,12 @@ export const en = {
     language: "Language",
     contactOptions: "Contact options",
     contactChoose: "Choose how to reach me",
-    hireMe: "Hire me",
+    discussProject: "Discuss your project",
     downloadCv: "Download CV",
     bookCall: "Book a call",
     seeWork: "See my work",
+    midCtaTitle: "Like what you see? Let's talk about your project.",
+    midCtaLead: "New build, faster site, or a focused audit - start with a short message.",
     askQuestion: "Ask a question",
     visitSite: "Visit site",
     projectDetails: "Project details",
@@ -297,28 +297,28 @@ export const en = {
     more: "Show {n} more ({rest} left)",
   },
   og: {
-    alt: "Oleh Kakhnych, Full-Stack Web Engineer: fast, findable web products with React and TypeScript",
+    alt: "Oleh Kakhnych builds websites for businesses: fast, clear and ready for enquiries",
     name: "Oleh Kakhnych",
     role: "Full-Stack Web Engineer",
-    lines: ["I build fast,", "findable web products."],
+    lines: ["I build websites", "for businesses."],
     years: "5+ years",
     sites: "{n} projects",
     speed: "Lighthouse 90+",
-    open: "Open to remote Full-Stack & Frontend roles",
+    open: "Taking on new projects",
   },
   palette: {
     open: "Search the site",
     dialog: "Search pages, projects and actions",
     placeholder: "Search pages, projects, skills or actions…",
     results: "Results",
-    empty: "Nothing found. Try “React”, “SEO” or “CV”.",
+    empty: "Nothing found. Try “React”, “SEO” or “project”.",
     hint: "↑ ↓ to move, Enter to open, Esc to close",
     copied: "Email copied: {email}",
     copyFailed: "Couldn't copy. The email is {email}",
     groups: { pages: "Pages", projects: "Projects", expertise: "Expertise", actions: "Actions" },
     actions: {
       copyEmail: "Copy email",
-      cv: "Download CV",
+      bookCall: "Book a call",
       telegram: "Message me on Telegram",
       linkedin: "Open LinkedIn",
       github: "Open GitHub",
@@ -339,6 +339,7 @@ export const en = {
     frameTitle: "Booking calendar",
   },
   nav: {
+    cta: "Let's talk",
     expertise: "Expertise",
     work: "Work",
     process: "Process",
@@ -348,11 +349,10 @@ export const en = {
   },
   mega: {
     expertiseLabel: "What I do",
-    featuredLabel: "Open to work",
-    featuredTitle: "Hiring a React & TypeScript engineer?",
-    featuredText:
-      "I'm looking for a remote Full-Stack or Frontend role, and I'm open to selected projects.",
-    featuredCta: "Hire me",
+    featuredLabel: "Start here",
+    featuredTitle: "Need a website that sells?",
+    featuredText: "Tell me about the project - I reply within 48 hours with clear next steps.",
+    featuredCta: "Discuss your project",
   },
   channels: {
     tg: "Telegram",
@@ -363,25 +363,180 @@ export const en = {
   },
   categories,
   hero: {
-    label: "Full-Stack Web Engineer · React & TypeScript",
-    srTitle:
-      "Oleh Kakhnych, full-stack web engineer: I build fast, findable web products with React and TypeScript",
-    lines: ["I build fast,", "findable web", "products."],
-    lead: "I'm Oleh Kakhnych, a Full-Stack Web Engineer with 5+ years of experience building React and TypeScript apps, headless CMS platforms, and fast, high-converting websites for international teams.",
-    stages: ["Design", "Build", "Ship"] as [string, string, string],
-    trustLabel: "In short",
-    marqueeLabel: "Live projects I have built or supported",
+    name: "Oleh Kakhnych",
+    title: "I build websites that work for your\u00a0business.",
+    lead: "I'm Oleh Kakhnych, a full-stack engineer. First I find out what result you need. Then I plan, build and launch it.",
+    work: "See the work",
+    wall: {
+      prev: "Previous project",
+      next: "Next project",
+      pause: "Pause the slideshow",
+      play: "Play the slideshow",
+      alt: "Home page of the Nexus Residences website",
+      items: {
+        ez: "Data centres, USA",
+        nexus: "Design concept: apartments",
+        unveiled: "Design concept: NFT collection",
+        saas: "Accounting service, Switzerland",
+      },
+    },
   },
-  trust: [
-    { title: "Frontend", text: "React, TypeScript, Next.js, Astro" },
-    { title: "Full-stack", text: "Node.js, REST APIs, Payload CMS, WordPress" },
-    { title: "Speed & SEO", text: "Lighthouse 90+, technical SEO, AI search" },
-    { title: "Open to work", text: "Remote Full-Stack or Frontend role" },
-  ],
+  home: {
+    benefits: {
+      title: "Why it works.",
+      prev: "Previous",
+      next: "Next",
+      items: {
+        speed: {
+          title: "Opens fast.",
+          text: "I bring Google's speed score to 90+ out of 100, so people don't leave while waiting.",
+        },
+        payments: {
+          title: "Takes payments.",
+          text: "One-off payments, subscriptions, discounts. I connect Stripe and WayForPay.",
+        },
+        languages: {
+          title: "Speaks their language.",
+          text: "Sites I built already work in English, Ukrainian, German, French, Polish and more.",
+        },
+        search: {
+          title: "Gets found.",
+          text: "SEO for Google and AI answers. On my current project it helps bring 10+ enquiries a week.",
+        },
+        growth: {
+          title: "Grows with you.",
+          text: "Start small. Add a customer account, new pages and features later.",
+        },
+      },
+    },
+    projects: {
+      title: "See for yourself.",
+      lead: "Live sites and two design concepts.",
+      all: "All projects",
+      also: "Also in my portfolio",
+      items: {
+        unveiled: "Design concept: NFT collection",
+        mining: "Data centres, USA",
+        nexus: "Design concept: apartments",
+        saas: "Swiss accounting service, multilingual website",
+        store: "Shop equipment, full build",
+        ledger: "Swiss accounting service with a configurator and PDF documents",
+        freight: "Freight, USA",
+        dental: "Implant clinic, support",
+        gymnasium: "School in Lithuania, SEO",
+      },
+    },
+    voices: {
+      title: "What people I worked with say.",
+      more: "Full text on LinkedIn",
+      note: "",
+      items: [
+        { quote: "Every designer hopes for a developer like Oleh.", role: "Product Designer" },
+        {
+          quote: "He always made his job fast and professional.",
+          role: "CEO & Founder, WildWeb",
+        },
+        {
+          quote:
+            "Oleg is a great communicator and works seamlessly with others to achieve project goals on time.",
+          role: "Marketing Specialist, XXII Century",
+        },
+      ],
+    },
+    offers: {
+      title: "Where are you now?",
+      build: {
+        when: "No website yet",
+        name: "A new website, start to finish",
+        text: "From an idea or your design to launch on your own domain.",
+        list: ["Landing page", "Company site", "Online store", "Online school"],
+        cta: "I want a new site",
+      },
+      improve: {
+        when: "There is a site, but few enquiries",
+        name: "Make it work harder",
+        text: "I speed it up, sort out SEO and clear the way to the enquiry form.",
+        list: ["Speed on phones", "SEO and structure", "Moving from Wix"],
+        cta: "Improve my site",
+      },
+      audit: {
+        when: "Not sure what is wrong",
+        name: "Website audit",
+        text: "A written list of problems and the order to fix them in.",
+        list: ["Speed", "Search", "Forms", "Phone version"],
+        cta: "Ask for an audit",
+      },
+    },
+    steps: {
+      title: "From a message to launch.",
+      lead: "Four steps. You always know what happens next.",
+      yours: "From you:",
+      items: [
+        {
+          name: "You write",
+          text: "I reply within 48 hours and ask a few questions about the business.",
+          you: "a couple of sentences about the task.",
+        },
+        {
+          name: "You get a plan",
+          text: "In writing: what we build, in which stages and where the risks are.",
+          you: "a yes to the plan.",
+        },
+        {
+          name: "You watch it take shape",
+          text: "I show finished pages in parts. We adjust along the way, not at the end.",
+          you: "feedback on the pages.",
+        },
+        {
+          name: "We launch",
+          text: "I check speed, phones and forms, then show you how to run it all.",
+          you: "access to the domain.",
+        },
+      ],
+      art: {
+        question: "What do you sell, and to whom?",
+        plan: "Project plan",
+        rows: ["Scope", "Stages", "Risks"],
+        domain: "your-domain.com",
+        live: "Live",
+      },
+    },
+    person: {
+      text: "I'm Oleh. You talk to the person who builds your site. No managers, nothing lost in between.",
+      facts: [
+        ["5+", "years in web development"],
+        ["247+", "projects since 2021"],
+        ["3,000+", "people a month use the product whose frontend I run"],
+      ] as [string, string][],
+      more: "More about me",
+    },
+    faq: {
+      title: "Before you write.",
+      items: [
+        {
+          q: "I already have a website. Can you improve it?",
+          a: "Yes. I work with sites built by others: speed, SEO, page design and new features. If the site is on Wix, I can move it to WordPress and keep the content.",
+        },
+        {
+          q: "Will I be able to change texts and photos myself?",
+          a: "Yes, if we build on a content system such as WordPress or Payload. I will show you how it works before handing the site over.",
+        },
+        {
+          q: "Can customers pay on the site?",
+          a: "Yes. I have connected Stripe and WayForPay: single payments, subscriptions and discounts.",
+        },
+        {
+          q: "Which languages and hours do you work in?",
+          a: "Ukrainian, English, Russian and Polish. I'm on Kyiv time, which covers the whole European working day and the morning on the US East Coast.",
+        },
+      ] as Faq[],
+      all: "All questions",
+    },
+  },
   services: {
     label: "Expertise",
-    title: "What I bring to a team",
-    lead: "Eight areas from my day-to-day work, from frontend architecture to AI features. Each one links to details and related projects.",
+    title: "What I can do for your business",
+    lead: "Eight areas from real client and product work - from frontend architecture to AI features. Each one links to details and related projects.",
     more: "Read more",
     codeArch: "// one typed component, many pages",
     codeCms: "// a content model the editors own",
@@ -391,11 +546,24 @@ export const en = {
   why: {
     label: "In numbers",
     title: "Five years of shipping for international teams",
+    /** Compact home trust strip title; full `title` stays on About. */
+    trustTitle: "Trusted by teams in Switzerland, the USA and Ukraine",
     paragraphs: [
       "I'm a Full-Stack Web Engineer with 5+ years of professional experience: React and TypeScript products, headless CMS platforms, WordPress builds and marketing websites for teams in Switzerland, the USA and Ukraine.",
       "Today I own the entire frontend of a Swiss product used by 3,000+ people a month. Before that I built WordPress platforms, e-learning and dating features and iGaming marketing sites at WildWeb, React interfaces for a US company and client websites at WEZOM.",
     ],
     figures,
+    /** Four facts for the home trust strip (no CV-style category titles). */
+    trustFigures: [
+      { title: "", value: "5+", note: "years of professional web development" },
+      { title: "", value: "count", note: "projects" },
+      {
+        title: "",
+        value: "3,000+",
+        note: "monthly users on the product whose frontend I own",
+      },
+      { title: "", value: "90+", note: "Lighthouse scores on shipping builds" },
+    ] satisfies Figure[],
   },
   founder: {
     label: "About me",
@@ -409,7 +577,9 @@ export const en = {
   },
   reviews: {
     label: "Recommendations",
-    title: "What people I've worked with say",
+    title: "What clients and teammates say",
+    expand: "Show more",
+    collapse: "Show less",
   },
   stack: {
     label: "Technologies",
@@ -418,8 +588,8 @@ export const en = {
   },
   cases: {
     label: "Selected work",
-    title: "Projects I've built and supported",
-    lead: "Six live projects from more than five years of work: a Swiss SaaS website, a React configurator, an online school, e-commerce and corporate sites.",
+    title: "Results you can open in a browser",
+    lead: "Live sites for businesses that needed a clear website, a faster one, or a product frontend they could grow.",
     filterLabel: "Filter projects",
   },
   experience: {
@@ -438,45 +608,52 @@ export const en = {
   engagement: {
     label: "Ways to work",
     title: "How we can work together",
-    lead: "My priority is a full-time remote role. I'm also open to contract work and selected projects.",
+    lead: "Three clear paths - a new website, improvements on a site you already have, or a consulting audit.",
     models,
   },
   faq: {
     label: "FAQ",
-    title: "Questions recruiters and clients ask",
+    title: "Questions clients ask",
     lead: "Didn't find yours? Message me on Telegram, WhatsApp or Viber, or send a note through the form.",
     items: faq,
   },
   contact: {
-    label: "Contact",
-    title: "Hiring, or have a project in mind?",
-    titleAccent: "Let's talk.",
-    note: "Your message comes straight to me.",
-    topics: ["Full-time role", "Contract", "Project", "Something else"],
+    title: "Start with a message.",
+    lead: "Two sentences are enough. I reply within 48 hours, usually sooner.",
+    or: "Or reach me here:",
     form: {
-      name: "Your name *",
-      email: "Email *",
-      phone: "Phone or messenger",
-      topic: "Topic",
-      company: "Company or project",
-      message: "Tell me about the role or the project *",
+      hello: "Hi! What does your business need?",
+      topicLabel: "What you need",
+      topics: {
+        build: "A new site",
+        leads: "More enquiries",
+        improve: "Refresh my site",
+        audit: "An audit",
+      },
+      name: "Your name",
+      email: "Email",
+      message: "Your message",
+      placeholder: "Tell me what your business does",
       submit: "Send message",
-      idle: "You will get a confirmation email. I reply within 48 hours — usually sooner.",
-      invalid: "Add your name, a valid email and a few words about the role or project.",
+      idle: "You will get a confirmation by email.",
+      invalid: "Add your name, a valid email and a few words about the project.",
+      errors: {
+        name: "Add your name.",
+        email: "Add a valid email.",
+        message: "Write a few words about the project.",
+      },
       sending: "Sending…",
       failed: "Something went wrong. Write to {email}.",
-      sent: "Message sent. Check your inbox for a confirmation — I will reply within 48 hours.",
+      sent: "Message sent. Check your inbox for a confirmation. I will reply within 48 hours.",
     },
   },
   footer: {
     about:
-      "Full-Stack Web Engineer. React and TypeScript apps, headless CMS platforms and fast websites for international teams.",
+      "Websites for businesses that need enquiries. One direct contact, from the first message to launch.",
     expertise: "Expertise",
     work: "Work",
     pages: "Pages",
     contact: "Contact",
-    ctaTitle: "Hiring a React & TypeScript engineer?",
-    ctaButton: "Hire me",
     copyright: "© {year} {name}.",
     ukraine: "Stand with Ukraine",
     ukraineLabel: "Stand with Ukraine: support Ukraine through United24",
@@ -485,7 +662,7 @@ export const en = {
     expertise: {
       label: "Expertise",
       title: "What I do best, backed by real projects",
-      metaTitle: "Expertise: React, Next.js, Astro, CMS and SEO",
+      metaTitle: "Expertise: React, Astro, WordPress and SEO",
       metaDescription:
         "Eight areas I work in as a full-stack web engineer: frontend architecture, React and Next.js, Astro, headless CMS, WordPress, speed, SEO and AI.",
       lead: "Eight areas from five years of work, each grounded in my resume and in live projects. Pick one to see what I do there and where I have done it.",
@@ -502,11 +679,11 @@ export const en = {
       faqTitle: "Questions about this area",
       relatedLabel: "More expertise",
       relatedTitle: "Other areas I work in",
-      ctaTitle: "Need this in your team? Let's talk about the role or the project.",
+      ctaTitle: "Need this for your product or site? Let's talk about the project.",
     },
     work: {
       label: "Work",
-      metaTitle: "Work: websites and web apps I've built",
+      metaTitle: "Website portfolio: SaaS and online stores",
       metaDescription:
         "Live projects by Oleh Kakhnych: a Swiss SaaS website, React apps, e-learning, e-commerce and multilingual corporate sites, with filters by type.",
       otherLabel: "Archive",
@@ -520,7 +697,7 @@ export const en = {
     },
     case: {
       label: "Project",
-      titleSuffix: "project by Oleh Kakhnych",
+      titleSuffix: "website project",
       summaryLabel: "Overview",
       factsLabel: "Project facts",
       category: "Category",
@@ -532,16 +709,17 @@ export const en = {
       fitsTitle: "Skills behind this project",
       relatedLabel: "More work",
       relatedTitle: "Related projects",
-      ctaTitle: "Want something like this for your team?",
+      ctaTitle: "Want something like this for your product?",
       shotsAlt: "First screen of {name} on a laptop and a phone",
     },
     about: {
-      metaTitle: "About Oleh Kakhnych, Full-Stack Web Engineer",
+      metaTitle: "About: full-stack web engineer, 5+ years",
       metaDescription:
         "Oleh Kakhnych: Full-Stack Web Engineer with 5+ years in React, TypeScript, Astro, Payload CMS and WordPress. Experience, education, languages, CV.",
       label: "About",
-      title: "Full-Stack Web Engineer, open to remote roles",
+      title: "Full-Stack Web Engineer for clients and product teams",
       lead: "I build React and TypeScript apps, headless CMS platforms and fast, high-converting websites. Since 2021 I have worked for product teams, agencies and clients in Switzerland, the USA and Ukraine.",
+      careerNote: "Open to selected long-term opportunities.",
       badgeLabel: "projects delivered",
       badgeNote: "built or supported since 2021",
       educationLabel: "Education",
@@ -565,7 +743,7 @@ export const en = {
       ctaTitle: "Want the full picture? Download my CV or book a short call.",
     },
     process: {
-      metaTitle: "How I work: process and quality gates",
+      metaTitle: "How I build a website, step by step",
       metaDescription:
         "How Oleh Kakhnych works in a team or on a project: from understanding the goal and planning the architecture to tested, measured releases.",
       lead: "Six steps I follow in a product team or on a project. Each one ends with something the team can see and review.",
@@ -620,17 +798,17 @@ export const en = {
         "ESLint, Prettier and strict TypeScript",
         "A WCAG AA contrast script",
       ],
-      ctaTitle: "Want to see how I would fit into your team?",
+      ctaTitle: "Want to see how a project with me would run?",
     },
     faq: {
-      metaTitle: "FAQ for recruiters and clients",
+      metaTitle: "Website development FAQ",
       metaDescription:
-        "Availability, stack, experience, time zone, languages, testing and AI tools: answers to what recruiters and clients ask Oleh Kakhnych.",
+        "How projects start, what I build, stack, experience, time zone, languages and AI tools: answers clients ask Oleh Kakhnych.",
     },
     contact: {
-      metaTitle: "Contact: hire a remote React & TypeScript engineer",
+      metaTitle: "Contact a web developer",
       metaDescription:
-        "Hiring a remote Full-Stack or Frontend engineer, or have a project? Write to Oleh Kakhnych by email, Telegram, WhatsApp or the form.",
+        "Have a website project in mind? Write to Oleh Kakhnych by email, Telegram, WhatsApp or the form - reply within 48 hours.",
     },
   },
 };

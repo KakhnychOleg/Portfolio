@@ -1,6 +1,6 @@
 /**
- * The "OK." mark (Oleh Kakhnych's initials) with the full name beside it. O and K are separate
- * spans so the header copy can animate: OK-bot, the site's easter egg, stands up out of them.
+ * The "OK." mark: Oleh Kakhnych's initials. The full name is the accessible label. O and K are
+ * separate spans so the header copy can animate: OK-bot, the site's easter egg, stands up out of them.
  */
 export function Logo({ label, href = "#top" }: { label?: string; href?: string }) {
   return (
@@ -10,7 +10,6 @@ export function Logo({ label, href = "#top" }: { label?: string; href?: string }
         <span className="logo-k">K</span>
       </span>
       <b>.</b>
-      <span className="logo-name">Oleh Kakhnych</span>
     </a>
   );
 }

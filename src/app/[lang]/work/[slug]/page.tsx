@@ -109,7 +109,7 @@ export default async function CasePage({ params }: Props) {
                   <Arrow />
                 </a>
                 <a className="btn btn-ghost" href="#contact">
-                  {t.ui.hireMe} <Arrow />
+                  {t.ui.discussProject} <Arrow />
                 </a>
               </div>
             </div>
@@ -180,7 +180,7 @@ export default async function CasePage({ params }: Props) {
 
       <CtaBand
         title={p.ctaTitle}
-        button={t.ui.hireMe}
+        button={t.ui.discussProject}
         book={{ url: site.booking, label: t.ui.bookCall }}
       />
 

@@ -1,7 +1,5 @@
 import { type Page, expect, test } from "@playwright/test";
 
-import { openPalette } from "./palette";
-
 /** Waits until OK-bot has jumped out of the logo and stands on a section. */
 async function bot(page: Page, path = "/?okbot=1") {
   await page.goto(path);
@@ -63,20 +61,19 @@ test.describe("OK-bot", () => {
     await expect(page.locator("html")).not.toHaveClass(/okbot-out/);
   });
 
-  test("typing “Bug” in the palette releases a bug he hunts down and goes home", async ({
-    page,
-  }) => {
+  test("dispatching a bug event makes him hunt it down and go home", async ({ page }) => {
+    // Without ?okbot=1: a hunt starts from the logo, and he ignores it while he is already out.
     await page.goto("/");
-    const dialog = await openPalette(page);
-    await dialog.getByRole("combobox").fill("Bug");
-    await dialog.getByRole("option", { name: /Release a bug/ }).click();
-    await expect(dialog).toBeHidden();
+    const el = page.locator(".okbot");
+    // Repeated until the page has hydrated and listens.
+    await expect(async () => {
+      await page.evaluate(() => window.dispatchEvent(new Event("okbot:bug")));
+      await expect(el).toBeAttached({ timeout: 500 });
+    }).toPass({ timeout: 15_000 });
     const started = Date.now();
     await expect(page.locator(".okbot-bug")).toBeVisible({ timeout: 5_000 });
-    const bot = page.locator(".okbot");
-    await expect(bot).toHaveAttribute("data-state", "slashing", { timeout: 6_000 });
-    await expect(bot).toHaveAttribute("data-state", "inLogo", { timeout: 6_000 });
-    // The whole scene, from the click to the logo being whole again, stays short.
+    await expect(el).toHaveAttribute("data-state", "slashing", { timeout: 6_000 });
+    await expect(el).toHaveAttribute("data-state", "inLogo", { timeout: 6_000 });
     expect(Date.now() - started).toBeLessThan(8_000);
   });
 

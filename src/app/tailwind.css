@@ -1,0 +1,89 @@
+/*
+ * Tailwind for the new sections. Two deliberate choices:
+ * - no preflight: the inner pages are styled by globals.css and must not be reset;
+ * - utilities are not in a cascade layer: globals.css is unlayered and would otherwise win.
+ */
+@layer theme;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" source("..");
+
+@theme inline {
+  --color-ink: var(--fg);
+  --color-paper: var(--surface);
+  --color-muted: var(--fg-muted);
+  --color-line: var(--border);
+  --color-brand: var(--accent);
+  --color-brand-dark: var(--accent-hover);
+  --color-ok: var(--success);
+  --ease-soft: var(--ease);
+}
+
+@utility t-hero {
+  font-size: clamp(2.7rem, 7.6vw, 6.1rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+@utility t-h2 {
+  font-size: clamp(2.15rem, 5.2vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+@utility t-h3 {
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+@utility t-lead {
+  font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+@utility section-y {
+  padding-block: clamp(4.5rem, 10vw, 9rem);
+}
+
+/*
+ * The palette is ink, light grey and red; orange exists only as the warm end of the red.
+ * Light falls from the corner that carries no small text, so contrast stays the same.
+ */
+@utility glow-ink {
+  background-color: var(--fg);
+  background-image:
+    radial-gradient(38% 34% at 100% 0%, rgb(255 122 61 / 0.5), transparent),
+    radial-gradient(75% 65% at 100% 0%, rgb(226 35 26 / 0.5), transparent);
+}
+/* The same light for a tile that lies on an ink section and has to stand out from it. */
+@utility glow-ink-strong {
+  background-color: #1d1d20;
+  background-image:
+    radial-gradient(60% 60% at 100% 0%, rgb(255 122 61 / 0.75), transparent),
+    radial-gradient(110% 100% at 100% 0%, rgb(226 35 26 / 0.75), transparent);
+}
+@utility glow-brand {
+  background-color: var(--accent);
+  background-image: radial-gradient(55% 34% at 100% 100%, #ff7a3d, transparent);
+}
+@utility glow-ember {
+  background-color: #ff6a3a;
+  background-image:
+    radial-gradient(90% 60% at 100% 0%, #ffa56b, transparent),
+    radial-gradient(90% 60% at 0% 100%, #f2472b, transparent);
+}
+/* Only for the school's tile: the blue of its own site, dark enough to sit next to ink. */
+@utility glow-navy {
+  background-color: #12264a;
+  background-image:
+    radial-gradient(80% 90% at 0% 0%, #3f6fb0, transparent),
+    radial-gradient(90% 90% at 100% 100%, #0a1530, transparent);
+}
+@utility glow-paper {
+  background-color: var(--surface);
+  background-image: linear-gradient(160deg, #f8f8f6, #ebebe8);
+}
