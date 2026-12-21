@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Manrope, Unbounded } from "next/font/google";
+import { JetBrains_Mono, Manrope } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { OkBotLoader } from "@/components/okbot/OkBotLoader";
 import { BookingDialog } from "@/components/ui/BookingDialog";
@@ -12,6 +13,8 @@ import { contentFor } from "@/i18n/content";
 import { pageMetadata } from "@/i18n/metadata";
 import "../tokens.css";
 import "../globals.css";
+import "../tailwind.css";
+import "@/components/home/wall.css";
 
 const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
@@ -25,13 +28,8 @@ const mono = JetBrains_Mono({
   weight: ["500"],
   variable: "--font-jetbrains",
   display: "swap",
-});
-
-const display = Unbounded({
-  subsets: ["latin", "cyrillic"],
-  weight: ["500", "700"],
-  variable: "--font-display",
-  display: "swap",
+  // Only small technical labels use it, so it must not compete with the headline font.
+  preload: false,
 });
 
 export function generateStaticParams() {
@@ -42,9 +40,14 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { locale, t } = await contentFor(params);
   return {
     metadataBase: new URL(site.url),
+    ...pageMetadata({
+      locale,
+      path: "/",
+      title: t.meta.title,
+      description: t.meta.description,
+    }),
     title: { default: t.meta.title, template: t.meta.titleTemplate },
     robots: { index: true, follow: true },
-    ...pageMetadata({ locale, path: "/", description: t.meta.description }),
   };
 }
 
@@ -55,7 +58,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const content = await contentFor(params);
   return (
-    <html lang={content.locale} className={`${manrope.variable} ${mono.variable} ${display.variable}`}>
+    <html lang={content.locale} className={`${manrope.variable} ${mono.variable}`}>
       <body>
         <a className="skip" href="#top">
           {content.t.ui.skip}
@@ -63,6 +66,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <IconSprite />
         <Header content={content} />
         {children}
+        <Footer content={content} />
         <ConsoleHello />
         <OkBotLoader zeroBugs={content.t.okbot.zeroBugs} />
         {/* Cookieless page-view analytics. Only on Vercel: elsewhere its script would 404. */}

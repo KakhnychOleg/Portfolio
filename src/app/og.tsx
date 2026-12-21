@@ -4,8 +4,9 @@ import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { site } from "@/content/site";
 import type { Content } from "@/i18n/content";
+import { ogSize } from "@/i18n/metadata";
 
-export const ogSize = { width: 1200, height: 630 };
+export { ogSize };
 
 const ink = "#0e0e0f";
 const red = "#e2231a";

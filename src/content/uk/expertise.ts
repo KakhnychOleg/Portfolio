@@ -6,7 +6,7 @@ export const expertise: Record<ExpertiseSlug, ExpertiseCopy> = {
   "frontend-architecture": {
     name: "Фронтенд-архітектура",
     short: "Фронтенд на React і TypeScript, що росте разом із продуктом",
-    title: "Фронтенд-архітектура для продуктів на React і TypeScript",
+    title: "Фронтенд-архітектура на React і TypeScript",
     lead: "Я проєктую фронтенд-архітектуру з нуля, погоджую її з командою і реалізую від початку до кінця. У Business Innovation Group я відповідаю за весь фронтенд продукту на React і TypeScript, яким щомісяця користуються 3 000+ людей.",
     metaDescription:
       "Фронтенд-архітектура для продуктів на React і TypeScript: структура, бібліотеки компонентів і реалізація від початку до кінця разом із командою.",
@@ -52,7 +52,7 @@ export const expertise: Record<ExpertiseSlug, ExpertiseCopy> = {
   "react-nextjs-apps": {
     name: "Застосунки на React і Next.js",
     short: "Інтерактивні вебзастосунки на React, Next.js і TypeScript",
-    title: "React і Next.js розробник для інтерактивних вебзастосунків",
+    title: "Розробка вебзастосунків на React і Next.js",
     lead: "Я створюю інтерактивні інтерфейси на React, Next.js і TypeScript: конфігуратори, дашборди та продуктовий UI, підключений до REST API, від макета у Figma до продакшену.",
     metaDescription:
       "React і Next.js розробник із досвідом 5+ років: вебзастосунки на TypeScript, інтеграції з REST API, багаторазові компоненти й доступні інтерфейси.",
@@ -98,7 +98,7 @@ export const expertise: Record<ExpertiseSlug, ExpertiseCopy> = {
   "astro-marketing-sites": {
     name: "Astro і маркетингові сайти",
     short: "Швидкі багатомовні маркетингові сайти, що приводять заявки",
-    title: "Astro розробник швидких багатомовних маркетингових сайтів",
+    title: "Розробка маркетингових сайтів на Astro",
     lead: "Я створюю маркетингові сайти, які швидко завантажуються, ранжуються і конвертують. Для SoloDesk, швейцарського бухгалтерського SaaS, я зробив багатомовний маркетинговий сайт на React, Astro і TypeScript.",
     metaDescription:
       "Astro і React розробник маркетингових сайтів: багатомовність, лендинги, технічне SEO і PageSpeed 90+. Живі проєкти можна відкрити й перевірити.",
@@ -190,7 +190,7 @@ export const expertise: Record<ExpertiseSlug, ExpertiseCopy> = {
   "wordpress-development": {
     name: "Розробка на WordPress",
     short: "Власні теми, плагіни, Gutenberg-блоки та WooCommerce",
-    title: "WordPress розробник: власні теми, плагіни і блоки",
+    title: "Розробка сайтів на WordPress",
     lead: "Я створюю власні теми й плагіни для WordPress з Gutenberg-блоками на React, магазини на WooCommerce, платформи з підписками і багатомовні сайти на PHP і MySQL.",
     metaDescription:
       "WordPress розробник: власні теми й плагіни, Gutenberg-блоки на React, WooCommerce, оплати через Stripe і WayForPay та багатомовні сайти.",
@@ -236,7 +236,7 @@ export const expertise: Record<ExpertiseSlug, ExpertiseCopy> = {
   "performance-core-web-vitals": {
     name: "Швидкість і Core Web Vitals",
     short: "Lighthouse і PageSpeed 90+ завдяки реальним змінам у коді",
-    title: "Оптимізація швидкості сайту і Core Web Vitals",
+    title: "Оптимізація швидкості сайту",
     lead: "Я піднімаю оцінки Lighthouse і PageSpeed до 90+ за допомогою code splitting, lazy loading, кешування й оптимізації бандла. Головна сторінка цього сайту показує власний LCP, виміряний у вашому браузері.",
     metaDescription:
       "Оптимізація швидкості й Core Web Vitals: Lighthouse і PageSpeed 90+ завдяки code splitting, lazy loading, кешуванню, оптимізації зображень і бандла.",

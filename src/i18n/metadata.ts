@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { type Locale, localeNames, localePath, locales } from "./config";
 
+/** Size of the social card (src/app/og.tsx). */
+export const ogSize = { width: 1200, height: 630 };
+
 interface PageMeta {
   locale: Locale;
   /** Path without the locale prefix, e.g. "/expertise/headless-cms". */
@@ -21,6 +24,8 @@ export function pageMetadata({
   absoluteTitle,
 }: PageMeta): Metadata {
   const url = localePath(locale, path);
+  // Named here because a page that sets openGraph does not inherit the card of the layout.
+  const images = [{ url: `/${locale}/opengraph-image`, ...ogSize }];
   const languages = Object.fromEntries(locales.map((l) => [l, localePath(l, path)]));
   return {
     ...(title ? { title: absoluteTitle ? { absolute: title } : title } : {}),
@@ -35,9 +40,10 @@ export function pageMetadata({
       siteName: site.name,
       title: title ?? site.name,
       description,
+      images,
       locale: localeNames[locale].og,
       alternateLocale: locales.filter((l) => l !== locale).map((l) => localeNames[l].og),
     },
-    twitter: { card: "summary_large_image", title: title ?? site.name, description },
+    twitter: { card: "summary_large_image", title: title ?? site.name, description, images },
   };
 }
