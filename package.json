@@ -21,15 +21,23 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "embla-carousel-react": "^8.6.0",
+    "embla-carousel-wheel-gestures": "^8.1.0",
+    "lucide-react": "^1.94.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "resend": "^6.47.0",
+    "tailwind-merge": "^3.7.3",
+    "three": "^0.187.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
     "@playwright/test": "^1.65.1",
+    "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
@@ -37,6 +45,7 @@
     "@types/node": "^22.20.7",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
@@ -44,6 +53,7 @@
     "jsdom": "^29.1.1",
     "prettier": "^3.10.1",
     "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5",
     "vitest": "^5.1.2"
   }
