@@ -35,3 +35,8 @@ export function formatContactEmail(input: ContactInput): { subject: string; text
   const text = [input.message, "", input.name, input.email].join("\n");
   return { subject, text };
 }
+
+/** Puts the quick answer picked in the form on the first line, so it reaches the email. */
+export function withTopic(message: string, topic: string): string {
+  return `${topic}\n\n${message.trim()}`;
+}

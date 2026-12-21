@@ -18,8 +18,7 @@ const copy: Record<Locale, ReceiptCopy> = {
     subject: "Got your message - Oleh Kakhnych",
     greeting: "Hi {name},",
     lead: "Thanks for writing. Your message landed safely in my inbox.",
-    timing:
-      "I'm reading it now and will get back to you within 48 hours - usually sooner.",
+    timing: "I'm reading it now and will get back to you within 48 hours - usually sooner.",
     note: "No need to resend. If anything urgent comes up, just reply to this email.",
     cta: "Open the portfolio",
     signOff: "Talk soon,\nOleh",
@@ -63,9 +62,7 @@ export function formatContactReceipt(
   const safeName = name.trim() || (locale === "uk" ? "друже" : "there");
   const greeting = fill(t.greeting, safeName);
   const subject = t.subject;
-  const text = [greeting, "", t.lead, t.timing, "", t.note, "", t.signOff, "", site.url].join(
-    "\n",
-  );
+  const text = [greeting, "", t.lead, t.timing, "", t.note, "", t.signOff, "", site.url].join("\n");
 
   const [signLine, signName] = t.signOff.split("\n");
   const html = `<!DOCTYPE html>

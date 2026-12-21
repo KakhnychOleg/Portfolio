@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatContactEmail, validateContact } from "./contact-schema";
+import { formatContactEmail, validateContact, withTopic } from "./contact-schema";
 
 const valid = {
   name: "Anna",
@@ -39,5 +39,11 @@ describe("contact form validation", () => {
     expect(subject).toBe("Message from Anna");
     expect(text).toContain("We need a new marketing website.");
     expect(text.endsWith("anna@example.com")).toBe(true);
+  });
+});
+
+describe("withTopic", () => {
+  it("puts the picked topic on the first line", () => {
+    expect(withTopic("  We sell saunas. ", "An audit")).toBe("An audit\n\nWe sell saunas.");
   });
 });
