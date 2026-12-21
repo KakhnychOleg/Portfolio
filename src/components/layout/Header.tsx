@@ -62,7 +62,7 @@ export function Header({ content }: { content: Content }) {
           />
           <MobileNav data={data} channels={localized} locale={locale} />
           <a className="btn btn-accent top-quote" href="#contact">
-            {t.ui.discussProject}
+            {t.nav.cta}
           </a>
         </div>
       </div>

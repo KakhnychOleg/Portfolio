@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { Arrow, ChannelIcon, Icon } from "@/components/ui/Icons";
@@ -85,7 +86,7 @@ export function MobileNav({
           <li>
             <button type="button" onClick={() => open("expertise")}>
               {labels.expertise}
-              <Icon id="i-chevron" />
+              <ChevronRight aria-hidden="true" />
             </button>
           </li>
           {data.links.map((l) => (
@@ -137,9 +138,9 @@ export function MobileNav({
         onClose={() => setPath(["root"])}
       >
         <div className="mnav-top">
+          {/* Plain text, not <Logo>: OK-bot animates the header mark only. */}
           <a className="logo" href={data.homeHref} aria-label={labels.home} onClick={close}>
             OK<b>.</b>
-            <span className="logo-name">Oleh Kakhnych</span>
           </a>
           <LangSwitch locale={locale} label={labels.language} className="lang" />
           <button type="button" className="menu-toggle mnav-close" onClick={close}>
@@ -170,7 +171,7 @@ export function MobileNav({
                 ) : (
                   <div className="mnav-head">
                     <button type="button" className="mnav-back" onClick={back}>
-                      <Icon id="i-chevron" />
+                      <ChevronLeft aria-hidden="true" />
                       <span className="sr-only">{labels.back}</span>
                     </button>
                     <p className="mnav-path" aria-hidden="true">

@@ -66,11 +66,7 @@ function ReviewCard({
   return (
     <figure className="review">
       <blockquote className="review-quote">
-        <p
-          ref={pRef}
-          id={textId}
-          className={open ? "is-open" : "is-clamped"}
-        >
+        <p ref={pRef} id={textId} className={open ? "is-open" : "is-clamped"}>
           {review.text}
         </p>
         {showToggle ? (

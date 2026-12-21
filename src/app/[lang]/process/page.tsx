@@ -1,10 +1,10 @@
+import { Offers } from "@/components/home/Offers";
 import type { Metadata } from "next";
 import { Head } from "@/components/page/Blocks";
 import { CtaBand } from "@/components/page/CtaBand";
 import { PageHero } from "@/components/page/PageHero";
 import { ProcessDial } from "@/components/page/ProcessDial";
 import { Contact } from "@/components/sections/Contact";
-import { Engagement } from "@/components/sections/Engagement";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { Process } from "@/components/sections/Process";
 import { site } from "@/content/site";
@@ -104,7 +104,7 @@ export default async function ProcessPage({ params }: Props) {
         book={{ url: site.booking, label: t.ui.bookCall }}
       />
 
-      <Engagement t={t.engagement} />
+      <Offers content={content} />
       <FaqSection items={faq} t={{ ...t.faq, cta: t.ui.askQuestion }} />
       <Contact content={content} />
     </main>

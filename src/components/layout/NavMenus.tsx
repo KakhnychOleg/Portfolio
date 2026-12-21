@@ -110,18 +110,23 @@ export function NavMenus({ data }: { data: NavData }) {
             <Icon id="i-chev" />
           </button>
           <div id="mega-expertise" className={`mega${open ? " open" : ""}`} inert={!open}>
-            <div className="mega-in mega-grid">
-              <ul className="mega-list">
-                {data.expertise.map((x) => (
-                  <li key={x.slug}>
-                    <a href={x.href} aria-current={current(x.href)} onClick={close}>
-                      <b>{x.name}</b>
-                      <span>{x.short}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <aside className="mega-feature">
+            <div className="mega-grid">
+              <div>
+                <ul className="mega-list">
+                  {data.expertise.map((x) => (
+                    <li key={x.slug}>
+                      <a href={x.href} aria-current={current(x.href)} onClick={close}>
+                        <b>{x.name}</b>
+                        <span>{x.short}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a className="mega-all" href={data.expertiseHref} onClick={close}>
+                  {labels.allExpertise} <Arrow />
+                </a>
+              </div>
+              <aside className="mega-feature glow-ink">
                 <p className="label">{labels.featuredLabel}</p>
                 <b>{labels.featuredTitle}</b>
                 <p>{labels.featuredText}</p>
@@ -129,12 +134,6 @@ export function NavMenus({ data }: { data: NavData }) {
                   {labels.featuredCta} <Arrow />
                 </a>
               </aside>
-            </div>
-            <div className="mega-in mega-foot">
-              <span>{labels.expertiseLabel}</span>
-              <a href={data.expertiseHref} onClick={close}>
-                {labels.allExpertise} <Arrow />
-              </a>
             </div>
           </div>
         </li>
