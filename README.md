@@ -98,4 +98,4 @@ npm run contrast   # WCAG AA contrast of every text colour pair
 npm run test:e2e   # Playwright at 1440 and 390 px with axe (builds and starts the app)
 ```
 
-CI runs all of the above plus Lighthouse CI with a 95+ budget in every category.
+CI runs all of the above plus Lighthouse CI with a budget of 90+ for performance (the runner has no graphics card) and 95+ in the other categories.
