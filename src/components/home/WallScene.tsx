@@ -16,18 +16,25 @@ const PHONE = "(max-width: 767px), (max-width: 1100px) and (orientation: portrai
 /** Reduced motion, or a screen too low for text and wall together, such as a phone on its side. */
 const CALM = "(prefers-reduced-motion: reduce), (max-height: 519px)";
 
-/** False without WebGL and also when the processor would have to draw instead of a graphics card. */
+let probe: Promise<boolean> | undefined;
+
+/**
+ * Asked in a worker: without a graphics card, creating a WebGL context can stop a page for a
+ * second or two, on exactly the machines that will not show the 3D part.
+ */
 function hasFastWebGL() {
-  if (!("transferControlToOffscreen" in HTMLCanvasElement.prototype)) return false;
-  const gl = document
-    .createElement("canvas")
-    .getContext("webgl2", { failIfMajorPerformanceCaveat: true });
-  if (!gl) return false;
-  // The flag above misses Chrome's own software renderer, so its name is checked too.
-  const info = gl.getExtension("WEBGL_debug_renderer_info");
-  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
-  gl.getExtension("WEBGL_lose_context")?.loseContext();
-  return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+  return (probe ??= new Promise<boolean>((resolve) => {
+    if (!("transferControlToOffscreen" in HTMLCanvasElement.prototype)) return resolve(false);
+    const worker = new Worker(new URL("./webgl-probe-worker.ts", import.meta.url), {
+      type: "module",
+    });
+    const answer = (fast: boolean) => {
+      worker.terminate();
+      resolve(fast);
+    };
+    worker.onmessage = ({ data }: MessageEvent<boolean>) => answer(data);
+    worker.onerror = () => answer(false);
+  }));
 }
 
 /** Runs when the page has loaded and the main thread is free. */
@@ -81,16 +88,16 @@ export function WallScene({
       delete root.dataset.mode;
       // A scene of another height would move what a link like /#contact, or a reload further down, is
       // scrolling to. Those visitors keep the plain page.
-      const passed = root.getBoundingClientRect().bottom < 0 || location.hash.length > 1;
-      if (calm.matches || passed || !hasFastWebGL()) {
+      const passed = () => root.getBoundingClientRect().bottom < 0 || location.hash.length > 1;
+      if (calm.matches || passed()) {
         root.dataset.mode = "static";
         return;
       }
-      root.dataset.mode = "3d";
 
       let gone = false;
-      const late = setTimeout(() => (root.dataset.late = ""), 2500);
-      const cancel = whenIdle(async () => {
+      let late: ReturnType<typeof setTimeout> | undefined;
+      let cancel = () => {};
+      const build = async () => {
         try {
           const { createWall } = await import("./wall-engine");
           if (gone) return;
@@ -116,6 +123,17 @@ export function WallScene({
           // A failed download or an exotic driver: the screenshot stays.
           if (!gone) root.dataset.mode = "static";
         }
+      };
+      hasFastWebGL().then((fast) => {
+        if (gone) return;
+        // Checked again: the visitor may have scrolled on in the meantime.
+        if (!fast || passed()) {
+          root.dataset.mode = "static";
+          return;
+        }
+        root.dataset.mode = "3d";
+        late = setTimeout(() => (root.dataset.late = ""), 2500);
+        cancel = whenIdle(build);
       });
       const teardown = () => {
         gone = true;

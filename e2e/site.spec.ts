@@ -3,13 +3,16 @@ import { expect, test } from "@playwright/test";
 
 const isMobile = (name: string) => name === "mobile";
 
-/** Hides the name of the headless browser's software renderer, to test the 3D scene itself. */
+/** Headless Chromium has no graphics card. Answers "yes, there is one", to test the 3D scene. */
 const allowSoftwareWebGL = () => {
-  const original = WebGL2RenderingContext.prototype.getParameter;
-  WebGL2RenderingContext.prototype.getParameter = function (name) {
-    const value = original.call(this, name);
-    return typeof value === "string" && /swiftshader/i.test(value) ? "Test GPU" : value;
-  };
+  const { get } = Object.getOwnPropertyDescriptor(MessageEvent.prototype, "data")!;
+  Object.defineProperty(MessageEvent.prototype, "data", {
+    get() {
+      const value = get!.call(this);
+      // Only the worker with the WebGL check sends a bare boolean.
+      return value === false && this.target instanceof Worker ? true : value;
+    },
+  });
 };
 
 test.describe("portfolio", () => {
